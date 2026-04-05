@@ -6,6 +6,7 @@ from app.core.database import init_db
 from app.core.logging import logger
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 # Initialize database
 init_db()
@@ -25,7 +26,7 @@ def create_app() -> FastAPI:
     cors_origins = settings.ALLOWED_ORIGINS
     if settings.ENVIRONMENT == "development":
         # Allow localhost variants in development
-        cors_origins = list(set(cors_origins + ["http://localhost", "http://127.0.0.1"]))
+        cors_origins = sorted(list(set(cors_origins + ["http://localhost", "http://127.0.0.1", "http://localhost:8000"])))
 
     app.add_middleware(
         CORSMiddleware,
@@ -34,6 +35,9 @@ def create_app() -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization"],
     )
+
+    # Mount static files
+    app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
     # Include routers
     app.include_router(screenshot_router, prefix=settings.API_V1_STR)

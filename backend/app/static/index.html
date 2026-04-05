@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Assistant Loader</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #fdfdfd; }
+        .card { width: 600px; padding: 30px; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); text-align: center; }
+        .btn { padding: 16px 32px; font-size: 20px; background: #0078d4; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; font-weight: bold; }
+        .btn:hover { background: #005a9e; }
+        .log { margin-top: 25px; text-align: left; background: #333; color: #00ff00; padding: 15px; width: 100%; box-sizing: border-box; height: 300px; overflow-y: auto; font-family: "Cascadia Code", Consolas, Monaco, monospace; font-size: 14px; line-height: 1.6; border-radius: 6px; border: 2px solid #444; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>面试辅助助手</h2>
+        <p>本项目使用 Chrome <b>Document Picture-in-Picture</b> API，请确保正在使用最新版 Chrome。</p>
+        <button id="btn-open-pip" class="btn">🚀 开启悬浮辅助手窗口</button>
+        <div class="log" id="main-log">准备就绪。<br></div>
+    </div>
+
+    <script>
+        /**
+         * ⚠️ 注意：由于 Document Picture-in-Picture API 的安全策略，
+         * 所有音视频流和 WebSocket 必须在主页面保持，PiP 窗口仅作为渲染展示。
+         */
+
+        let pipWindow = null;
+        let ws = null;
+        let mediaStream = null;
+        let audioContext = null;
+        let processor = null;
+        let isPaused = false;
+
+        const mainLog = document.getElementById('main-log');
+        const openBtn = document.getElementById('btn-open-pip');
+
+        function log(msg) {
+            const time = new Date().toLocaleTimeString();
+            mainLog.innerHTML += `<span>[${time}] ${msg}</span><br>`;
+            mainLog.scrollTop = mainLog.scrollHeight;
+        }
+
+        // 按钮点击：开启 PiP 对话框
+        openBtn.onclick = async () => {
+            if (!('documentPictureInPicture' in window)) {
+                alert("当前浏览器不支持 Document Picture-in-Picture API，请尝试使用最新版 Chrome。");
+                return;
+            }
+
+            // 开始新任务时刷新日志显示，重置按钮状态
+            mainLog.innerHTML = "";
+            log("正在初始化...");
+
+            try {
+                // 1. 获取麦克风权限（必须由用户交互触发）
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                log("麦克风权限获取成功。");
+
+                // 2. 开启 PiP 窗口
+                pipWindow = await window.documentPictureInPicture.requestWindow({
+                    width: 720,
+                    height: 480,
+                });
+
+                // 3. 将样式和内容复制到 PiP 窗口
+                log("正在初始化宽屏悬浮窗...");
+                const response = await fetch('pip_overlay.html');
+                const html = await response.text();
+                pipWindow.document.write(html);
+                pipWindow.document.close();
+
+                // 3.5 监听 PiP 窗口关闭事件
+                pipWindow.addEventListener('pagehide', (event) => {
+                    log("检测到悬浮窗已关闭，自动停止录音分析。");
+                    onStopAssistant();
+                });
+
+                // 4. 设置消息监听（处理 PiP 窗口内的按钮）
+                window.addEventListener('message', (event) => {
+                    if (event.data.type === 'CAPTURE_ACTION') {
+                        onCaptureScreen();
+                    } else if (event.data.type === 'STOP_ACTION') {
+                        onStopAssistant();
+                    } else if (event.data.type === 'PAUSE_ACTION') {
+                        onTogglePause();
+                    }
+                });
+
+                // 5. 连接 WebSocket 并开始音频流
+                connectWebSocket();
+                
+                openBtn.disabled = true;
+                openBtn.textContent = "悬浮窗已开启 ✅";
+
+            } catch (err) {
+                log(`开启失败：${err.name}: ${err.message}`);
+            }
+        };
+
+        // 录音转换工具：Float32 -> Int16
+        function floatTo16BitPCM(input) {
+            const output = new Int16Array(input.length);
+            for (let i = 0; i < input.length; i++) {
+                const s = Math.max(-1, Math.min(1, input[i]));
+                output[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+            }
+            return output.buffer;
+        }
+
+        async function connectWebSocket() {
+            ws = new WebSocket("ws://localhost:8000/api/v1/audio/stream");
+            ws.binaryType = 'arraybuffer';
+
+            ws.onopen = () => {
+                log("WebSocket 已连接服务器。");
+                if (pipWindow.setLoading) pipWindow.setLoading(false);
+                startAudioStreaming();
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                if (data.event === 'transcription') {
+                    // 常规调试文本在主窗口记录
+                    if (data.is_final) {
+                        log(`[识别结论]: ${data.text}`);
+                    }
+                } else if (data.event === 'qa_status') {
+                    if (data.message.includes('Analyzing')) {
+                        if (pipWindow.setLoading) pipWindow.setLoading(true);
+                    } else if (data.message.includes('No questions')) {
+                        if (pipWindow.setLoading) pipWindow.setLoading(false);
+                    }
+                } else if (data.event === 'qa_results') {
+                    // 推向 PiP 窗口并滚动
+                    log("接到 AI 回答建议。");
+                    if (pipWindow.setLoading) pipWindow.setLoading(false);
+                    data.data.forEach(item => {
+                        pipWindow.addQA(item.question, item.answer);
+                    });
+                }
+            };
+
+            ws.onclose = () => {
+                log("连接已断开。");
+                if (pipWindow.setLoading) pipWindow.setLoading(false);
+            };
+        }
+
+        function startAudioStreaming() {
+            audioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+            const source = audioContext.createMediaStreamSource(mediaStream);
+            processor = audioContext.createScriptProcessor(4096, 1, 1);
+
+            source.connect(processor);
+            processor.connect(audioContext.destination);
+
+            processor.onaudioprocess = (e) => {
+                if (!isPaused && ws && ws.readyState === WebSocket.OPEN) {
+                    const inputData = e.inputBuffer.getChannelData(0);
+                    ws.send(floatTo16BitPCM(inputData));
+                }
+            };
+        }
+
+        function onTogglePause() {
+            isPaused = !isPaused;
+            log(isPaused ? "音频监听已暂停。" : "音频监听已恢复。");
+            if (pipWindow.setPaused) {
+                pipWindow.setPaused(isPaused);
+            }
+        }
+
+        async function onCaptureScreen() {
+             if (pipWindow.setAnalyzingScreenshot) {
+                pipWindow.setAnalyzingScreenshot(true);
+             }
+             try {
+                // 1. 使用 getDisplayMedia 获取屏幕截图
+                const captureStream = await navigator.mediaDevices.getDisplayMedia({
+                    video: { cursor: "never" },
+                    audio: false
+                });
+                
+                const track = captureStream.getVideoTracks()[0];
+                const imageCapture = new ImageCapture(track);
+                const bitmap = await imageCapture.grabFrame();
+                track.stop(); // 停止捕获轨道
+
+                // 2. 将内容绘制到 Canvas 并转换为 Blob/File
+                const canvas = document.createElement('canvas');
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+                const canvasCtx = canvas.getContext('2d');
+                canvasCtx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
+                
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                const formData = new FormData();
+                formData.append('file', blob, 'screenshot.png');
+                formData.append('user_id', 'web_user');
+                formData.append('session_id', 'web_session');
+
+                // 3. 调用 /capture 接口保存图片
+                log("正在上传截图...");
+                const captureResponse = await fetch('http://localhost:8000/api/v1/screenshot/capture', {
+                    method: 'POST',
+                    body: formData
+                });
+                const captureData = await captureResponse.json();
+                
+                if (!captureData.id) {
+                    throw new Error("上传截图失败: " + JSON.stringify(captureData));
+                }
+
+                // 4. 调用 /analyze 接口分析图片
+                log(`已保存截图 ID: ${captureData.id}，开始分析...`);
+                const analyzeResponse = await fetch(`http://localhost:8000/api/v1/screenshot/analyze?screenshot_id=${captureData.id}`, {
+                    method: 'POST'
+                });
+                const analyzeData = await analyzeResponse.json();
+                
+                if (analyzeData.solution) {
+                    const sol = analyzeData.solution;
+                    let formatted = "";
+                    if (sol.approach) formatted += `<b>思路</b>: ${sol.approach}<br><br>`;
+                    if (sol.explanation) formatted += `<b>详细解释</b>: ${sol.explanation}<br><br>`;
+                    if (sol.code_solution) formatted += `<b>代码解答</b>:<br><pre><code>${sol.code_solution}</code></pre>`;
+                    
+                    if (pipWindow.showScreenshotResult) {
+                        pipWindow.showScreenshotResult(formatted);
+                    }
+                } else {
+                    log("分析返回空结果。");
+                }
+             } catch(e) {
+                const errorMsg = e.name === 'NotAllowedError' ? '用户取消了截图' : e.message;
+                log("截图流程异常: " + errorMsg);
+             } finally {
+                if (pipWindow.setAnalyzingScreenshot) {
+                    pipWindow.setAnalyzingScreenshot(false);
+                }
+             }
+        }
+
+        function onStopAssistant() {
+            if (processor) processor.disconnect();
+            if (audioContext) audioContext.close();
+            if (ws) ws.close();
+            isPaused = false;
+            log("服务已结束停用。");
+            
+            // 恢复按钮状态，但不刷新页面
+            openBtn.disabled = false;
+            openBtn.textContent = "🚀 开启悬浮辅助手窗口";
+            
+            // 安全关闭 PiP
+            if (pipWindow && !pipWindow.closed) {
+                pipWindow.close();
+            }
+        }
+    </script>
+</body>
+</html>
