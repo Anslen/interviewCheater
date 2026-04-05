@@ -6,10 +6,10 @@
     <title>Interview Assistant Loader</title>
     <style>
         body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #fdfdfd; }
-        .card { width: 400px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; }
-        .btn { padding: 12px 24px; font-size: 16px; background: #0078d4; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background 0.2s; }
+        .card { width: 600px; padding: 30px; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 6px 12px rgba(0,0,0,0.1); text-align: center; }
+        .btn { padding: 16px 32px; font-size: 20px; background: #0078d4; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background 0.2s; font-weight: bold; }
         .btn:hover { background: #005a9e; }
-        .log { margin-top: 20px; text-align: left; background: #333; color: #00ff00; padding: 10px; width: 380px; height: 150px; overflow-y: auto; font-family: monospace; font-size: 12px; border-radius: 4px; }
+        .log { margin-top: 25px; text-align: left; background: #333; color: #00ff00; padding: 15px; width: 100%; box-sizing: border-box; height: 300px; overflow-y: auto; font-family: "Cascadia Code", Consolas, Monaco, monospace; font-size: 14px; line-height: 1.6; border-radius: 6px; border: 2px solid #444; }
     </style>
 </head>
 <body>
@@ -173,74 +173,77 @@
         }
 
         async function onCaptureScreen() {
-             if (pipWindow.setAnalyzingScreenshot) {
-                pipWindow.setAnalyzingScreenshot(true);
-             }
-             try {
-                // 1. 使用 getDisplayMedia 获取屏幕截图
-                const captureStream = await navigator.mediaDevices.getDisplayMedia({
-                    video: { cursor: "never" },
-                    audio: false
-                });
-                
-                const track = captureStream.getVideoTracks()[0];
-                const imageCapture = new ImageCapture(track);
-                const bitmap = await imageCapture.grabFrame();
-                track.stop(); // 停止捕获轨道
-
-                // 2. 将内容绘制到 Canvas 并转换为 Blob/File
-                const canvas = document.createElement('canvas');
-                canvas.width = bitmap.width;
-                canvas.height = bitmap.height;
-                const canvasCtx = canvas.getContext('2d');
-                canvasCtx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
-                
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-                const formData = new FormData();
-                formData.append('file', blob, 'screenshot.png');
-                formData.append('user_id', 'web_user');
-                formData.append('session_id', 'web_session');
-
-                // 3. 调用 /capture 接口保存图片
-                log("正在上传截图...");
-                const captureResponse = await fetch('http://localhost:8000/api/v1/screenshot/capture', {
-                    method: 'POST',
-                    body: formData
-                });
-                const captureData = await captureResponse.json();
-                
-                if (!captureData.id) {
-                    throw new Error("上传截图失败: " + JSON.stringify(captureData));
-                }
-
-                // 4. 调用 /analyze 接口分析图片
-                log(`已保存截图 ID: ${captureData.id}，开始分析...`);
-                const analyzeResponse = await fetch(`http://localhost:8000/api/v1/screenshot/analyze?screenshot_id=${captureData.id}`, {
-                    method: 'POST'
-                });
-                const analyzeData = await analyzeResponse.json();
-                
-                if (analyzeData.solution) {
-                    const sol = analyzeData.solution;
-                    let formatted = "";
-                    if (sol.approach) formatted += `<b>思路</b>: ${sol.approach}<br><br>`;
-                    if (sol.explanation) formatted += `<b>详细解释</b>: ${sol.explanation}<br><br>`;
-                    if (sol.code_solution) formatted += `<b>代码解答</b>:<br><pre><code>${sol.code_solution}</code></pre>`;
+             // 启动一个不阻塞主流程的异步任务
+             (async () => {
+                 if (pipWindow.setAnalyzingScreenshot) {
+                    pipWindow.setAnalyzingScreenshot(true);
+                 }
+                 try {
+                    // 1. 使用 getDisplayMedia 获取屏幕截图
+                    const captureStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: { cursor: "never" },
+                        audio: false
+                    });
                     
-                    if (pipWindow.showScreenshotResult) {
-                        pipWindow.showScreenshotResult(formatted);
+                    const track = captureStream.getVideoTracks()[0];
+                    const imageCapture = new ImageCapture(track);
+                    const bitmap = await imageCapture.grabFrame();
+                    track.stop(); // 停止捕获轨道
+
+                    // 2. 将内容绘制到 Canvas 并转换为 Blob/File
+                    const canvas = document.createElement('canvas');
+                    canvas.width = bitmap.width;
+                    canvas.height = bitmap.height;
+                    const canvasCtx = canvas.getContext('2d');
+                    canvasCtx.drawImage(bitmap, 0, 0, bitmap.width, bitmap.height);
+                    
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    const formData = new FormData();
+                    formData.append('file', blob, 'screenshot.png');
+                    formData.append('user_id', 'web_user');
+                    formData.append('session_id', 'web_session');
+
+                    // 3. 调用 /capture 接口保存图片
+                    log("正在异步上传截图...");
+                    const captureResponse = await fetch('http://localhost:8000/api/v1/screenshot/capture', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const captureData = await captureResponse.json();
+                    
+                    if (!captureData.id) {
+                        throw new Error("异步上传截图失败: " + JSON.stringify(captureData));
                     }
-                } else {
-                    log("分析返回空结果。");
-                }
-             } catch(e) {
-                const errorMsg = e.name === 'NotAllowedError' ? '用户取消了截图' : e.message;
-                log("截图流程异常: " + errorMsg);
-             } finally {
-                if (pipWindow.setAnalyzingScreenshot) {
-                    pipWindow.setAnalyzingScreenshot(false);
-                }
-             }
+
+                    // 4. 调用 /analyze 接口分析图片
+                    log(`截图分析中 (ID: ${captureData.id})... 录音监听仍在并行运行`);
+                    const analyzeResponse = await fetch(`http://localhost:8000/api/v1/screenshot/analyze?screenshot_id=${captureData.id}`, {
+                        method: 'POST'
+                    });
+                    const analyzeData = await analyzeResponse.json();
+                    
+                    if (analyzeData.solution) {
+                        const sol = analyzeData.solution;
+                        let formatted = "";
+                        if (sol.approach) formatted += `<b>思路</b>: ${sol.approach}<br><br>`;
+                        if (sol.explanation) formatted += `<b>详细解释</b>: ${sol.explanation}<br><br>`;
+                        if (sol.code_solution) formatted += `<b>代码解答</b>:<br><pre><code>${sol.code_solution}</code></pre>`;
+                        
+                        if (pipWindow.showScreenshotResult) {
+                            pipWindow.showScreenshotResult(formatted);
+                        }
+                    } else {
+                        log("分析返回空结果。");
+                    }
+                 } catch(e) {
+                    const errorMsg = e.name === 'NotAllowedError' ? '用户取消了截图' : e.message;
+                    log("截图流程异常: " + errorMsg);
+                 } finally {
+                    if (pipWindow.setAnalyzingScreenshot) {
+                        pipWindow.setAnalyzingScreenshot(false);
+                    }
+                 }
+             })();
         }
 
         function onStopAssistant() {
