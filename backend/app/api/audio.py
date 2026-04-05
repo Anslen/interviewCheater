@@ -16,6 +16,7 @@ from dashscope.audio.qwen_omni import (
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from app.core.config import settings
+from app.services.ai_service import LLMService
 
 router = APIRouter(prefix="/audio", tags=["Audio Transcription"])
 logger = logging.getLogger(__name__)
@@ -38,6 +39,34 @@ class StreamRecognitionCallback(OmniRealtimeCallback):
 
     def on_close(self, close_status_code, close_msg) -> None:
         logger.info(f"Dashscope ASR connection closed: code {close_status_code}, msg {close_msg}")
+
+    async def process_qa_results(self, transcript: str) -> None:
+        """Process transcribed text to extract questions and answer them concurrently."""
+        try:
+            llm_service = LLMService()
+            # Send an indicator that we are analyzing
+            await self.websocket.send_json(
+                {"event": "qa_status", "message": "Analyzing question..."}
+            )
+
+            qa_results = await llm_service.process_interviewer_transcript(transcript)
+
+            if qa_results:
+                await self.websocket.send_json({"event": "qa_results", "data": qa_results})
+            else:
+                await self.websocket.send_json(
+                    {"event": "qa_status", "message": "No questions detected."}
+                )
+        except WebSocketDisconnect:
+            pass
+        except Exception as e:
+            logger.error(f"Error in processing QA results: {e}")
+            try:
+                await self.websocket.send_json(
+                    {"event": "error", "message": f"QA Processing failed: {str(e)}"}
+                )
+            except Exception:
+                pass
 
     def on_event(self, response) -> None:
         try:
@@ -64,6 +93,12 @@ class StreamRecognitionCallback(OmniRealtimeCallback):
                         self.websocket.send_json(
                             {"event": "transcription", "text": text, "is_final": True}
                         ),
+                        self.loop,
+                    )
+
+                    # Launch concurrent process for question extraction and QA answering
+                    asyncio.run_coroutine_threadsafe(
+                        self.process_qa_results(text),
                         self.loop,
                     )
             elif event_type == "error":
@@ -109,6 +144,10 @@ async def audio_stream_endpoint(websocket: WebSocket):
 
     try:
         recognition.connect()
+        # Keep a small buffer to avoid overwhelming the SDK's internal loop
+        # Sending chunks too fast can sometimes cause the SDK's websocket to drop without error
+        chunk_counter = 0
+
         recognition.update_session(
             output_modalities=[MultiModality.TEXT],
             input_audio_format=AudioFormat.PCM_16000HZ_MONO_16BIT,
@@ -129,6 +168,11 @@ async def audio_stream_endpoint(websocket: WebSocket):
             if data:
                 audio_b64 = base64.b64encode(data).decode("utf-8")
                 recognition.append_audio(audio_b64)
+
+                # Tiny yield to prevent CPU starvation and allow the SDK callback thread to breathe
+                chunk_counter += 1
+                if chunk_counter % 5 == 0:
+                    await asyncio.sleep(0.01)
     except WebSocketDisconnect:
         logger.info("Client disconnected from WebSocket stream.")
     except Exception as e:

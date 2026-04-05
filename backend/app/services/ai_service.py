@@ -1,6 +1,7 @@
 """AI service for LLM-based image analysis using Volces Ark Responses API."""
 
 import json
+import asyncio
 import logging
 import os
 import re
@@ -250,3 +251,105 @@ class LLMService:
             result["explanation"] = f"JSON解析失败，原始输出: {content[:500]}..."
 
         return result
+
+    async def extract_interviewer_questions(self, transcript: str) -> list[str]:
+        """Extract interview questions from a speech transcript."""
+
+        prompt = (
+            "You are an expert technical interviewer assistant.\n"
+            "Analyze the following speech-to-text transcript from an interviewer.\n"
+            "Identify ALL distinct technical or behavioral questions asked by the interviewer.\n"
+            "If no questions are asked (e.g. greetings, statements, or incomplete sentences), "
+            "return an empty JSON array.\n"
+            "IMPORTANT: Your response MUST be a pure JSON array of strings.\n\n"
+            f"Transcript: {transcript}\n\n"
+            "JSON Array:"
+        )
+
+        try:
+            client = AsyncArk(
+                api_key=self.api_key,
+                base_url=self.api_base,
+            )
+
+            response = await client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": "You output only JSON arrays. No extra text."},
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.1,
+            )
+
+            content = response.choices[0].message.content.strip()
+            # Clean up potential markdown formatting code blocks
+            if content.startswith("```json"):
+                content = content[7:]
+            if content.startswith("```"):
+                content = content[3:]
+            if content.endswith("```"):
+                content = content[:-3]
+
+            content = content.strip()
+
+            questions = json.loads(content)
+            if isinstance(questions, list):
+                return questions
+            return []
+        except Exception as e:
+            logger.error(f"Error extracting questions: {e}")
+            return []
+
+    async def answer_single_question(self, question: str) -> str:
+        """Provide an answer to a single interview question."""
+        prompt = f"""
+你现在需要扮演一家科技公司程序岗位的面试者，任务是判断输入的句子是否是面试官提出的技术问题。
+以下是输入的句子：
+<sentence>
+{question}
+</sentence>
+请严格按照以下规则进行判断和操作：
+判断标准：
+1. 首先检查句子是否包含疑问词（如“什么”“怎么”“为什么”“哪里”“何时”“谁”等）、疑问语气或问号。
+2. 仅将与程序岗位面试相关的技术问题视为有效问题，例如“归并排序如何实现”；与面试无关的问题（如“你什么时候毕业？”）或非技术问题不属于有效范围。
+输出规则：
+- 若输入句子是符合要求的技术问题：请给出简洁、直接、抓住重点的回答，避免多余信息。
+- 若输入句子不是问题，或属于与面试无关的问题：不输出任何内容。
+请严格遵守上述所有要求执行任务。"""
+
+        try:
+            client = AsyncArk(
+                api_key=self.api_key,
+                base_url=self.api_base,
+            )
+
+            response = await client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.5,
+            )
+
+            return response.choices[0].message.content.strip()
+        except Exception as e:
+            logger.error(f"Error answering question '{question}': {e}")
+            return "Failed to generate answer."
+
+    async def process_interviewer_transcript(self, transcript: str) -> list[Dict[str, str]]:
+        """
+        Process the transcript from the interviewer, extract questions,
+        and concurrently answer all of them to support multiple questions.
+        """
+        questions = await self.extract_interviewer_questions(transcript)
+
+        if not questions:
+            return []
+
+        # Concurrently generate answers for all detected questions (Multi-threading / Async execution)
+        tasks = [self.answer_single_question(q) for q in questions]
+        answers = await asyncio.gather(*tasks)
+
+        results = [{"question": q, "answer": ans} for q, ans in zip(questions, answers)]
+
+        return results
