@@ -88,7 +88,19 @@
   - 自动 API 文档（Swagger + ReDoc）
   - 缓存机制：相同screenshot_id返回已有解答，避免重复调用LLM
 
----
+### 7. 实时语音识别与回答面试官问题 ✅
+- **识别模块**: `app/api/audio.py` - `StreamRecognitionCallback`
+- **AI 模块**: `app/services/ai_service.py` - `LLMService`
+- **功能特性**:
+  - **实时 ASR**: 集成阿里云 Dashscope (Qwen Omni) 实现 16kHz PCM 流式语音转录。
+  - **问题提取**: 自动从面试对话中识别并提取多个独立的面试问题。
+  - **并发解答**: 使用 `asyncio.gather` 并行调用 LLM 接口，支持面试官同时提出多个问题时的快速响应。
+  - **交互体验**: WebSocket 实时推送转录文本、分析状态及 AI 生成的参考答案。
+  - **流控优化**: 实现了异步延时流控，防止高频音频发送导致 SDK 回调线程饥饿。
+- **核心方法**: 
+  - `extract_interviewer_questions(transcript)`: 识别并提取问题列表。
+  - `answer_single_question(question)`: 生成单个问题的参考回答。
+  - `process_interviewer_transcript(transcript)`: 并发处理整段对话的 QA 闭环。
 
 ## 📂 项目文件结构
 
