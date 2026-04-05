@@ -1,0 +1,22 @@
+[MASTER]
+max-line-length = 100
+jobs = 1
+ignore-long-lines = ^\s*(# )?<?https?://\S+>?$
+
+[MESSAGES CONTROL]
+disable = 
+    C0111,  # missing-docstring
+    R0903,  # too-few-public-methods
+    R0913,  # too-many-arguments
+    W0212,  # protected-access
+    C0103,  # invalid-name (for tests and fixtures)
+    C0415,  # import-outside-toplevel (for lazy imports)
+
+[DESIGN]
+max-attributes = 10
+max-arguments = 10
+
+[SIMILARITIES]
+min-similarity-lines = 5
+ignore-comments = yes
+ignore-docstrings = yes
