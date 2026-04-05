@@ -64,16 +64,39 @@ pip install -r requirements.txt
 # Copy example to .env
 cp .env.example .env
 
-# Edit .env and add your OpenAI API key
-OPENAI_API_KEY=sk-your_key_here
+# Edit .env - update these values:
+# - API_KEY: Your LLM API key (OpenAI, DeepSeek, ByteDance Doubao, etc.)
+# - MODEL: Model name (e.g., gpt-4-turbo, gpt-4-vision-preview)
+# - BASE_URL: API endpoint URL
+# - DATABASE_URL: PostgreSQL connection string (default is set)
 ```
 
-### 4. Create Database
+### 4. Setup PostgreSQL Database
 
 ```bash
-# Database is automatically created on first run with SQLite
-# For PostgreSQL, set DATABASE_URL in .env and run migrations
+# Using the provided setup script (requires Docker)
+bash setup_postgres.sh
+
+# This will:
+# - Create PostgreSQL container (postgres:15-alpine)
+# - Create database and user
+# - Expose on localhost:5432
+
+# Initialize database tables
+python init_db.py
 ```
+
+Alternative: Use your existing PostgreSQL instance by updating `DATABASE_URL` in `.env`
+
+## Database
+
+This project uses **PostgreSQL** for data persistence.
+
+**Tables Created:**
+- `screenshots` - Screenshot records with image data
+- `solutions` - AI-generated solutions linked to screenshots
+
+For complete database setup guide, see [DATABASE.md](../DATABASE.md)
 
 ## Running the Application
 

@@ -2,13 +2,13 @@
 
 from app.api import screenshot_router
 from app.core.config import settings
-from app.core.database import Base, engine
+from app.core.database import init_db
 from app.core.logging import logger
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Initialize database
+init_db()
 
 
 def create_app() -> FastAPI:

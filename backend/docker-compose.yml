@@ -8,32 +8,41 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:///./test.db
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DATABASE_URL=postgresql://interviewcheater:${POSTGRES_PASSWORD:-interviewcheater}@db:5432/interviewcheater
+      - BASE_URL=${BASE_URL:-https://api.openai.com/v1}
+      - API_KEY=${API_KEY}
+      - MODEL=${MODEL:-gpt-4-turbo}
       - ENVIRONMENT=development
       - DEBUG=true
     volumes:
       - .:/app
       - ./uploads:/app/uploads
       - ./logs:/app/logs
-    command: uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+    command: sh -c "sleep 5 && uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload"
+    depends_on:
+      - db
     networks:
       - interviewcheater-network
 
-  # PostgreSQL Database (Optional)
+  # PostgreSQL Database
   db:
     image: postgres:15-alpine
     container_name: interviewcheater-db
     environment:
       POSTGRES_USER: interviewcheater
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-interviewcheater}
       POSTGRES_DB: interviewcheater
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
     networks:
       - interviewcheater-network
-    profiles:
-      - with-postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U interviewcheater"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   # Redis Cache (Optional)
   redis:
@@ -50,9 +59,3 @@ networks:
 
 volumes:
   postgres_data:
-
-# Usage:
-# - Default (SQLite): docker-compose up
-# - With PostgreSQL: docker-compose --profile with-postgres up
-# - With Redis: docker-compose --profile with-redis up
-# - Full stack: docker-compose --profile with-postgres --profile with-redis up
