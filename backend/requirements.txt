@@ -4,6 +4,7 @@ sqlalchemy==2.0.49
 pydantic==2.12.5
 pydantic-settings==2.13.1
 httpx==0.28.1
+volcengine-python-sdk[ark]
 pytest==9.0.2
 pytest-asyncio==1.3.0
 pillow==12.2.0

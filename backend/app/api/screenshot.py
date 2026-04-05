@@ -189,17 +189,18 @@ async def analyze_screenshot_and_solve(
                 ),
             )
 
-        # Get image
+        # Get image path
         logger.info(f"Analyzing screenshot {screenshot_id} with LLM")
-        image_base64 = screenshot.image_base64
-        if not image_base64:
-            # Read from file if not in memory
-            with open(screenshot.image_path, "rb") as f:
-                image_base64 = base64.b64encode(f.read()).decode("utf-8")
+        image_path = screenshot.image_path
+        if not image_path:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Screenshot {screenshot_id} has no valid image path"
+            )
 
-        # Initialize LLM service (OpenAI-compatible API from .env)
+        # Initialize LLM service (Volces Ark Responses API from .env)
         llm_service = LLMService()
-        analysis_result = await llm_service.analyze_and_solve_from_image(image_base64)
+        analysis_result = await llm_service.analyze_and_solve_from_image(image_path)
 
         data = analysis_result["data"]
 

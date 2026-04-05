@@ -1,28 +1,40 @@
-version: '3.8'
-
 services:
   # FastAPI Backend
   api:
     build: .
     container_name: interviewcheater-api
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     environment:
       - DATABASE_URL=postgresql://interviewcheater:${POSTGRES_PASSWORD:-interviewcheater}@db:5432/interviewcheater
       - BASE_URL=${BASE_URL:-https://api.openai.com/v1}
       - API_KEY=${API_KEY}
       - MODEL=${MODEL:-gpt-4-turbo}
       - ENVIRONMENT=development
-      - DEBUG=true
+      - DEBUG=false
+      - LOG_LEVEL=INFO
     volumes:
       - .:/app
       - ./uploads:/app/uploads
       - ./logs:/app/logs
-    command: sh -c "sleep 5 && uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload"
+    command: >
+      sh -c "
+      echo 'Waiting for PostgreSQL...' &&
+      sleep 15 &&
+      echo 'Starting API...' &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+      "
     depends_on:
       - db
     networks:
       - interviewcheater-network
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
   # PostgreSQL Database
   db:
@@ -35,23 +47,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     networks:
       - interviewcheater-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U interviewcheater"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
       retries: 5
-
-  # Redis Cache (Optional)
-  redis:
-    image: redis:7-alpine
-    container_name: interviewcheater-redis
-    networks:
-      - interviewcheater-network
-    profiles:
-      - with-redis
+    restart: unless-stopped
 
 networks:
   interviewcheater-network:
