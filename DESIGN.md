@@ -30,19 +30,25 @@
 
 ### 2.1 屏幕截图与题目解答 (Screenshot & Problem Solving)
 **功能描述**: 
-- 用户可主动触发屏幕截图
-- 系统利用视觉AI识别题目内容
-- 基于题目类型调用相应的AI模型
-- 返回解答步骤和代码示例
+- 用户可主动触发屏幕截图上传
+- 系统将截图直接发送给LLM进行识别和解答（端到端处理）
+- LLM完成题目识别、理解和代码生成
+- 返回完整的解答步骤、代码示例和复杂度分析
 
-**输入**: 屏幕区域坐标或整屏截图
-**输出**: 题目识别结果、解释、代码解答、时间复杂度分析
+**输入**: 屏幕截图图片文件（PNG/JPG/GIF/BMP）
+**输出**: 题目识别结果、解题思路、代码解答、时间复杂度、空间复杂度分析
+
+**处理流程**:
+1. 上传截图 (`POST /api/v1/screenshot/capture`) - 保存图片到数据库
+2. 分析并生成解答 (`POST /api/v1/screenshot/analyze`) - LLM直接处理base64图片，一步完成识别+解答
 
 **关键子模块**:
-- `ScreenCapture`: 屏幕截图引擎
-- `OCR & Vision`: 题目文本识别
-- `ProblemAnalyzer`: 问题分类和分析
-- `SolutionGenerator`: AI解答生成
+- `ScreenshotManagement`: 截图上传、存储、管理
+- `LLMService`: OpenAI兼容API调用（直接处理图片）
+  - 图片识别（从base64直接分析）
+  - 题目理解
+  - 代码生成
+- `SolutionPersistence`: 解答结果存储
 
 ### 2.2 语音实时监听与分析 (Voice Monitoring & Analysis)
 **功能描述**:
@@ -136,11 +142,17 @@
 
 #### 场景1: 用户屏幕截图解题流程
 ```
-用户 → Web前端 → API网关 → 屏幕截图模块 → Vision AI
-  ↓                                          ↓
-数据库存储 ← 题目分析模块 ← ProblemAnalyzer ← OCR模块
+用户 → Web前端 → API网关 → 截图上传模块
+  ↓                           ↓
+  └─────────────────────── 数据库存储 ────────┐
+                                               ↓
+                          提取base64 → LLM API (OpenAI/Doubao)
+                                               ↓
+                          识别题目+生成解答（一体化处理）
+                                               ↓
+数据库存储解答 ← 解答结果 ← 解析LLM响应(Markdown)
   ↓
-UI展示答案 ← 解答生成 ← LLM (GPT-4/Claude)
+UI展示答案 + 代码 + 复杂度
 ```
 
 #### 场景2: 实时语音监听流程
@@ -203,98 +215,93 @@ UI展示答案 ← 解答生成 ← LLM (GPT-4/Claude)
 #### 5.1.1 API接口设计
 ```
 POST /api/v1/screenshot/capture
-请求体:
+请求体: multipart/form-data
 {
-    "region": {
-        "x": 0,
-        "y": 0,
-        "width": 1920,
-        "height": 1080
-    },
-    "format": "png",  // 图像格式
-    "quality": 95     // 压缩质量
+    "file": <binary image file>,
+    "user_id": "user_123",
+    "session_id": "session_456"
 }
 
 响应:
 {
     "status": "success",
-    "task_id": "task_uuid_123",
-    "screenshot_url": "/api/v1/screenshot/image/task_uuid_123",
+    "id": "screenshot_uuid_123",
+    "user_id": "user_123",
+    "session_id": "session_456",
+    "image_path": "/uploads/image.png",
+    "image_size": 45632,
+    "captured_at": "2026-04-04T10:30:00Z",
     "created_at": "2026-04-04T10:30:00Z"
 }
 
-POST /api/v1/problem/analyze
-请求体:
+POST /api/v1/screenshot/analyze
+请求体: application/json
 {
-    "image_url": "/api/v1/screenshot/image/task_uuid_123",
-    "problem_type": "coding",  // 可选: coding, mcq, essay
-    "ai_model": "gpt-4v"       // 可选
+    "screenshot_id": "screenshot_uuid_123"
 }
 
 响应:
 {
     "status": "success",
-    "problem_id": "prob_uuid_456",
-    "recognized_text": "Given an array of integers nums and an integer target...",
-    "problem_type": "coding",
-    "difficulty": "medium",
-    "language": "english",
+    "screenshot_id": "screenshot_uuid_123",
     "solution": {
-        "approach": "Two-pointer technique",
-        "explanation": "...",
-        "code": "...",
-        "complexity": {
-            "time": "O(n)",
-            "space": "O(1)"
-        }
-    },
-    "confidence_score": 0.95
+        "id": "solution_uuid_456",
+        "screenshot_id": "screenshot_uuid_123",
+        "approach": "使用哈希表...",
+        "explanation": "详细的算法步骤说明...",
+        "code_solution": "def twoSum(nums, target):\n    ...",
+        "code_language": "python",
+        "time_complexity": "O(n)",
+        "space_complexity": "O(n)",
+        "created_at": "2026-04-04T10:30:05Z"
+    }
 }
 ```
+
+**API特性**:
+- 直接处理base64编码的图片
+- LLM一体化处理（识别题目+生成解答）
+- 缓存机制：相同screenshot_id的多次请求直接返回已有解答
+- 支持任何OpenAI兼容的LLM API（OpenAI, DeepSeek, Doubao等）
 
 #### 5.1.2 数据库设计
 ```sql
 -- 截图记录表
 CREATE TABLE screenshots (
     id UUID PRIMARY KEY,
-    user_id UUID NOT NULL,
-    session_id UUID NOT NULL,
+    user_id VARCHAR(255) NOT NULL,
+    session_id VARCHAR(255) NOT NULL,
     image_path VARCHAR(500),
     image_size INTEGER,
+    image_base64 TEXT,  -- Base64编码的图片，便于直接处理
     captured_at TIMESTAMP,
     created_at TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(id),
-    FOREIGN KEY (session_id) REFERENCES sessions(id)
+    INDEX idx_session (session_id),
+    INDEX idx_user (user_id)
 );
 
--- 题目识别结果表
-CREATE TABLE problems (
-    id UUID PRIMARY KEY,
-    screenshot_id UUID NOT NULL,
-    recognized_text TEXT,
-    problem_type VARCHAR(50),
-    difficulty VARCHAR(20),
-    language VARCHAR(20),
-    extracted_metadata JSONB,
-    created_at TIMESTAMP,
-    FOREIGN KEY (screenshot_id) REFERENCES screenshots(id)
-);
-
--- 解答方案表
+-- 解答方案表（直接关联到screenshot，无中间问题表）
 CREATE TABLE solutions (
     id UUID PRIMARY KEY,
-    problem_id UUID NOT NULL,
-    ai_model VARCHAR(50),
-    approach TEXT,
-    explanation TEXT,
-    code_solution TEXT,
-    time_complexity VARCHAR(50),
-    space_complexity VARCHAR(50),
-    confidence_score FLOAT,
+    screenshot_id UUID NOT NULL UNIQUE,
+    approach TEXT,              -- 解题思路和算法说明
+    explanation TEXT,           -- 详细的代码解释
+    code_solution TEXT,         -- 完整的代码实现
+    code_language VARCHAR(50),  -- 编程语言，默认python
+    time_complexity VARCHAR(50),    -- 时间复杂度 e.g., O(n)
+    space_complexity VARCHAR(50),   -- 空间复杂度 e.g., O(n)
+    raw_response JSON,          -- 原始LLM响应（调试用）
     created_at TIMESTAMP,
-    FOREIGN KEY (problem_id) REFERENCES problems(id)
+    FOREIGN KEY (screenshot_id) REFERENCES screenshots(id) ON DELETE CASCADE,
+    INDEX idx_screenshot (screenshot_id)
 );
 ```
+
+**设计说明**:
+- 移除了设计中的独立Problem表
+- Solution直接关联Screenshot，保持1对1关系（每个截图最多一个解答）
+- image_base64存储在Screenshot中，便于LLM直接处理
+- raw_response字段保存原始LLM响应，用于调试和审计
 
 ### 5.2 语音监听与分析
 

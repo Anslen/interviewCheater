@@ -5,8 +5,8 @@
 This is the AI-powered backend service for screenshot analysis and LeetCode problem solving. It provides REST APIs to:
 
 1. **Capture Screenshots** - Save interview screenshots
-2. **Analyze Problems** - Use Vision AI (GPT-4V) to recognize LeetCode problems
-3. **Generate Solutions** - Use LLM to generate optimized solutions with explanations
+2. **Analyze & Solve** - Use LLM to directly recognize and solve LeetCode problems
+3. **Generate Solutions** - Provide complete solutions with explanation
 4. **Store Results** - Persist all data in a database for audit and review
 
 ## Project Structure
@@ -136,63 +136,38 @@ Response:
 
 ### Problem Analysis & Solution
 
-#### Analyze Screenshot (Vision AI + Solution Generation)
+#### Analyze Screenshot (LLM Direct Analysis)
 ```bash
 POST /api/v1/screenshot/analyze
 Content-Type: application/json
 
 Request Body:
 {
-    "screenshot_id": "uuid",
-    "ai_model": "gpt-4-vision-preview"  # optional
+    "screenshot_id": "uuid"
 }
 
 Response:
 {
     "status": "success",
     "screenshot_id": "uuid",
-    "problem_id": "uuid",
-    "problem": {
-        "id": "uuid",
-        "screenshot_id": "uuid",
-        "problem_title": "Two Sum",
-        "problem_number": 1,
-        "recognized_text": "Given an array of integers...",
-        "problem_type": "coding",
-        "difficulty": "easy",
-        "language": "english",
-        "confidence_score": 0.95,
-        "created_at": "2026-04-04T10:30:00Z"
-    },
     "solution": {
-        "id": "uuid",
-        "problem_id": "uuid",
-        "ai_model": "gpt-4-vision-preview",
-        "approach": "Use a hash map to store seen numbers...",
-        "explanation": "We iterate once through the array...",
-        "code_solution": "def twoSum(nums, target):\n    seen = {}\n    ...",
+        "id": "solution_uuid",
+        "screenshot_id": "uuid",
+        "approach": "使用哈希表存储已见数字...",
+        "explanation": "我们遍历数组，对每个数字...",
+        "code_solution": "def twoSum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        ...",
         "code_language": "python",
         "time_complexity": "O(n)",
         "space_complexity": "O(n)",
-        "confidence_score": 0.95,
         "created_at": "2026-04-04T10:30:00Z"
     }
 }
 ```
 
-#### Get Problem Details
-```bash
-GET /api/v1/screenshot/problem/{problem_id}
-
-Response: Problem object (see above)
-```
-
-#### Get Solution Details
-```bash
-GET /api/v1/screenshot/solution/{solution_id}
-
-Response: Solution object (see above)
-```
+**特性**:
+- LLM直接处理base64图片，**无需OCR预处理**
+- 一个API调用完成识别 + 解答生成
+- 缓存机制：相同screenshot_id的多次请求返回已有解答
 
 ## Testing
 

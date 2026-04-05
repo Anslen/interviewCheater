@@ -21,71 +21,72 @@
   - 自动元数据提取
 
 ### 2. Vision AI 图像识别 ✅
-- **模块**: `app/services/ai_service.py` - `VisionAIService`
+- **模块**: `app/services/ai_service.py` - `LLMService`
 - **功能**:
-  - 集成 OpenAI GPT-4V API
+  - 集成 OpenAI 兼容 API（OpenAI GPT-4, Doubao等）
+  - **直接处理base64图片**（无需OCR预处理）
   - LeetCode 问题自动识别
-  - 元数据提取（问题号、难度、题目文本）
-  - 置信度评分
+  - 代码解答生成
+  - 元数据提取（复杂度、思路等）
+- **方法**: `analyze_and_solve_from_image(image_base64)`
+  - 输入：Base64编码的图片
+  - 输出：题目识别 + 代码解答（端到端一步完成）
 - **识别内容**:
-  - 问题标题 (Title)
-  - 问题号 (Problem Number)
-  - 难度级别 (Easy/Medium/Hard)
-  - 问题描述完整文本
-  - 示例和约束
+  - 问题标题、难度级别
+  - 问题描述和约束条件
+  - 解题思路
+  - 完整代码实现
+  - 时间复杂度、空间复杂度
 
-### 3. 问题分析与结构化 ✅
-- **模块**: `app/services/ai_service.py` - `ProblemAnalyzerService`
+### 3. 问题分析与解答生成 ✅
+- **模块**: `app/services/ai_service.py` - `LLMService._parse_image_analysis_response()`
 - **功能**:
-  - JSON 标准化格式输出
-  - 文本解析和清洁
-  - 元数据提取和验证
-  - 多语言支持
-  - 降级处理 (Vision AI 失败时的文本解析)
+  - Markdown 格式解析
+  - 提取题目信息（标题、难度等）
+  - 提取解答内容（思路、代码、复杂度分析）
+- **设计亮点**:
+  - **无需单独Vision AI + OCR步骤**：LLM直接处理图片
+  - **端到端处理**：一个API调用完成识别 + 解答
 
 ### 4. LLM 解答生成 ✅
 - **模块**: `app/services/ai_service.py` - `LLMService`
 - **功能**:
-  - 集成 OpenAI GPT-4 Turbo API
+  - 集成 OpenAI 兼容 API（默认使用字节跳动Doubao）
   - 自动生成完整代码解决方案
   - 算法思路讲解
   - 复杂度分析
-  - 代码注释和解释
-- **生成内容**:
-  ```
-  ✅ 算法方法论
-  ✅ Python 代码实现
-  ✅ 时间复杂度 O(...)
-  ✅ 空间复杂度 O(...)
-  ✅ 详细的逐行解释
-  ```
+- **方法**: `analyze_and_solve_from_image(image_base64)`
+  - **特点**：使用有结构的Prompt引导LLM输出Markdown格式
+  - Prompt包含：任务说明、输出格式要求、详细步骤指引
 
 ### 5. 数据库持久化 ✅
 - **模型**: 
-  - `Screenshot` - 截图记录
-  - `Problem` - 题目信息
-  - `Solution` - 解答方案
+  - `Screenshot` - 截图记录（保存图片路径、大小、base64等）
+  - `Solution` - 解答方案（直接关联Screenshot，无中间Problem表）
 - **功能**:
   - ORM 映射 (SQLAlchemy)
-  - 关系管理 (一对多)
+  - 关系管理 (Screenshot一对一Solution)
   - 自动时间戳
-  - JSON 元数据存储
+  - JSON 元数据存储（raw_response）
   - SQLite (开发) / PostgreSQL (生产)
+- **设计改进**:
+  - **移除了Problem表**：设计中有但实现中优化移除
+  - Solution直接关联Screenshot
+  - 节省数据库表和查询操作
 
 ### 6. RESTful API 完整实现 ✅
 - **路由**: `app/api/screenshot.py`
 - **端点**:
   - `POST /api/v1/screenshot/capture` - 上传截图
-  - `GET /api/v1/screenshot/{id}` - 获取截图
+  - `GET /api/v1/screenshot/{id}` - 获取截图详情
   - `DELETE /api/v1/screenshot/{id}` - 删除截图
-  - `POST /api/v1/screenshot/analyze` - 分析并生成解答
-  - `GET /api/v1/screenshot/problem/{id}` - 获取问题
-  - `GET /api/v1/screenshot/solution/{id}` - 获取解答
+  - `POST /api/v1/screenshot/analyze` - 分析并生成解答（**端到端一步**）
 - **特性**:
   - 标准化错误响应
-  - 输入验证
-  - Pydantic schema
-  - 自动 API 文档
+  - 输入验证（图片格式、大小）
+  - Pydantic schema 自动验证
+  - 自动 API 文档（Swagger + ReDoc）
+  - 缓存机制：相同screenshot_id返回已有解答，避免重复调用LLM
 
 ---
 
@@ -103,33 +104,36 @@ backend/
 │   │   └── logging.py              # 日志配置
 │   ├── models/
 │   │   ├── __init__.py
-│   │   └── problem.py              # ORM 数据模型 (Screenshot, Problem, Solution)
+│   │   └── problem.py              # ORM 数据模型 (Screenshot, Solution)
 │   ├── schemas/
 │   │   ├── __init__.py
 │   │   └── problem.py              # Pydantic 请求/响应模型
 │   ├── services/
 │   │   ├── __init__.py
-│   │   ├── ai_service.py           # Vision AI & LLM 服务
-│   │   └── problem_service.py      # 数据库业务逻辑
+│   │   ├── ai_service.py           # LLM 服务（直接处理base64图片）
+│   │   └── problem_service.py      # 数据库业务逻辑 (ScreenshotService, SolutionService)
 │   └── api/
 │       ├── __init__.py
 │       └── screenshot.py           # API 端点实现
 ├── tests/
 │   ├── __init__.py
 │   ├── conftest.py                 # Pytest 配置和 fixtures
-│   ├── test_services.py            # 单元测试 (7 个测试类, 30+ 测试方法)
-│   └── test_api.py                 # 集成测试 (6 个测试类, 15+ 测试方法)
+│   ├── test_services.py            # 单元测试 (服务层)
+│   └── test_api.py                 # 集成测试 (API层)
 ├── requirements.txt                # 依赖列表
 ├── pytest.ini                      # Pytest 配置
-├── .gitignore                      # Git 忽略规则
-├── .env.example                    # 环境变量示例
+├── .env                            # 环境变量配置（含LLM API密钥）
 ├── run.py                          # 开发服务器启动脚本
-├── example_usage.py                # API 使用示例
 ├── Dockerfile                      # Docker 镜像定义
 ├── docker-compose.yml              # Docker Compose 配置
-├── README.md                       # 完整项目文档
+├── README.md                       # 项目文档
 └── pytest.ini                      # 测试配置
 ```
+
+**关键模块说明**:
+- `ai_service.py`: 核心LLMService，直接接收base64图片，**一步完成识别+解答**
+- `problem_service.py`: ScreenshotService和SolutionService（无ProblemService）
+- `problem.py` (models): 仅需Screenshot和Solution两个模型
 
 ---
 
