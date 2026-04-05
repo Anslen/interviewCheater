@@ -3,6 +3,7 @@
 from app.services import (
     ScreenshotService,
     SolutionService,
+    LLMService,
 )
 
 
@@ -178,6 +179,14 @@ class TestSolutionService:
         assert latest is not None
         assert latest.id == sol2.id
 
+
+class TestLLMService:
+    """Tests for LLMService."""
+
+    def test_build_solution_prompt(self):
+        """Test prompt formulation."""
+        service = LLMService()
+        problem_title = "Two Sum"
         problem_text = "Given an array of integers nums and an integer target..."
         prompt = service._build_solution_prompt(problem_title, problem_text, "python")
 
@@ -190,7 +199,7 @@ class TestSolutionService:
 
     def test_parse_solution(self):
         """Test solution parsing from response."""
-        service = DeepSeekLLMService()
+        service = LLMService()
 
         content = """## Approach
 Use a hash map to store seen numbers for O(1) lookup.
@@ -231,7 +240,9 @@ Try sorting approach."""
         assert settings.API_KEY != "" or settings.API_KEY == ""
         assert settings.MODEL != "" or settings.MODEL == ""
 
-        service = DeepSeekLLMService()
-        assert service.api_base == settings.BASE_URL or service.api_base == "https://api.deepseek.com"
+        service = LLMService()
+        assert (
+            service.api_base == settings.BASE_URL or service.api_base == "https://api.deepseek.com"
+        )
         assert service.model == settings.MODEL
         assert service.api_key == settings.API_KEY

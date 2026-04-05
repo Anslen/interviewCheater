@@ -2,7 +2,7 @@
 
 import base64
 import logging
-import uuid
+
 
 from app.core.config import settings
 from app.core.database import get_db
@@ -164,14 +164,10 @@ async def analyze_screenshot_and_solve(
         # Get screenshot
         screenshot = ScreenshotService.get_screenshot(db, screenshot_id)
         if not screenshot:
-            raise HTTPException(
-                status_code=404, detail=f"Screenshot {screenshot_id} not found"
-            )
+            raise HTTPException(status_code=404, detail=f"Screenshot {screenshot_id} not found")
 
         # Check if solution already exists
-        existing_solution = SolutionService.get_latest_solution_by_screenshot(
-            db, screenshot_id
-        )
+        existing_solution = SolutionService.get_latest_solution_by_screenshot(db, screenshot_id)
         if existing_solution:
             return AnalyzeScreenshotResponse(
                 status="success",
@@ -194,8 +190,7 @@ async def analyze_screenshot_and_solve(
         image_path = screenshot.image_path
         if not image_path:
             raise HTTPException(
-                status_code=400,
-                detail=f"Screenshot {screenshot_id} has no valid image path"
+                status_code=400, detail=f"Screenshot {screenshot_id} has no valid image path"
             )
 
         # Initialize LLM service (Volces Ark Responses API from .env)
@@ -238,5 +233,3 @@ async def analyze_screenshot_and_solve(
     except Exception as e:
         logger.error(f"Error analyzing screenshot: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Failed to analyze screenshot: {str(e)}")
-
-

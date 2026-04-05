@@ -15,7 +15,9 @@ class Settings(BaseSettings):
     # Supports OpenAI, DeepSeek, or any OpenAI-compatible API
     # All credentials are loaded from environment variables (.env file)
     # SECURITY: These are never accepted from API requests or external input
-    BASE_URL: str = "https://api.openai.com/v1"  # OpenAI API base URL (override in .env for other providers)
+    BASE_URL: str = (
+        "https://api.openai.com/v1"  # OpenAI API base URL (override in .env for other providers)
+    )
     API_KEY: str = ""  # API key from environment (required)
     MODEL: str = "gpt-4-turbo"  # Model name (e.g., gpt-4, gpt-3.5-turbo, deepseek-chat)
 

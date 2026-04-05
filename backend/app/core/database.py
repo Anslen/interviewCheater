@@ -19,11 +19,13 @@ engine_kwargs = {
 # PostgreSQL specific settings
 if is_postgresql:
     # Use connection pooling for PostgreSQL
-    engine_kwargs.update({
-        "pool_pre_ping": True,  # Verify connections before using
-        "pool_size": 10,
-        "max_overflow": 20,
-    })
+    engine_kwargs.update(
+        {
+            "pool_pre_ping": True,  # Verify connections before using
+            "pool_size": 10,
+            "max_overflow": 20,
+        }
+    )
 else:
     # SQLite specific settings
     engine_kwargs["connect_args"] = {"check_same_thread": False}
@@ -44,7 +46,7 @@ def receive_connect(dbapi_conn, connection_record):
     if is_postgresql:
         # Enable UUID support for PostgreSQL
         try:
-            dbapi_conn.execute("CREATE EXTENSION IF NOT EXISTS \"uuid-ossp\"")
+            dbapi_conn.execute('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
         except Exception as e:
             logger.debug(f"UUID extension already exists or could not be created: {e}")
 

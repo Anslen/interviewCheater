@@ -2,8 +2,7 @@
 
 import io
 
-import pytest
-from app.services import ScreenshotService, SolutionService
+from app.services import ScreenshotService
 
 
 class TestScreenshotAPI:
@@ -84,7 +83,9 @@ class TestAnalyzeScreenshotAPI:
 
     def test_analyze_screenshot_not_found(self, client):
         """Test analyzing nonexistent screenshot."""
-        response = client.post("/api/v1/screenshot/analyze", params={"screenshot_id": "nonexistent"})
+        response = client.post(
+            "/api/v1/screenshot/analyze", params={"screenshot_id": "nonexistent"}
+        )
 
         assert response.status_code == 404
         assert "not found" in response.json()["detail"].lower()
@@ -110,4 +111,3 @@ class TestHealthAndRoot:
         data = response.json()
         assert "InterviewCheater API" in data["message"]
         assert "docs_url" in data
-

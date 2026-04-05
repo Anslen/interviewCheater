@@ -11,7 +11,7 @@ from dashscope.audio.qwen_omni import (
     OmniRealtimeConversation,
     OmniRealtimeCallback,
     AudioFormat,
-    MultiModality
+    MultiModality,
 )
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
@@ -19,6 +19,7 @@ from app.core.config import settings
 
 router = APIRouter(prefix="/audio", tags=["Audio Transcription"])
 logger = logging.getLogger(__name__)
+
 
 class StreamRecognitionCallback(OmniRealtimeCallback):
     """Callback for handling real-time ASR events from Dashscope Qwen Omni."""
@@ -31,8 +32,8 @@ class StreamRecognitionCallback(OmniRealtimeCallback):
     def on_open(self) -> None:
         logger.info("Dashscope ASR connection opened.")
         asyncio.run_coroutine_threadsafe(
-            self.websocket.send_json({"event": "connected", "message": "ASR engine ready."}), 
-            self.loop
+            self.websocket.send_json({"event": "connected", "message": "ASR engine ready."}),
+            self.loop,
         )
 
     def on_close(self, close_status_code, close_msg) -> None:
@@ -42,42 +43,38 @@ class StreamRecognitionCallback(OmniRealtimeCallback):
         try:
             if isinstance(response, str):
                 response = json.loads(response)
-                
+
             event_type = response.get("type", "")
-            
+
             # 根据千问实时语音识别文档解析回调事件：
             if event_type == "conversation.item.input_audio_transcription.text":
                 # Some API versions return 'text', others use 'stash'
                 text = response.get("text", response.get("stash", ""))
                 if text:
                     asyncio.run_coroutine_threadsafe(
-                        self.websocket.send_json({
-                            "event": "transcription",
-                            "text": text,
-                            "is_final": False
-                        }), 
-                        self.loop
+                        self.websocket.send_json(
+                            {"event": "transcription", "text": text, "is_final": False}
+                        ),
+                        self.loop,
                     )
             elif event_type == "conversation.item.input_audio_transcription.completed":
                 text = response.get("transcript", "")
                 if text:
                     asyncio.run_coroutine_threadsafe(
-                        self.websocket.send_json({
-                            "event": "transcription",
-                            "text": text,
-                            "is_final": True
-                        }), 
-                        self.loop
+                        self.websocket.send_json(
+                            {"event": "transcription", "text": text, "is_final": True}
+                        ),
+                        self.loop,
                     )
             elif event_type == "error":
                 err_msg = response.get("error", {}).get("message", "Unknown error")
                 logger.error(f"Dashscope ASR error: {err_msg}")
                 asyncio.run_coroutine_threadsafe(
-                    self.websocket.send_json({"event": "error", "message": err_msg}), 
-                    self.loop
+                    self.websocket.send_json({"event": "error", "message": err_msg}), self.loop
                 )
         except Exception as e:
             logger.error(f"Error parsing on_event message: {e}")
+
 
 @router.websocket("/stream")
 async def audio_stream_endpoint(websocket: WebSocket):
@@ -85,28 +82,31 @@ async def audio_stream_endpoint(websocket: WebSocket):
     await websocket.accept()
     loop = asyncio.get_running_loop()
     callback = StreamRecognitionCallback(websocket, loop)
-    
-    model = os.getenv("DASHSCOPE_MODEL", getattr(settings, "DASHSCOPE_MODEL", "qwen3-asr-flash-realtime-2026-02-10"))
+
+    model = os.getenv(
+        "DASHSCOPE_MODEL",
+        getattr(settings, "DASHSCOPE_MODEL", "qwen3-asr-flash-realtime-2026-02-10"),
+    )
     api_key = os.getenv("DASHSCOPE_API_KEY", getattr(settings, "DASHSCOPE_API_KEY", ""))
-    
+
     if not api_key:
         logger.error("DASHSCOPE_API_KEY is not set.")
         await websocket.close(code=1011, reason="API key is missing")
         return
-        
+
     dashscope.api_key = api_key
 
     # Passing url to connect successfully and avoiding unnecessary manual headers override
     recognition = OmniRealtimeConversation(
         model=model,
-        api_key=api_key,   # pass the api_key directly here
-        url='wss://dashscope.aliyuncs.com/api-ws/v1/realtime',
-        callback=callback
+        api_key=api_key,  # pass the api_key directly here
+        url="wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+        callback=callback,
     )
-    
+
     # 注入自身到回调
     callback.conversation = recognition
-    
+
     try:
         recognition.connect()
         recognition.update_session(
@@ -116,18 +116,18 @@ async def audio_stream_endpoint(websocket: WebSocket):
             enable_turn_detection=True,
             turn_detection_type="server_vad",
             turn_detection_threshold=0.0,
-            turn_detection_silence_duration_ms=400
+            turn_detection_silence_duration_ms=400,
         )
     except Exception as e:
         logger.error(f"Session update failed: {e}")
         await websocket.close(code=1011, reason="Server session setup failed")
         return
-        
+
     try:
         while True:
             data = await websocket.receive_bytes()
             if data:
-                audio_b64 = base64.b64encode(data).decode('utf-8')
+                audio_b64 = base64.b64encode(data).decode("utf-8")
                 recognition.append_audio(audio_b64)
     except WebSocketDisconnect:
         logger.info("Client disconnected from WebSocket stream.")
@@ -136,5 +136,5 @@ async def audio_stream_endpoint(websocket: WebSocket):
     finally:
         try:
             recognition.close()
-        except:
+        except Exception:
             pass

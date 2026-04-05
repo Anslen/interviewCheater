@@ -15,15 +15,15 @@ logger = logging.getLogger(__name__)
 
 class LLMService:
     """Service for analyzing and solving LeetCode problems from images using Volces Ark API.
-    
+
     Uses the Responses API with file path support for direct local file upload.
     The SDK automatically handles file upload via Files API.
-    
+
     Configuration via environment variables (.env):
     - BASE_URL: Ark API endpoint (default: https://ark.cn-beijing.volces.com/api/v3)
     - API_KEY: API key for authentication (required)
     - MODEL: Model name to use (e.g., doubao-seed-2-0-lite-260215)
-    
+
     SECURITY NOTE:
     ==============
     All credentials (API_KEY, BASE_URL, MODEL) are loaded ONLY from
@@ -36,13 +36,15 @@ class LLMService:
         self.api_key = settings.API_KEY
         self.model = settings.MODEL
         self.api_base = settings.BASE_URL
-        
+
         if not self.api_key:
             logger.warning("API_KEY not configured in .env. LLM service will not work.")
         if not self.model:
-            logger.warning("MODEL not configured in .env. Using default: doubao-seed-2-0-lite-260215")
+            logger.warning(
+                "MODEL not configured in .env. Using default: doubao-seed-2-0-lite-260215"
+            )
             self.model = settings.MODEL or "doubao-seed-2-0-lite-260215"
-        
+
         logger.info(f"LLM Service initialized: {self.api_base} with model {self.model}")
 
     async def analyze_and_solve_from_image(
@@ -50,7 +52,7 @@ class LLMService:
     ) -> Dict[str, Any]:
         """
         Analyze LeetCode problem from image and generate solution.
-        
+
         Uses Volces Ark Responses API with file path upload.
         The SDK automatically handles file upload via Files API.
 
@@ -60,7 +62,7 @@ class LLMService:
 
         Returns:
             Dictionary containing problem info and solution
-            
+
         Raises:
             FileNotFoundError: If image file does not exist
             Exception: If LLM API call fails
@@ -69,15 +71,12 @@ class LLMService:
             # Verify file exists
             if not os.path.exists(image_path):
                 raise FileNotFoundError(f"Image file not found: {image_path}")
-            
+
             # Build prompt for image analysis
             prompt_text = self._build_image_analysis_prompt(code_language)
 
             # Initialize async client
-            client = AsyncArk(
-                base_url=self.api_base,
-                api_key=self.api_key
-            )
+            client = AsyncArk(base_url=self.api_base, api_key=self.api_key)
 
             # Use Responses API with direct list of messages
             # The SDK automatically calls Files API then Responses API
@@ -87,55 +86,54 @@ class LLMService:
                     {
                         "role": "user",
                         "content": [
-                            {
-                                "type": "input_image",
-                                "image_url": f"file://{image_path}"
-                            },
-                            {
-                                "type": "input_text",
-                                "text": prompt_text
-                            }
-                        ]
+                            {"type": "input_image", "image_url": f"file://{image_path}"},
+                            {"type": "input_text", "text": prompt_text},
+                        ],
                     }
-                ]
+                ],
             )
 
             # Extract content from response
             # Responses API returns content in the output list
             content = None
-            
+
             # First try direct text attribute if available
-            if hasattr(response, 'text') and response.text:
+            if hasattr(response, "text") and response.text:
                 content = response.text
-            
+
             # Then check the output sequence (most common for Responses API)
-            if not content and hasattr(response, 'output') and response.output:
+            if not content and hasattr(response, "output") and response.output:
                 for item in response.output:
                     # Case 1: ResponseOutputMessage (contains a list of content items)
-                    if hasattr(item, 'content') and isinstance(item.content, list):
+                    if hasattr(item, "content") and isinstance(item.content, list):
                         for c in item.content:
                             # Search for ResponseOutputText that contains the actual text
-                            if hasattr(c, 'text') and c.text:
+                            if hasattr(c, "text") and c.text:
                                 content = c.text
                                 break
-                        if content: break
+                        if content:
+                            break
                     # Case 2: Direct text attribute on the item
-                    elif hasattr(item, 'text') and item.text:
+                    elif hasattr(item, "text") and item.text:
                         content = item.text
                         break
-            
+
             if not content:
                 # Last resort fallback: string representation search
                 resp_str = str(response)
-                logger.warning(f"Using string fallback for extraction. Response head: {resp_str[:200]}")
+                logger.warning(
+                    f"Using string fallback for extraction. Response head: {resp_str[:200]}"
+                )
                 # We already know where it is from logs, so this is just for extreme cases
                 if "text='" in resp_str:
                     match = re.search(r"text='({.*})'", resp_str, re.DOTALL)
                     if match:
-                        content = match.group(1).replace("\\\\n", "\\n").replace("\\\\\"", "\"")
-            
+                        content = match.group(1).replace("\\\\n", "\\n").replace('\\\\"', '"')
+
             if not content:
-                raise Exception(f"Failed to extract content from LLM response. Response ID: {response.id if hasattr(response, 'id') else 'unknown'}")
+                raise Exception(
+                    f"Failed to extract content from LLM response. Response ID: {response.id if hasattr(response, 'id') else 'unknown'}"
+                )
 
             # Parse the response which contains problem and solution info
             parsed = self._parse_image_analysis_response(content)
@@ -152,10 +150,10 @@ class LLMService:
 
     def _build_image_analysis_prompt(self, code_language: str) -> str:
         """Build prompt for analyzing LeetCode image and generating solution.
-        
+
         Args:
             code_language: Programming language for the solution
-            
+
         Returns:
             Prompt string for LLM
         """
@@ -188,12 +186,12 @@ class LLMService:
 
     def _parse_image_analysis_response(self, content: str) -> Dict[str, Any]:
         """Parse image analysis response containing problem and solution info.
-        
+
         Extracts structured information from JSON-formatted LLM response.
-        
+
         Args:
             content: LLM response text in JSON format (possibly wrapped in markdown)
-            
+
         Returns:
             Dictionary with parsed fields: problem_title, difficulty, approach,
             code_solution, time_complexity, space_complexity, explanation
@@ -220,7 +218,7 @@ class LLMService:
                 match = re.search(r"```\s*(.*?)\s*```", content, re.DOTALL)
                 if match:
                     json_str = match.group(1)
-            
+
             # Clean up potential extra text before/after JSON if not in code blocks
             if not json_str.strip().startswith("{"):
                 match = re.search(r"(\{.*\})", json_str, re.DOTALL)
@@ -228,11 +226,11 @@ class LLMService:
                     json_str = match.group(1)
 
             data = json.loads(json_str)
-            
+
             # Map JSON fields to result dictionary
             if "number" in data:
                 result["problem_title"] = f"Problem {data['number']}"
-            
+
             if "approach" in data:
                 result["approach"] = data["approach"]
                 # Try to extract complexity from approach if mentioned
@@ -250,5 +248,5 @@ class LLMService:
             logger.error(f"Failed to parse LLM JSON response: {str(e)}")
             # Fallback to simple markdown parsing if JSON fails
             result["explanation"] = f"JSON解析失败，原始输出: {content[:500]}..."
-            
+
         return result

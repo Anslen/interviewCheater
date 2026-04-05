@@ -51,4 +51,3 @@ class Solution(Base):
 
     def __repr__(self):
         return f"<Solution {self.id} for Screenshot {self.screenshot_id}>"
-

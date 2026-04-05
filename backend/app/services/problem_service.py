@@ -41,7 +41,9 @@ class ScreenshotService:
     def get_screenshot(db: Session, screenshot_id: str) -> Optional[Screenshot]:
         """Get screenshot by ID."""
         try:
-            screenshot_uuid = uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            screenshot_uuid = (
+                uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            )
             return db.query(Screenshot).filter(Screenshot.id == screenshot_uuid).first()
         except (ValueError, AttributeError) as e:
             logger.error(f"Invalid screenshot ID format: {screenshot_id} - {str(e)}")
@@ -64,7 +66,9 @@ class ScreenshotService:
     def delete_screenshot(db: Session, screenshot_id: str) -> bool:
         """Delete a screenshot and its related data."""
         try:
-            screenshot_uuid = uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            screenshot_uuid = (
+                uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            )
             screenshot = db.query(Screenshot).filter(Screenshot.id == screenshot_uuid).first()
             if screenshot:
                 db.delete(screenshot)
@@ -94,7 +98,9 @@ class SolutionService:
     ) -> Solution:
         """Create a new solution record for a screenshot (no problem_id required)."""
         # Convert screenshot_id to UUID if it's a string
-        screenshot_uuid = uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+        screenshot_uuid = (
+            uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+        )
         solution = Solution(
             id=uuid.uuid4(),
             screenshot_id=screenshot_uuid,
@@ -126,7 +132,9 @@ class SolutionService:
     def get_solutions_by_screenshot(db: Session, screenshot_id: str) -> List[Solution]:
         """Get all solutions for a screenshot."""
         try:
-            screenshot_uuid = uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            screenshot_uuid = (
+                uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            )
             return db.query(Solution).filter(Solution.screenshot_id == screenshot_uuid).all()
         except (ValueError, AttributeError) as e:
             logger.error(f"Invalid screenshot ID format: {screenshot_id} - {str(e)}")
@@ -136,7 +144,9 @@ class SolutionService:
     def get_latest_solution_by_screenshot(db: Session, screenshot_id: str) -> Optional[Solution]:
         """Get the most recent solution for a screenshot."""
         try:
-            screenshot_uuid = uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            screenshot_uuid = (
+                uuid.UUID(screenshot_id) if isinstance(screenshot_id, str) else screenshot_id
+            )
             return (
                 db.query(Solution)
                 .filter(Solution.screenshot_id == screenshot_uuid)
@@ -146,4 +156,3 @@ class SolutionService:
         except (ValueError, AttributeError) as e:
             logger.error(f"Invalid screenshot ID format: {screenshot_id} - {str(e)}")
             return None
-
