@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     # Dashscope Configuration
     DASHSCOPE_API_KEY: str = ""
     DASHSCOPE_BASE_URL: str = ""
+    DASHSCOPE_MODEL: str = "paraformer-realtime-v1"
 
     # CORS Configuration
     ALLOWED_ORIGINS: list = [

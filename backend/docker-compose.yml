@@ -9,6 +9,8 @@ services:
       - DATABASE_URL=postgresql://interviewcheater:${POSTGRES_PASSWORD:-interviewcheater}@db:5432/interviewcheater
       - BASE_URL=${BASE_URL:-https://api.openai.com/v1}
       - API_KEY=${API_KEY}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY}
+      - DASHSCOPE_MODEL=${DASHSCOPE_MODEL}
       - MODEL=${MODEL:-gpt-4-turbo}
       - ENVIRONMENT=development
       - DEBUG=false

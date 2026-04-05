@@ -1,0 +1,1005 @@
+
+
+<!DOCTYPE html><html lang="zh"><head>
+  <meta name="nav-disable" content="flex">
+  
+  <link rel="icon" href="https://img.alicdn.com/imgextra/i2/O1CN01TFs5Qw27uYvfA6gib_!!6000000007857-55-tps-32-32.svg" type="image/x-icon">
+  <link rel="apple-touch-icon" href="https://img.alicdn.com/imgextra/i2/O1CN01O1Fr0O1P9XCB0psBJ_!!6000000001798-2-tps-96-96.png">
+  
+  <link rel="dns-prefetch" href="//g.alicdn.com">
+  <link rel="dns-prefetch" href="//gw.alicdn.com">
+  <link rel="dns-prefetch" href="//gm.mmstat.com">
+  <link rel="dns-prefetch" href="//log.mmstat.com">
+  <link rel="dns-prefetch" href="//query.aliyun.com">
+  <link rel="dns-prefetch" href="//cloud-assets.alicdn.com">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta http-equiv="Cache-Control" content="no-siteapp">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="x-ua-compatible" content="ie=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="applicable-device" content="pc,mobile">
+  <meta name="nav-config" content="footer=default">
+  <meta name="data-spm" content="a2c4g">
+  <meta name="aplus-core" content="aplus.js">
+  <meta name="aplus-ajax" content="chksum">
+  <meta name="aplus-waiting" content="MAN">
+  <meta name="aplus-pvhash" content="1">
+  <script>
+    window.pageStartTime = Date.now();
+  </script>
+
+
+  <title>将音频流实时转化为文字-实时语音识别-通义千问-大模型服务平台百炼-阿里云-大模型服务平台百炼(Model Studio)-阿里云帮助中心</title>
+  <link rel="canonical" href="https://help.aliyun.com/zh/model-studio/qwen-real-time-speech-recognition">
+  <meta name="keywords" content="了解通义千问实时ASR,调用通义千问实时ASR,通义千问实时ASR介绍,通义千问实时ASR代码示例,通义千问实时ASR模型特性">
+  <meta name="description" content="在直播、在线会议、语音聊天或智能助手等场景中，需要将连续的音频流实时转化为文字，以提供即时字幕、生成会议记录或响应语音指令。千问实时语音识别服务能够接收音频流并实时转写。">
+  <meta name="last-modified" content="2026-02-14T08:11:30+08:00">
+  <meta name="date" content="2025-10-29T11:27:41+08:00">
+  <meta property="og:title" content="实时语音识别-千问">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://help.aliyun.com/zh/model-studio/qwen-real-time-speech-recognition">
+  <meta property="og:image" content="https://img.alicdn.com/imgextra/i1/O1CN012QgtoH1c1Mu70xD3w_!!6000000003540-2-tps-640-640.png">
+  <meta property="og:description" content="在直播、在线会议、语音聊天或智能助手等场景中，需要将连续的音频流实时转化为文字，以提供即时字幕、生成会议记录或响应语音指令。千问实时语音识别服务能够接收音频流并实时转写。">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-real-time-speech-recognition",
+      "publisher": {
+        "@type": "Organization",
+        "name": "阿里云计算",
+        "url": "https://www.aliyun.com/",
+        "logo": "https://img.alicdn.com/imgextra/i1/O1CN01BEqugB1KebzCRyIJl_!!6000000001189-55-tps-48-48.svg"
+      }
+    }
+  </script>
+
+  <link href="https://g.alicdn.com/aliyun-help/help-portal-fe/0.12.40/css/index.css" rel="stylesheet">
+  <script>
+    window.globalData = {
+      nodeId: "2989727",
+      language: "zh"
+    }
+    window.$ACE_TRACKER_CONFIG = {
+      "enableHistory": true,
+      "enableHash": false
+    }
+  </script>
+<script>
+    window.__ICE_SSR_ENABLED__=true;
+    window.__ICE_APP_DATA__={};
+window.__ICE_PAGE_PROPS__={"docDetailData":{"storeData":{"alias":"/model-studio/qwen-real-time-speech-recognition","nodeId":null,"data":{"lastModifiedTime":1771027890000,"keywords":"了解通义千问实时ASR,调用通义千问实时ASR,通义千问实时ASR介绍,通义千问实时ASR代码示例,通义千问实时ASR模型特性","docTitle":"实时语音识别-千问","language":"zh","seoTitle":"将音频流实时转化为文字-实时语音识别-通义千问-大模型服务平台百炼-阿里云-大模型服务平台百炼(Model Studio)-阿里云帮助中心","title":"实时语音识别-千问","content":"<div lang=\"zh\" class=\"icms-help-docs-content\">\n<main id=\"main-3172713\"><p id=\"c8543d327e9eh\" data-tag=\"shortdesc\" class=\"shortdesc\">在直播、在线会议、语音聊天或智能助手等场景中，需要将连续的音频流实时转化为文字，以提供即时字幕、生成会议记录或响应语音指令。千问实时语音识别服务能够接收音频流并实时转写。</p><div id=\"9259cc037ft9g\" data-tag=\"body\" class=\"body\"><section id=\"7f6dcdacd6ytq\" class=\"section\"><h2 id=\"f5d833b6cdu29\"><b>核心功能</b></h2><ul id=\"ae43e33a287d0\"><li id=\"9c901cac93cog\"><p id=\"3be32fb5e8885\"><b>多语种高精度识别：</b>支持多语言高精度语音识别（涵盖普通话及多种方言，如粤语、四川话等，详情请参见<a href=\"#ea5edc7ae4cq7\" id=\"f5cf688896ye7\" title=\"\" class=\"xref\">模型功能特性</a>）</p></li><li id=\"b5c3ccdf39eo4\"><p id=\"99d2bf0ffebz5\"><b>复杂环境适应：</b>具备应对复杂声学环境的能力，支持自动语种检测与智能非人声过滤</p></li><li id=\"8fc2acbf3da7o\"><p id=\"1f6f54eadfdkk\"><b>情感识别：</b>支持多种情绪状态的识别（涵盖惊讶、平静、愉快、悲伤、厌恶、愤怒和恐惧）</p></li></ul></section><section id=\"a6ddaaf4b308q\" class=\"section\"><h2 id=\"da60323c9ea75\"><b>适用范围</b></h2><p id=\"be96ce21cfwri\"><b>支持的模型：</b></p><section id=\"4c68c83157d2i\" data-tag=\"tabbed-content-box\" outputclass=\"tabbed-content-box\" props=\"china\" data-cond-props=\"china\" class=\"tabbed-content-box section\"><section id=\"58d26510a7wxb\" class=\"section\"><h2 id=\"00b56ed0dcu2p\">中国内地</h2><p id=\"5b11de45dc4ot\"><span data-tag=\"ph\" id=\"09163f32384yq\" docid=\"6122700\" is-conref=\"true\" class=\"ph\">在<a href=\"https://help.aliyun.com/zh/model-studio/regions/#080da663a75xh\" id=\"84f24041f1r56\" title=\"\" class=\"xref\">中国内地部署模式</a>下，接入点与数据存储均位于<b>北京地域</b>，模型推理计算资源仅限于中国内地。</span></p><p id=\"4b55024f756v1\">调用以下模型时，请选择北京地域的<span class=\"help-letter-space\"></span><a class=\"\" href=\"https://bailian.console.aliyun.com/?tab=model#/api-key\" id=\"19f4a43acac0o\">API Key</a>：</p><p id=\"e205dcc103yvl\"><b>千问<span class=\"help-letter-space\"></span>3-ASR-Flash-Realtime</b>：qwen3-asr-flash-realtime（稳定版，当前等同<span class=\"help-letter-space\"></span>qwen3-asr-flash-realtime-2025-10-27）、qwen3-asr-flash-realtime-2026-02-10（最新快照版）、qwen3-asr-flash-realtime-2025-10-27（快照版）</p></section><section id=\"f6d26c73cclcw\" class=\"section\"><h2 id=\"8f51bdf148gfv\">国际</h2><p id=\"9dc21f68c78c3\"><span data-tag=\"ph\" id=\"fb3665f7ddnjw\" docid=\"6122700\" is-conref=\"true\" class=\"ph\">在<a href=\"https://help.aliyun.com/zh/model-studio/regions/#080da663a75xh\" id=\"2a9753f4c3d1j\" title=\"\" class=\"xref\">国际部署模式</a>下，接入点与数据存储均位于<b>新加坡地域</b>，模型推理计算资源在全球范围内动态调度（不含中国内地）。</span></p><p id=\"4cfa440df9k7s\">调用以下模型时，请选择新加坡地域的<span class=\"help-letter-space\"></span><a class=\"\" href=\"https://modelstudio.console.aliyun.com/?tab=dashboard#/api-key\" id=\"e5d36e474008x\">API Key</a>：</p><p id=\"bd118a7141c0f\"><b>千问<span class=\"help-letter-space\"></span>3-ASR-Flash-Realtime</b>：qwen3-asr-flash-realtime（稳定版，当前等同<span class=\"help-letter-space\"></span>qwen3-asr-flash-realtime-2025-10-27）、qwen3-asr-flash-realtime-2026-02-10（最新快照版）、qwen3-asr-flash-realtime-2025-10-27（快照版）</p></section></section><p id=\"e68188626blup\">更多信息请参见<a href=\"https://help.aliyun.com/zh/model-studio/models\" id=\"775e52e62em6z\" title=\"\" class=\"xref\">模型列表</a></p></section><section id=\"f11eddb437uyi\" class=\"section\"><h2 jc=\"left\" id=\"%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97\" data-spm-anchor-id=\"0.0.0.i1248.122754c8XSAj1R\" style=\"text-align:left\"><b>模型选型</b></h2><table id=\"a2379832c3fxz\" tablewidth=\"100\" tablecolswidth=\"19.91 29.63 50.46\" autofit=\"true\" class=\"table\"><colgroup colwidth=\"0.6*\" style=\"width:19.91%\"></colgroup><colgroup colwidth=\"0.9*\" style=\"width:29.63%\"></colgroup><colgroup colwidth=\"1.53*\" style=\"width:50.46%\"></colgroup><tbody class=\"tbody\"><tr id=\"6eb2e4832027i\"><td id=\"3b89c7c428vbo\" rowspan=\"1\" style=\"background-color:#e5e5e5;vertical-align:middle\" colspan=\"1\"><p id=\"b6749476e78yr\"><b>场景</b></p></td><td id=\"afb0f8f8f8xdb\" rowspan=\"1\" style=\"background-color:#e5e5e5;vertical-align:middle\" colspan=\"1\"><p id=\"8e28128a954m0\"><b>推荐模型</b></p></td><td id=\"68b02b910frv8\" rowspan=\"1\" style=\"background-color:#e5e5e5;vertical-align:middle\" colspan=\"1\"><p id=\"b70b421489pja\"><b>理由</b></p></td></tr><tr id=\"ddf901ebbcjne\"><td id=\"9b7cfd70818k3\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"cebd9b987ar51\" style=\"text-align:left\"><b>智能客服质检</b></p></td><td id=\"62215dda8blqo\" rowspan=\"3\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"07e4a4579feod\">qwen3-asr-flash-realtime-2026-02-10</p></td><td id=\"75ed71c464z0o\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"6ed2bcdb635ee\">实时分析通话内容与客户情绪，辅助坐席并进行服务质量监控</p></td></tr><tr id=\"e03fe4554c8bj\"><td id=\"ebf1c79d37n7f\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"96d8e65fd3o3a\" style=\"text-align:left\"><b>直播/短视频</b></p></td><td id=\"462a0379a2c8s\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"1e6cbbff7e6kk\">为直播内容生成实时字幕，覆盖多语种观众</p></td></tr><tr id=\"43f1f836b8a4e\"><td id=\"e44288f1b56q0\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"1eaf73fe6eesl\" style=\"text-align:left\"><b>在线会议/访谈</b></p></td><td id=\"a5cb780757cho\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"4ce72e4d669kq\">实时记录会议发言，快速生成文字纪要，提高信息整理效率</p></td></tr></tbody></table><p id=\"a0991477fahft\">更多说明请参见<a href=\"#ea5edc7ae4cq7\" id=\"163a2dd7bdqvl\" title=\"\" class=\"xref\">模型功能特性</a>。</p></section><section id=\"68bf5add1dqp4\" class=\"section\"><h2 id=\"a1f78ed641n8r\"><b>快速开始</b></h2><section id=\"b9805381f039j\" data-tag=\"tabbed-content-box\" outputclass=\"tabbed-content-box\" class=\"tabbed-content-box section\"><section id=\"1594559bd3km9\" class=\"section\"><h2 id=\"6075c05460teg\">使用<span class=\"help-letter-space\"></span>DashScope SDK</h2><section id=\"45f32075b85av\" data-tag=\"tabbed-content-box\" outputclass=\"tabbed-content-box\" class=\"tabbed-content-box section\"><section id=\"61d27b2307hac\" class=\"section\"><h2 id=\"fb190f67a1v4j\">Java</h2><ol id=\"cbe0f2fb71cpj\"><li id=\"d6d445b3c6eg6\"><p id=\"79e37acf45dfs\"><a href=\"https://help.aliyun.com/zh/model-studio/install-sdk\" id=\"8b8536d7d366v\" title=\"\" class=\"xref\">安装<span class=\"help-letter-space\"></span>SDK</a>，确保<span class=\"help-letter-space\"></span>DashScope SDK<span class=\"help-letter-space\"></span>版本不低于<span class=\"help-letter-space\"></span>2.22.5。</p></li><li id=\"4f13d152featm\"><p id=\"5609fe131a9e5\"><a href=\"https://help.aliyun.com/zh/model-studio/get-api-key\" id=\"1dff4b6a14wvh\" title=\"\" class=\"xref\">获取<span class=\"help-letter-space\"></span>API Key</a>，推荐使用环境变量配置 API Key，以避免在代码中硬编码。</p></li><li id=\"fff7c95772mre\"><p id=\"6d74119b4dixl\">运行示例代码。</p><p id=\"1bc3c71bdesib\"><span data-tag=\"ph\" id=\"1fd1ec240daaq\" props=\"china\" data-cond-props=\"china\" class=\"ph\">更多示例代码请参见<span class=\"help-letter-space\"></span><a class=\"\" href=\"https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/speech-recognition/recognize_speech_from_microphone_with_qwen3_asr_flash_realtime\" id=\"718011d0c32iw\">Github</a>。</span></p><section id=\"2f6a44c9b6iyn\" class=\"section\"><pre code-type=\"xCode\" id=\"9947df12064a8\" index=\"0\" props=\"china\" data-tag=\"codeblock\" outputclass=\"language-java\" data-cond-props=\"china\" class=\"pre codeblock language-java\"><code>import com.alibaba.dashscope.audio.omni.*;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.google.gson.JsonObject;\nimport org.slf4j.Logger;\nimport org.slf4j.LoggerFactory;\n\nimport javax.sound.sampled.LineUnavailableException;\nimport java.io.File;\nimport java.io.FileInputStream;\nimport java.util.Base64;\nimport java.util.Collections;\nimport java.util.concurrent.CountDownLatch;\nimport java.util.concurrent.atomic.AtomicReference;\n\npublic class Qwen3AsrRealtimeUsage {\n    private static final Logger log = LoggerFactory.getLogger(Qwen3AsrRealtimeUsage.class);\n    private static final int AUDIO_CHUNK_SIZE = 1024; // Audio chunk size in bytes\n    private static final int SLEEP_INTERVAL_MS = 30;  // Sleep interval in milliseconds\n\n    public static void main(String[] args) throws InterruptedException, LineUnavailableException {\n        CountDownLatch finishLatch = new CountDownLatch(1);\n\n        OmniRealtimeParam param = OmniRealtimeParam.builder()\n                .model(\"qwen3-asr-flash-realtime\")\n                // 以下为北京地域<span class=\"help-letter-space\"></span>url，若使用新加坡地域的模型，需将<span class=\"help-letter-space\"></span>url<span class=\"help-letter-space\"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime\n                .url(\"wss://dashscope.aliyuncs.com/api-ws/v1/realtime\")\n                // 新加坡和北京地域的<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>不同。获取<span class=\"help-letter-space\"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key\n                // 若没有配置环境变量，请用百炼<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>将下行替换为：.apikey(\"sk-xxx\")\n                .apikey(System.getenv(\"DASHSCOPE_API_KEY\"))\n                .build();\n\n        OmniRealtimeConversation conversation = null;\n        final AtomicReference&lt;OmniRealtimeConversation&gt; conversationRef = new AtomicReference&lt;&gt;(null);\n        conversation = new OmniRealtimeConversation(param, new OmniRealtimeCallback() {\n            @Override\n            public void onOpen() {\n                System.out.println(\"connection opened\");\n            }\n            @Override\n            public void onEvent(JsonObject message) {\n                String type = message.get(\"type\").getAsString();\n                switch(type) {\n                    case \"session.created\":\n                        System.out.println(\"start session: \" + message.get(\"session\").getAsJsonObject().get(\"id\").getAsString());\n                        break;\n                    case \"conversation.item.input_audio_transcription.completed\":\n                        System.out.println(\"transcription: \" + message.get(\"transcript\").getAsString());\n                        finishLatch.countDown();\n                        break;\n                    case \"input_audio_buffer.speech_started\":\n                        System.out.println(\"======VAD Speech Start======\");\n                        break;\n                    case \"input_audio_buffer.speech_stopped\":\n                        System.out.println(\"======VAD Speech Stop======\");\n                        break;\n                    case \"conversation.item.input_audio_transcription.text\":\n                        System.out.println(\"transcription: \" + message.get(\"text\").getAsString());\n                        break;\n                    default:\n                        break;\n                }\n            }\n            @Override\n            public void onClose(int code, String reason) {\n                System.out.println(\"connection closed code: \" + code + \", reason: \" + reason);\n            }\n        });\n        conversationRef.set(conversation);\n        try {\n            conversation.connect();\n        } catch (NoApiKeyException e) {\n            throw new RuntimeException(e);\n        }\n\n        OmniRealtimeTranscriptionParam transcriptionParam = new OmniRealtimeTranscriptionParam();\n        transcriptionParam.setLanguage(\"zh\");\n        transcriptionParam.setInputAudioFormat(\"pcm\");\n        transcriptionParam.setInputSampleRate(16000);\n\n        OmniRealtimeConfig config = OmniRealtimeConfig.builder()\n                .modalities(Collections.singletonList(OmniRealtimeModality.TEXT))\n                .transcriptionConfig(transcriptionParam)\n                .build();\n        conversation.updateSession(config);\n\n        String filePath = \"your_audio_file.pcm\";\n        File audioFile = new File(filePath);\n        if (!audioFile.exists()) {\n            log.error(\"Audio file not found: {}\", filePath);\n            return;\n        }\n\n        try (FileInputStream audioInputStream = new FileInputStream(audioFile)) {\n            byte[] audioBuffer = new byte[AUDIO_CHUNK_SIZE];\n            int bytesRead;\n            int totalBytesRead = 0;\n\n            log.info(\"Starting to send audio data from: {}\", filePath);\n\n            // Read and send audio data in chunks\n            while ((bytesRead = audioInputStream.read(audioBuffer)) != -1) {\n                totalBytesRead += bytesRead;\n                String audioB64 = Base64.getEncoder().encodeToString(audioBuffer);\n                // Send audio chunk to conversation\n                conversation.appendAudio(audioB64);\n\n                // Add small delay to simulate real-time audio streaming\n                Thread.sleep(SLEEP_INTERVAL_MS);\n            }\n\n            log.info(\"Finished sending audio data. Total bytes sent: {}\", totalBytesRead);\n\n        } catch (Exception e) {\n            log.error(\"Error sending audio from file: {}\", filePath, e);\n        }\n\n        //send session.finish and wait for finish and close\n        conversation.endSession();\n        log.info(\"task finished\");\n\n        System.exit(0);\n    }\n}</code></pre></section></li></ol></section><section id=\"7f89bee6040o0\" class=\"section\"><h2 id=\"d18637f09cl7k\">Python</h2><ol id=\"2c3c38a66e97b\"><li id=\"49bcccd94dh44\"><p id=\"d2ce18798bb5k\"><a href=\"https://help.aliyun.com/zh/model-studio/install-sdk\" id=\"08d0b9c8d5yd7\" title=\"\" class=\"xref\">安装<span class=\"help-letter-space\"></span>SDK</a>，确保<span class=\"help-letter-space\"></span>DashScope SDK<span class=\"help-letter-space\"></span>版本不低于<span class=\"help-letter-space\"></span>1.25.6。</p></li><li id=\"0936a554aavij\"><p id=\"b3317c3004xsy\"><a href=\"https://help.aliyun.com/zh/model-studio/get-api-key\" id=\"0f87ac8880zjo\" title=\"\" class=\"xref\">获取<span class=\"help-letter-space\"></span>API Key</a>，推荐使用环境变量配置 API Key，以避免在代码中硬编码。</p></li><li id=\"97c27824648bj\"><p id=\"4876ba60d9olo\">运行示例代码。</p><p id=\"a6613c307dmj1\"><span data-tag=\"ph\" id=\"7101d95cefmqq\" props=\"china\" data-cond-props=\"china\" class=\"ph\">更多示例代码请参见<span class=\"help-letter-space\"></span><a class=\"\" href=\"https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/speech-recognition/recognize_speech_from_microphone_with_qwen3_asr_flash_realtime\" id=\"6c67944079j6f\">Github</a>。</span></p><section id=\"5e1ec392ee8hu\" class=\"section\"><pre code-type=\"xCode\" id=\"0b9fe108dev53\" index=\"0\" props=\"china\" data-tag=\"codeblock\" outputclass=\"language-python\" data-cond-props=\"china\" class=\"pre codeblock language-python\"><code>import logging\nimport os\nimport base64\nimport signal\nimport sys\nimport time\nimport dashscope\nfrom dashscope.audio.qwen_omni import *\nfrom dashscope.audio.qwen_omni.omni_realtime import TranscriptionParams\n\n\ndef setup_logging():\n    \"\"\"配置日志输出\"\"\"\n    logger = logging.getLogger('dashscope')\n    logger.setLevel(logging.DEBUG)\n    handler = logging.StreamHandler(sys.stdout)\n    handler.setLevel(logging.DEBUG)\n    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')\n    handler.setFormatter(formatter)\n    logger.addHandler(handler)\n    logger.propagate = False\n    return logger\n\n\ndef init_api_key():\n    \"\"\"初始化 API Key\"\"\"\n    # 新加坡和北京地域的<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>不同。获取<span class=\"help-letter-space\"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key\n    # 若没有配置环境变量，请用百炼<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>将下行替换为：dashscope.api_key = \"sk-xxx\"\n    dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY', 'YOUR_API_KEY')\n    if dashscope.api_key == 'YOUR_API_KEY':\n        print('[Warning] Using placeholder API key, set DASHSCOPE_API_KEY environment variable.')\n\n\nclass MyCallback(OmniRealtimeCallback):\n    \"\"\"实时识别回调处理\"\"\"\n    def __init__(self, conversation):\n        self.conversation = conversation\n        self.handlers = {\n            'session.created': self._handle_session_created,\n            'conversation.item.input_audio_transcription.completed': self._handle_final_text,\n            'conversation.item.input_audio_transcription.text': self._handle_stash_text,\n            'input_audio_buffer.speech_started': lambda r: print('======Speech Start======'),\n            'input_audio_buffer.speech_stopped': lambda r: print('======Speech Stop======')\n        }\n\n    def on_open(self):\n        print('Connection opened')\n\n    def on_close(self, code, msg):\n        print(f'Connection closed, code: {code}, msg: {msg}')\n\n    def on_event(self, response):\n        try:\n            handler = self.handlers.get(response['type'])\n            if handler:\n                handler(response)\n        except Exception as e:\n            print(f'[Error] {e}')\n\n    def _handle_session_created(self, response):\n        print(f\"Start session: {response['session']['id']}\")\n\n    def _handle_final_text(self, response):\n        print(f\"Final recognized text: {response['transcript']}\")\n\n    def _handle_stash_text(self, response):\n        print(f\"Got stash result: {response['stash']}\")\n\n\ndef read_audio_chunks(file_path, chunk_size=3200):\n    \"\"\"按块读取音频文件\"\"\"\n    with open(file_path, 'rb') as f:\n        while chunk := f.read(chunk_size):\n            yield chunk\n\n\ndef send_audio(conversation, file_path, delay=0.1):\n    \"\"\"发送音频数据\"\"\"\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"Audio file {file_path} does not exist.\")\n\n    print(\"Processing audio file... Press 'Ctrl+C' to stop.\")\n    for chunk in read_audio_chunks(file_path):\n        audio_b64 = base64.b64encode(chunk).decode('ascii')\n        conversation.append_audio(audio_b64)\n        time.sleep(delay)\n\ndef main():\n    setup_logging()\n    init_api_key()\n\n    audio_file_path = \"./your_audio_file.pcm\"\n    conversation = OmniRealtimeConversation(\n        model='qwen3-asr-flash-realtime',\n        # 以下为北京地域<span class=\"help-letter-space\"></span>url，若使用新加坡地域的模型，需将<span class=\"help-letter-space\"></span>url<span class=\"help-letter-space\"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime\n        url='wss://dashscope.aliyuncs.com/api-ws/v1/realtime',\n        callback=MyCallback(conversation=None)  # 暂时传<span class=\"help-letter-space\"></span>None，稍后注入\n    )\n\n    # 注入自身到回调\n    conversation.callback.conversation = conversation\n\n    def handle_exit(sig, frame):\n        print('Ctrl+C pressed, exiting...')\n        conversation.close()\n        sys.exit(0)\n\n    signal.signal(signal.SIGINT, handle_exit)\n\n    conversation.connect()\n\n    transcription_params = TranscriptionParams(\n        language='zh',\n        sample_rate=16000,\n        input_audio_format=\"pcm\"\n    )\n\n    conversation.update_session(\n        output_modalities=[MultiModality.TEXT],\n        enable_input_audio_transcription=True,\n        transcription_params=transcription_params\n    )\n\n    try:\n        send_audio(conversation, audio_file_path)\n        # send session.finish and wait for finished and close\n        conversation.end_session()\n    except Exception as e:\n        print(f\"Error occurred: {e}\")\n    finally:\n        conversation.close()\n        print(\"Audio processing completed.\")\n\n\nif __name__ == '__main__':\n    main()</code></pre></section></li></ol></section></section></section><section id=\"28e109b1733ek\" class=\"section\"><h2 id=\"0d1b30e0a1glp\">使用<span class=\"help-letter-space\"></span>WebSocket API</h2><p id=\"1b9ba7224fcyr\">以下示例演示如何通过 WebSocket 连接发送本地音频文件并获取识别结果。</p><ol id=\"52021f31aevnx\"><li id=\"d2de14f9cbxvz\"><p id=\"6acba7cad889q\"><b>获取<span class=\"help-letter-space\"></span>API Key：</b><a href=\"https://help.aliyun.com/zh/model-studio/get-api-key\" id=\"f431e315e9uky\" title=\"\" class=\"xref\">获取<span class=\"help-letter-space\"></span>API Key</a>，安全起见，推荐将<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>配置到环境变量。</p></li><li id=\"e4a86bc9b8561\"><p id=\"6cd9d783d0qhw\"><b>编写并运行代码：</b>通过代码实现认证、连接、发送音频和接收结果的完整流程（详情请参见<a href=\"https://help.aliyun.com/zh/model-studio/qwen-asr-realtime-interaction-process#1b15e5c235azv\" id=\"a480f927e7vjq\" title=\"\" class=\"xref\">交互流程</a>）。</p><section id=\"147fa6b041ay9\" data-tag=\"tabbed-content-box\" outputclass=\"tabbed-content-box\" class=\"tabbed-content-box section\"><section id=\"fda4b3840aynh\" class=\"section\"><h2 id=\"734f833507zxc\">Python</h2><p id=\"3efcccbafbft2\">在运行示例前，请确保已使用以下命令安装依赖：</p><pre code-type=\"xCode\" id=\"df71660fa0hsh\" index=\"0\" data-tag=\"codeblock\" outputclass=\"language-bash\" class=\"pre codeblock language-bash\"><code>pip uninstall websocket-client\npip uninstall websocket\npip install websocket-client</code></pre><p id=\"44aa539ee0nax\">请不要将示例代码文件命名为&nbsp;<code data-tag=\"code\" class=\"code blog-code\" id=\"9a91c2e68cckr\">websocket.py</code>，否则可能触发如下错误：AttributeError: module 'websocket' has no attribute 'WebSocketApp'. Did you mean: 'WebSocket'?</p><pre code-type=\"xCode\" id=\"6fc4389516n39\" index=\"129\" props=\"china\" data-tag=\"codeblock\" outputclass=\"language-python\" data-cond-props=\"china\" class=\"pre codeblock language-python\"><code># pip install websocket-client\nimport os\nimport time\nimport json\nimport threading\nimport base64\nimport websocket\nimport logging\nimport logging.handlers\nfrom datetime import datetime\n\nlogger = logging.getLogger(__name__)\nlogger.setLevel(logging.DEBUG)\n\n# 新加坡和北京地域的<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>不同。获取<span class=\"help-letter-space\"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key\n# 若没有配置环境变量，请用百炼<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>将下行替换为：API_KEY=\"sk-xxx\"\nAPI_KEY = os.environ.get(\"DASHSCOPE_API_KEY\", \"sk-xxx\")\nQWEN_MODEL = \"qwen3-asr-flash-realtime\"\n# 以下是北京地域<span class=\"help-letter-space\"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class=\"help-letter-space\"></span>baseUrl<span class=\"help-letter-space\"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime\nbaseUrl = \"wss://dashscope.aliyuncs.com/api-ws/v1/realtime\"\nurl = f\"{baseUrl}?model={QWEN_MODEL}\"\nprint(f\"Connecting to server: {url}\")\n\n# 注意： 如果是非<span class=\"help-letter-space\"></span>vad<span class=\"help-letter-space\"></span>模式，建议持续发送的音频时长累加不超过<span class=\"help-letter-space\"></span>60s\nenableServerVad = True\nis_running = True  # 增加运行标志位\n\nheaders = [\n    \"Authorization: Bearer \" + API_KEY,\n    \"OpenAI-Beta: realtime=v1\"\n]\n\ndef init_logger():\n    formatter = logging.Formatter('%(asctime)s|%(levelname)s|%(message)s')\n    f_handler = logging.handlers.RotatingFileHandler(\n        \"omni_tester.log\", maxBytes=100 * 1024 * 1024, backupCount=3\n    )\n    f_handler.setLevel(logging.DEBUG)\n    f_handler.setFormatter(formatter)\n\n    console = logging.StreamHandler()\n    console.setLevel(logging.DEBUG)\n    console.setFormatter(formatter)\n\n    logger.addHandler(f_handler)\n    logger.addHandler(console)\n\ndef on_open(ws):\n    logger.info(\"Connected to server.\")\n\n    # 会话更新事件\n    event_manual = {\n        \"event_id\": \"event_123\",\n        \"type\": \"session.update\",\n        \"session\": {\n            \"modalities\": [\"text\"],\n            \"input_audio_format\": \"pcm\",\n            \"sample_rate\": 16000,\n            \"input_audio_transcription\": {\n                # 语种标识，可选，如果有明确的语种信息，建议设置\n                \"language\": \"zh\"\n            },\n            \"turn_detection\": None\n        }\n    }\n    event_vad = {\n        \"event_id\": \"event_123\",\n        \"type\": \"session.update\",\n        \"session\": {\n            \"modalities\": [\"text\"],\n            \"input_audio_format\": \"pcm\",\n            \"sample_rate\": 16000,\n            \"input_audio_transcription\": {\n                \"language\": \"zh\"\n            },\n            \"turn_detection\": {\n                \"type\": \"server_vad\",\n                \"threshold\": 0.0,\n                \"silence_duration_ms\": 400\n            }\n        }\n    }\n    if enableServerVad:\n        logger.info(f\"Sending event: {json.dumps(event_vad, indent=2)}\")\n        ws.send(json.dumps(event_vad))\n    else:\n        logger.info(f\"Sending event: {json.dumps(event_manual, indent=2)}\")\n        ws.send(json.dumps(event_manual))\n\ndef on_message(ws, message):\n    global is_running\n    try:\n        data = json.loads(message)\n        logger.info(f\"Received event: {json.dumps(data, ensure_ascii=False, indent=2)}\")\n        if data.get(\"type\") == \"session.finished\":\n            logger.info(f\"Final transcript: {data.get('transcript')}\")\n            logger.info(\"Closing WebSocket connection after session finished...\")\n            is_running = False  # 停止音频发送线程\n            ws.close()\n    except json.JSONDecodeError:\n        logger.error(f\"Failed to parse message: {message}\")\n\ndef on_error(ws, error):\n    logger.error(f\"Error: {error}\")\n\ndef on_close(ws, close_status_code, close_msg):\n    logger.info(f\"Connection closed: {close_status_code} - {close_msg}\")\n\ndef send_audio(ws, local_audio_path):\n    time.sleep(3)  # 等待会话更新完成\n    global is_running\n\n    with open(local_audio_path, 'rb') as audio_file:\n        logger.info(f\"文件读取开始: {datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3]}\")\n        while is_running:\n            audio_data = audio_file.read(3200)  # ~0.1s PCM16/16kHz\n            if not audio_data:\n                logger.info(f\"文件读取完毕: {datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3]}\")\n                if ws.sock and ws.sock.connected:\n                    if not enableServerVad:\n                        commit_event = {\n                            \"event_id\": \"event_789\",\n                            \"type\": \"input_audio_buffer.commit\"\n                        }\n                        ws.send(json.dumps(commit_event))\n                    finish_event = {\n                        \"event_id\": \"event_987\",\n                        \"type\": \"session.finish\"\n                    }\n                    ws.send(json.dumps(finish_event))\n                break\n\n            if not ws.sock or not ws.sock.connected:\n                logger.info(\"WebSocket<span class=\"help-letter-space\"></span>已关闭，停止发送音频。\")\n                break\n\n            encoded_data = base64.b64encode(audio_data).decode('utf-8')\n            eventd = {\n                \"event_id\": f\"event_{int(time.time() * 1000)}\",\n                \"type\": \"input_audio_buffer.append\",\n                \"audio\": encoded_data\n            }\n            ws.send(json.dumps(eventd))\n            logger.info(f\"Sending audio event: {eventd['event_id']}\")\n            time.sleep(0.1)  # 模拟实时采集\n\n# 初始化日志\ninit_logger()\nlogger.info(f\"Connecting to WebSocket server at {url}...\")\n\nlocal_audio_path = \"your_audio_file.pcm\"\nws = websocket.WebSocketApp(\n    url,\n    header=headers,\n    on_open=on_open,\n    on_message=on_message,\n    on_error=on_error,\n    on_close=on_close\n)\n\nthread = threading.Thread(target=send_audio, args=(ws, local_audio_path))\nthread.start()\nws.run_forever()</code></pre></section><section id=\"5e10f4479c72m\" class=\"section\"><h2 id=\"8380af3fb4ldy\">Java</h2><p id=\"1d393d28c64xm\">在运行示例前，请确保已安装<span class=\"help-letter-space\"></span>Java-WebSocket<span class=\"help-letter-space\"></span>依赖：</p><section id=\"eb4dfd643ezhl\" data-tag=\"tabbed-content-box\" outputclass=\"tabbed-content-box\" class=\"tabbed-content-box section\"><section id=\"14b7a8d2ff994\" class=\"section\"><h2 id=\"f957c3b65cxzl\">Maven</h2><pre code-type=\"xCode\" id=\"0dd0122d58l67\" index=\"0\" data-tag=\"codeblock\" outputclass=\"language-xml\" class=\"pre codeblock language-xml\"><code>&lt;dependency&gt;\n    &lt;groupId&gt;org.java-websocket&lt;/groupId&gt;\n    &lt;artifactId&gt;Java-WebSocket&lt;/artifactId&gt;\n    &lt;version&gt;1.5.6&lt;/version&gt;\n&lt;/dependency&gt;</code></pre></section><section id=\"08e3eeed0fym6\" class=\"section\"><h2 id=\"e5d804c4efftj\">Gradle</h2><pre code-type=\"xCode\" id=\"9d606796a3sdw\" index=\"0\" data-tag=\"codeblock\" outputclass=\"language-gradle\" class=\"pre codeblock language-gradle\"><code>implementation 'org.java-websocket:Java-WebSocket:1.5.6'</code></pre></section></section><pre code-type=\"xCode\" id=\"f0239a8c64ch7\" index=\"0\" props=\"china\" data-tag=\"codeblock\" outputclass=\"language-java\" data-cond-props=\"china\" class=\"pre codeblock language-java\"><code>import org.java_websocket.client.WebSocketClient;\nimport org.java_websocket.handshake.ServerHandshake;\nimport org.json.JSONObject;\n\nimport java.net.URI;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.util.Base64;\nimport java.util.concurrent.atomic.AtomicBoolean;\nimport java.util.logging.*;\n\npublic class QwenASRRealtimeClient {\n\n    private static final Logger logger = Logger.getLogger(QwenASRRealtimeClient.class.getName());\n    // 新加坡和北京地域的<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>不同。获取<span class=\"help-letter-space\"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key\n    // 若没有配置环境变量，请用百炼<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>将下行替换为：private static final String API_KEY = \"sk-xxx\"\n    private static final String API_KEY = System.getenv().getOrDefault(\"DASHSCOPE_API_KEY\", \"sk-xxx\");\n    private static final String MODEL = \"qwen3-asr-flash-realtime\";\n\n    // 控制是否使用 VAD 模式\n    private static final boolean enableServerVad = true;\n\n    private static final AtomicBoolean isRunning = new AtomicBoolean(true);\n    private static WebSocketClient client;\n\n    public static void main(String[] args) throws Exception {\n        initLogger();\n\n        // 以下是北京地域<span class=\"help-letter-space\"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class=\"help-letter-space\"></span>baseUrl<span class=\"help-letter-space\"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime\n        String baseUrl = \"wss://dashscope.aliyuncs.com/api-ws/v1/realtime\";\n        String url = baseUrl + \"?model=\" + MODEL;\n        logger.info(\"Connecting to server: \" + url);\n\n        client = new WebSocketClient(new URI(url)) {\n            @Override\n            public void onOpen(ServerHandshake handshake) {\n                logger.info(\"Connected to server.\");\n                sendSessionUpdate();\n            }\n\n            @Override\n            public void onMessage(String message) {\n                try {\n                    JSONObject data = new JSONObject(message);\n                    String eventType = data.optString(\"type\");\n\n                    logger.info(\"Received event: \" + data.toString(2));\n\n                    // 收到结束事件 → 停止发送线程并关闭连接\n                    if (\"session.finished\".equals(eventType)) {\n                        logger.info(\"Final transcript: \" + data.optString(\"transcript\"));\n                        logger.info(\"Closing WebSocket connection after session finished...\");\n\n                        isRunning.set(false); // 停止发送音频线程\n                        if (this.isOpen()) {\n                            this.close(1000, \"ASR finished\");\n                        }\n                    }\n                } catch (Exception e) {\n                    logger.severe(\"Failed to parse message: \" + message);\n                }\n            }\n\n            @Override\n            public void onClose(int code, String reason, boolean remote) {\n                logger.info(\"Connection closed: \" + code + \" - \" + reason);\n            }\n\n            @Override\n            public void onError(Exception ex) {\n                logger.severe(\"Error: \" + ex.getMessage());\n            }\n        };\n\n        // 添加请求头\n        client.addHeader(\"Authorization\", \"Bearer \" + API_KEY);\n        client.addHeader(\"OpenAI-Beta\", \"realtime=v1\");\n\n        client.connectBlocking(); // 阻塞直到连接建立\n\n        // 替换为待识别的音频文件路径\n        String localAudioPath = \"your_audio_file.pcm\";\n        Thread audioThread = new Thread(() -&gt; {\n            try {\n                sendAudio(localAudioPath);\n            } catch (Exception e) {\n                logger.severe(\"Audio sending thread error: \" + e.getMessage());\n            }\n        });\n        audioThread.start();\n    }\n\n    /** 会话更新事件（开启/关闭 VAD） */\n    private static void sendSessionUpdate() {\n        JSONObject eventNoVad = new JSONObject()\n                .put(\"event_id\", \"event_123\")\n                .put(\"type\", \"session.update\")\n                .put(\"session\", new JSONObject()\n                        .put(\"modalities\", new String[]{\"text\"})\n                        .put(\"input_audio_format\", \"pcm\")\n                        .put(\"sample_rate\", 16000)\n                        .put(\"input_audio_transcription\", new JSONObject()\n                                .put(\"language\", \"zh\"))\n                        .put(\"turn_detection\", JSONObject.NULL) // 手动模式\n                );\n\n        JSONObject eventVad = new JSONObject()\n                .put(\"event_id\", \"event_123\")\n                .put(\"type\", \"session.update\")\n                .put(\"session\", new JSONObject()\n                        .put(\"modalities\", new String[]{\"text\"})\n                        .put(\"input_audio_format\", \"pcm\")\n                        .put(\"sample_rate\", 16000)\n                        .put(\"input_audio_transcription\", new JSONObject()\n                                .put(\"language\", \"zh\"))\n                        .put(\"turn_detection\", new JSONObject()\n                                .put(\"type\", \"server_vad\")\n                                .put(\"threshold\", 0.0)\n                                .put(\"silence_duration_ms\", 400))\n                );\n\n        if (enableServerVad) {\n            logger.info(\"Sending event (VAD):\\n\" + eventVad.toString(2));\n            client.send(eventVad.toString());\n        } else {\n            logger.info(\"Sending event (Manual):\\n\" + eventNoVad.toString(2));\n            client.send(eventNoVad.toString());\n        }\n    }\n\n    /** 发送音频文件流 */\n    private static void sendAudio(String localAudioPath) throws Exception {\n        Thread.sleep(3000); // 等会话准备\n        byte[] allBytes = Files.readAllBytes(Paths.get(localAudioPath));\n        logger.info(\"文件读取开始\");\n\n        int offset = 0;\n        while (isRunning.get() &amp;&amp; offset &lt; allBytes.length) {\n            int chunkSize = Math.min(3200, allBytes.length - offset);\n            byte[] chunk = new byte[chunkSize];\n            System.arraycopy(allBytes, offset, chunk, 0, chunkSize);\n            offset += chunkSize;\n\n            if (client != null &amp;&amp; client.isOpen()) {\n                String encoded = Base64.getEncoder().encodeToString(chunk);\n                JSONObject eventd = new JSONObject()\n                        .put(\"event_id\", \"event_\" + System.currentTimeMillis())\n                        .put(\"type\", \"input_audio_buffer.append\")\n                        .put(\"audio\", encoded);\n\n                client.send(eventd.toString());\n                logger.info(\"Sending audio event: \" + eventd.getString(\"event_id\"));\n            } else {\n                break; // 避免在断开后继续发送\n            }\n\n            Thread.sleep(100); // 模拟实时发送\n        }\n\n        logger.info(\"文件读取完毕\");\n\n        if (client != null &amp;&amp; client.isOpen()) {\n            // 非 VAD 模式下需要 commit\n            if (!enableServerVad) {\n                JSONObject commitEvent = new JSONObject()\n                        .put(\"event_id\", \"event_789\")\n                        .put(\"type\", \"input_audio_buffer.commit\");\n                client.send(commitEvent.toString());\n                logger.info(\"Sent commit event for manual mode.\");\n            }\n\n            JSONObject finishEvent = new JSONObject()\n                    .put(\"event_id\", \"event_987\")\n                    .put(\"type\", \"session.finish\");\n            client.send(finishEvent.toString());\n            logger.info(\"Sent finish event.\");\n        }\n    }\n\n    /** 初始化日志 */\n    private static void initLogger() {\n        logger.setLevel(Level.ALL);\n        Logger rootLogger = Logger.getLogger(\"\");\n        for (Handler h : rootLogger.getHandlers()) {\n            rootLogger.removeHandler(h);\n        }\n\n        Handler consoleHandler = new ConsoleHandler();\n        consoleHandler.setLevel(Level.ALL);\n        consoleHandler.setFormatter(new SimpleFormatter());\n        logger.addHandler(consoleHandler);\n    }\n}</code></pre></section><section id=\"6596475d96q4r\" class=\"section\"><h2 id=\"02f41f8c55k46\">Node.js</h2><p id=\"ed699d2d5dewm\">在运行示例前，请确保已使用以下命令安装依赖：</p><pre code-type=\"xCode\" id=\"c4957c550av7l\" index=\"0\" data-tag=\"codeblock\" outputclass=\"language-bash\" class=\"pre codeblock language-bash\"><code>npm install ws</code></pre><pre code-type=\"xCode\" id=\"57a703836b36q\" index=\"0\" props=\"china\" data-tag=\"codeblock\" outputclass=\"language-nodejs\" data-cond-props=\"china\" class=\"pre codeblock language-nodejs\"><code>/**\n * Qwen-ASR Realtime WebSocket 客户端（Node.js<span class=\"help-letter-space\"></span>版）\n * 功能：\n * - 支持 VAD 模式和 Manual 模式\n * - 发送 session.update 启动会话\n * - 持续发送音频块 input_audio_buffer.append\n * - 如果是<span class=\"help-letter-space\"></span>Manual<span class=\"help-letter-space\"></span>模式，需要发送 input_audio_buffer.commit\n * - 发送<span class=\"help-letter-space\"></span>session.finish<span class=\"help-letter-space\"></span>事件\n * - 收到 session.finished 事件后关闭连接\n */\n\nimport WebSocket from 'ws';\nimport fs from 'fs';\n\n// ===== 配置 =====\n// 新加坡和北京地域的<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>不同。获取<span class=\"help-letter-space\"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key\n// 若没有配置环境变量，请用百炼<span class=\"help-letter-space\"></span>API Key<span class=\"help-letter-space\"></span>将下行替换为：const API_KEY = \"sk-xxx\"\nconst API_KEY = process.env.DASHSCOPE_API_KEY || 'sk-xxx';\nconst MODEL = 'qwen3-asr-flash-realtime';\nconst enableServerVad = true; // true<span class=\"help-letter-space\"></span>为<span class=\"help-letter-space\"></span>VAD<span class=\"help-letter-space\"></span>模式，false<span class=\"help-letter-space\"></span>为<span class=\"help-letter-space\"></span>Manual<span class=\"help-letter-space\"></span>模式\nconst localAudioPath = 'your_audio_file.pcm'; // PCM16、16kHz<span class=\"help-letter-space\"></span>音频文件路径\n\n// 以下是北京地域<span class=\"help-letter-space\"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class=\"help-letter-space\"></span>baseUrl<span class=\"help-letter-space\"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime\nconst baseUrl = 'wss://dashscope.aliyuncs.com/api-ws/v1/realtime';\nconst url = `${baseUrl}?model=${MODEL}`;\n\nconsole.log(`Connecting to server: ${url}`);\n\n// ===== 状态控制 =====\nlet isRunning = true;\n\n// ===== 建立连接 =====\nconst ws = new WebSocket(url, {\n    headers: {\n        'Authorization': `Bearer ${API_KEY}`,\n        'OpenAI-Beta': 'realtime=v1'\n    }\n});\n\n// ===== 事件绑定 =====\nws.on('open', () =&gt; {\n    console.log('[WebSocket] Connected to server.');\n    sendSessionUpdate();\n    // 启动音频发送线程\n    sendAudio(localAudioPath);\n});\n\nws.on('message', (message) =&gt; {\n    try {\n        const data = JSON.parse(message);\n        console.log('[Received Event]:', JSON.stringify(data, null, 2));\n\n        // 收到结束事件\n        if (data.type === 'session.finished') {\n            console.log(`[Final Transcript] ${data.transcript}`);\n            console.log('[Action] Closing WebSocket connection after session finished...');\n            \n            if (ws.readyState === WebSocket.OPEN) {\n                ws.close(1000, 'ASR finished');\n            }\n        }\n    } catch (e) {\n        console.error('[Error] Failed to parse message:', message);\n    }\n});\n\nws.on('close', (code, reason) =&gt; {\n    console.log(`[WebSocket] Connection closed: ${code} - ${reason}`);\n});\n\nws.on('error', (err) =&gt; {\n    console.error('[WebSocket Error]', err);\n});\n\n// ===== 会话更新 =====\nfunction sendSessionUpdate() {\n    const eventNoVad = {\n        event_id: 'event_123',\n        type: 'session.update',\n        session: {\n            modalities: ['text'],\n            input_audio_format: 'pcm',\n            sample_rate: 16000,\n            input_audio_transcription: {\n                language: 'zh'\n            },\n            turn_detection: null\n        }\n    };\n\n    const eventVad = {\n        event_id: 'event_123',\n        type: 'session.update',\n        session: {\n            modalities: ['text'],\n            input_audio_format: 'pcm',\n            sample_rate: 16000,\n            input_audio_transcription: {\n                language: 'zh'\n            },\n            turn_detection: {\n                type: 'server_vad',\n                threshold: 0.0,\n                silence_duration_ms: 400\n            }\n        }\n    };\n\n    if (enableServerVad) {\n        console.log('[Send Event] VAD Mode:\\n', JSON.stringify(eventVad, null, 2));\n        ws.send(JSON.stringify(eventVad));\n    } else {\n        console.log('[Send Event] Manual Mode:\\n', JSON.stringify(eventNoVad, null, 2));\n        ws.send(JSON.stringify(eventNoVad));\n    }\n}\n\n// ===== 发送音频文件流 =====\nfunction sendAudio(audioPath) {\n    setTimeout(() =&gt; {\n        console.log(`[File Read Start] ${audioPath}`);\n        const buffer = fs.readFileSync(audioPath);\n\n        let offset = 0;\n        const chunkSize = 3200; // 约<span class=\"help-letter-space\"></span>0.1s<span class=\"help-letter-space\"></span>的<span class=\"help-letter-space\"></span>PCM16<span class=\"help-letter-space\"></span>音频\n\n        function sendChunk() {\n            if (!isRunning) return;\n            if (offset &gt;= buffer.length) {\n                isRunning = false; // 停止发送音频\n                console.log('[File Read End]');\n                if (ws.readyState === WebSocket.OPEN) {\n                    if (!enableServerVad) {\n                        const commitEvent = {\n                            event_id: 'event_789',\n                            type: 'input_audio_buffer.commit'\n                        };\n                        ws.send(JSON.stringify(commitEvent));\n                        console.log('[Send Commit Event]');\n                    }\n\n                    const finishEvent = {\n                        event_id: 'event_987',\n                        type: 'session.finish'\n                    };\n                    ws.send(JSON.stringify(finishEvent));\n                    console.log('[Send Finish Event]');\n                }\n                \n                return;\n            }\n\n            if (ws.readyState !== WebSocket.OPEN) {\n                console.log('[Stop] WebSocket is not open.');\n                return;\n            }\n\n            const chunk = buffer.slice(offset, offset + chunkSize);\n            offset += chunkSize;\n\n            const encoded = chunk.toString('base64');\n            const appendEvent = {\n                event_id: `event_${Date.now()}`,\n                type: 'input_audio_buffer.append',\n                audio: encoded\n            };\n\n            ws.send(JSON.stringify(appendEvent));\n            console.log(`[Send Audio Event] ${appendEvent.event_id}`);\n\n            setTimeout(sendChunk, 100); // 模拟实时发送\n        }\n\n        sendChunk();\n    }, 3000); // 等待会话配置完成\n}\n</code></pre></section></section></li></ol></section></section></section><section id=\"af1eec130c5di\" class=\"section\"><h2 id=\"c09d428f2crac\"><b>API<span class=\"help-letter-space\"></span>参考</b></h2><p id=\"cca7d4fb47bz0\"><a href=\"https://help.aliyun.com/zh/model-studio/qwen-asr-realtime-api/\" id=\"58b014c575dln\" title=\"\" class=\"xref\">实时语音识别-千问<span class=\"help-letter-space\"></span>API<span class=\"help-letter-space\"></span>参考</a></p></section><section id=\"fc8011a473n2c\" class=\"section\"><h2 id=\"ea5edc7ae4cq7\"><b>模型功能特性</b></h2><section id=\"66368c3538tjz\" class=\"section\"><table id=\"5c74ba8bc177u\" tablewidth=\"100\" tablecolswidth=\"23.76 76.24\" autofit=\"true\" class=\"table\"><colgroup colwidth=\"0.48*\" style=\"width:23.76%\"></colgroup><colgroup colwidth=\"1.52*\" style=\"width:76.24%\"></colgroup><tbody class=\"tbody\"><tr id=\"aa0c5026f521w\"><td id=\"8b72d74af11wl\" rowspan=\"1\" style=\"background-color:#e5e5e5;vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"6aad7e4b69z8p\" style=\"text-align:left\"><b>功能/特性</b></p></td><td id=\"5ce13018674sw\" rowspan=\"1\" style=\"background-color:#e5e5e5\" colspan=\"1\"><p id=\"f4b1ffa5dcmtu\"><b>qwen3-asr-flash-realtime、</b><b>qwen3-asr-flash-realtime-2026-02-10、</b><b>qwen3-asr-flash-realtime-2025-10-27</b></p></td></tr><tr id=\"ed1846a6813l3\"><td id=\"bb1356fe5cw63\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"46d865f6abhe5\" style=\"text-align:left\"><b>支持语言</b></p></td><td id=\"7abb7ede42mj8\" rowspan=\"1\" colspan=\"1\"><p id=\"cd2e794d21way\">中文（普通话、四川话、闽南语、吴语、粤语）、英语、日语、德语、韩语、俄语、法语、葡萄牙语、阿拉伯语、意大利语、西班牙语、印地语、印尼语、泰语、土耳其语、乌克兰语、越南语、捷克语、丹麦语、菲律宾语、芬兰语、冰岛语、马来语、挪威语、波兰语、瑞典语</p></td></tr><tr id=\"5836bcd5c1p9w\"><td id=\"a157bcd4aa8i7\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"93485196c67o5\"><b>支持的音频格式</b></p></td><td id=\"859ecb8d6969h\" rowspan=\"1\" colspan=\"1\"><p jc=\"left\" id=\"759aed7bcdsp8\" style=\"text-align:left\">pcm、opus</p></td></tr><tr id=\"b65131019f9fh\"><td id=\"16fbfa7208o5e\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p jc=\"left\" id=\"4d20aca5d3r0y\" style=\"text-align:left\"><b>采样率</b></p></td><td id=\"1067421e02kr5\" rowspan=\"1\" colspan=\"1\"><p id=\"318e177ac9zud\">8kHz、16kHz</p></td></tr><tr id=\"b631d7f7b3pg6\"><td id=\"772427a09ch61\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"46b0808fe7lik\"><b>声道</b></p></td><td id=\"5b7c126080w2f\" rowspan=\"1\" colspan=\"1\"><p id=\"05a9553db8c2t\">单声道</p></td></tr><tr id=\"9be4c69a7bbj6\"><td id=\"c284882a3e1y3\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"24ca26a060ryp\"><b>输入形式</b></p></td><td id=\"78e4414338h3d\" rowspan=\"1\" colspan=\"1\"><p id=\"a3a5d954d5kb3\">二进制音频流</p></td></tr><tr id=\"b0aec3c5b8fdl\"><td id=\"04b8820dde2t9\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"b150ecefda8qn\"><b>音频大小/时长</b></p></td><td id=\"5e985be7d8pa1\" rowspan=\"1\" colspan=\"1\"><p id=\"69818c64a2kw7\">不限</p></td></tr><tr id=\"79b17864b3n4n\"><td id=\"7f1ab2a55b3hx\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"dd5b3b5db4yka\"><b>情感识别</b></p></td><td id=\"81aba1410anxl\" rowspan=\"1\" colspan=\"1\"><p id=\"6259cc622cdb7\"><span data-tag=\"ph\" id=\"bbad964b693yk\" outputclass=\"aliyun-docs-icon-check_fill aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715677\" data-init-id=\"4ffedea1f50yx\" is-conref=\"true\" class=\"aliyun-docs-icon-check_fill aliyun-docs-icon ph\">支持</span> <span style=\"color:rgb(24, 24, 24)\">固定开启</span></p></td></tr><tr id=\"a025cf7defrpu\"><td id=\"1be6680e2aqvt\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"e1524bba9coa1\"><b>敏感词过滤</b></p></td><td id=\"5fd5dab339dim\" rowspan=\"1\" colspan=\"1\"><p id=\"5bf3c92b95yd4\"><span data-tag=\"ph\" id=\"2ab67bea632rf\" outputclass=\"aliyun-docs-icon-close aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715676\" data-init-id=\"1282d783e3wbz\" is-conref=\"true\" class=\"ph aliyun-docs-icon-close aliyun-docs-icon\">不支持</span></p></td></tr><tr id=\"a772f20414q90\"><td id=\"eef6228335ixn\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"0d42d11fd1l6e\"><b>说话人分离</b></p></td><td id=\"3f4d979d21aoh\" rowspan=\"1\" colspan=\"1\"><p id=\"86d2e6b163mou\"><span data-tag=\"ph\" id=\"2cc2f8bcebxjc\" outputclass=\"aliyun-docs-icon-close aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715676\" data-init-id=\"1282d783e3wbz\" is-conref=\"true\" class=\"ph aliyun-docs-icon-close aliyun-docs-icon\">不支持</span></p></td></tr><tr id=\"fccf1fd074p7v\"><td id=\"257a67215b0hz\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"e8b39c629erws\"><b>语气词过滤</b></p></td><td id=\"3b89319eb4pk4\" rowspan=\"1\" colspan=\"1\"><p id=\"0a5c0ffbc3t4k\"><span data-tag=\"ph\" id=\"3fe2cdf158c0h\" outputclass=\"aliyun-docs-icon-close aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715676\" data-init-id=\"1282d783e3wbz\" is-conref=\"true\" class=\"ph aliyun-docs-icon-close aliyun-docs-icon\">不支持</span></p></td></tr><tr id=\"7ccac6ae8bvub\"><td id=\"e5eca441371pl\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"6ee2f165fcqwi\"><b>时间戳</b></p></td><td id=\"a68fd0a96bnwk\" rowspan=\"1\" colspan=\"1\"><p id=\"34645f5943u8l\"><span data-tag=\"ph\" id=\"750b87e499l9l\" outputclass=\"aliyun-docs-icon-close aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715676\" data-init-id=\"1282d783e3wbz\" is-conref=\"true\" class=\"ph aliyun-docs-icon-close aliyun-docs-icon\">不支持</span></p></td></tr><tr id=\"bf2e3f24ceghe\"><td id=\"f7c3aa58bal21\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"5e0fffcf1e2f0\"><b>标点符号预测</b></p></td><td id=\"71f9d02a83swi\" rowspan=\"1\" colspan=\"1\"><p id=\"5c181d91b369s\"><span data-tag=\"ph\" id=\"05299084fc4bt\" outputclass=\"aliyun-docs-icon-check_fill aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715677\" data-init-id=\"4ffedea1f50yx\" is-conref=\"true\" class=\"aliyun-docs-icon-check_fill aliyun-docs-icon ph\">支持</span> <span style=\"color:rgb(24, 24, 24)\">固定开启</span></p></td></tr><tr id=\"567ce812ebb1u\"><td id=\"4cbc01200b804\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"c55d4bc518pdv\"><b>ITN（Inverse Text Normalization，逆文本正则化）</b></p></td><td id=\"3ed373697bapl\" rowspan=\"1\" colspan=\"1\"><p id=\"f9702df474tcp\"><span data-tag=\"ph\" id=\"8393fd0f70q5w\" outputclass=\"aliyun-docs-icon-close aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715676\" data-init-id=\"1282d783e3wbz\" is-conref=\"true\" class=\"ph aliyun-docs-icon-close aliyun-docs-icon\">不支持</span></p></td></tr><tr id=\"eb602f750ch5p\"><td id=\"05a6d61e9dumg\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"f1abf759e1e9z\"><b>VAD（Voice Activity Detection，语音活动检测）</b></p></td><td id=\"e87bfa94b9na0\" rowspan=\"1\" colspan=\"1\"><p id=\"4abded269dsk4\"><span data-tag=\"ph\" id=\"fde3ee395dtvz\" outputclass=\"aliyun-docs-icon-check_fill aliyun-docs-icon\" data-ref-searchable=\"yes\" docid=\"5715677\" data-init-id=\"4ffedea1f50yx\" is-conref=\"true\" class=\"aliyun-docs-icon-check_fill aliyun-docs-icon ph\">支持</span> <span style=\"color:rgb(24, 24, 24)\">固定开启</span></p></td></tr><tr id=\"afb63a91b9pyp\"><td id=\"f4326d5ae1bqr\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"e151ba0de0m2d\"><b>限流（RPS）</b></p></td><td id=\"d323fb94756d7\" rowspan=\"1\" colspan=\"1\"><p id=\"a3f5141107k0c\">20</p></td></tr><tr id=\"04b670daa5y23\"><td id=\"ae3050686725a\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"107da48180nvt\"><b>接入方式</b></p></td><td id=\"1760d926240wj\" rowspan=\"1\" colspan=\"1\"><p id=\"7c8309f16aj6d\">Java/Python SDK、WebSocket API</p></td></tr><tr id=\"ceec5ffe9cg58\"><td id=\"7ddd4d3a6ffqy\" rowspan=\"1\" style=\"vertical-align:middle\" colspan=\"1\"><p id=\"df36feb23a4j6\"><b>价格</b></p></td><td id=\"0360c620c8tt2\" rowspan=\"1\" colspan=\"1\"><section id=\"89945180ab4n5\" props=\"china\" data-cond-props=\"china\" class=\"section\"><p id=\"621ddc68e9o4m\">中国内地：0.00033<span class=\"help-letter-space\"></span>元/秒</p><p id=\"5c2d2cb7f318m\">国际：0.00066<span class=\"help-letter-space\"></span>元/秒</p></section></td></tr></tbody></table></section></section><section id=\"843139b9125yt\" props=\"china\" data-cond-props=\"china\" class=\"section\"><h2 id=\"6e0358ac2bi17\"><b>模型应用上架及备案</b></h2><p id=\"11457425139ha\">参见<a href=\"https://help.aliyun.com/zh/model-studio/compliance-and-launch-filing-guide-for-ai-apps-powered-by-the-tongyi-model\" id=\"83a5db93878n2\" title=\"\" class=\"xref\">应用合规备案</a>。</p></section><section id=\"40d2e2dce9kat\" data-ref-searchable=\"yes\" docid=\"5721161\" data-source=\"reuse_library\" is-conref=\"true\" class=\"section\"><link rel=\"stylesheet\" href=\"//at.alicdn.com/t/a/font_5019535_d9nra4piew7.css\"> \n<style>\nspan.aliyun-docs-icon {\n  color: transparent !important;\n  font-size: 0 !important;\n}\nspan.aliyun-docs-icon:before {\n  color: black;\n  font-size: 16px;\n}\n\nspan.aliyun-docs-icon.icon-size-20:before {\n  font-size: 20px;\n}\n\nspan.aliyun-docs-icon.icon-size-22:before {\n  font-size: 22px;\n}\n\nspan.aliyun-docs-icon.icon-size-24:before {\n  font-size: 24px;\n}\n\nspan.aliyun-docs-icon.icon-size-26:before {\n  font-size: 26px;\n}\n\nspan.aliyun-docs-icon.icon-size-28:before {\n  font-size: 28px;\n}\n</style>\n </section></div></main>\n\n</div>","path":"https://help.aliyun.com/zh/model-studio/qwen-real-time-speech-recognition","productNodeVO":{"emptyNode":false,"level":3,"validDocument":true,"headNavEnable":false,"docTitle":"大模型服务平台百炼","id":2400256,"title":"大模型服务平台百炼","url":"/zh/model-studio/"},"alias":"/model-studio/qwen-real-time-speech-recognition","showType":1,"taskStatus":"NO_TASK_AVAILABLE","website":"cn","level":7,"developerUrl":"https://developer.aliyun.com/modelstudio/","nodeType":1,"version":16,"url":"/zh/model-studio/qwen-real-time-speech-recognition","tags":[{"value":"1","key":"accept","desc":"已承接"},{"value":false,"key":"autoTranslation","desc":"非自动翻译"},{"value":2989727,"key":"nodeId","desc":"文档ID"}],"userVO":{},"recommendDocs":[],"directoryPath":{"children":[{"children":[{"children":[{"emptyNode":false,"level":7,"validDocument":true,"headNavEnable":false,"docTitle":"实时语音识别-千问","id":2989727,"title":"实时语音识别-千问","url":"/zh/model-studio/qwen-real-time-speech-recognition"}],"emptyNode":false,"level":6,"validDocument":true,"headNavEnable":false,"docTitle":"语音识别","id":2878480,"title":"语音识别","url":"/zh/model-studio/speech-recognition/"}],"emptyNode":false,"level":5,"validDocument":true,"headNavEnable":false,"docTitle":"模型推理","id":3021985,"title":"模型推理","url":"/zh/model-studio/model-inference/"}],"emptyNode":false,"level":3,"validDocument":true,"headNavEnable":false,"docTitle":"大模型服务平台百炼","id":2400256,"title":"大模型服务平台百炼","url":"/zh/model-studio/"},"productUrl":"https://www.aliyun.com/product/bailian","nodeId":2989727,"desc":"在直播、在线会议、语音聊天或智能助手等场景中，需要将连续的音频流实时转化为文字，以提供即时字幕、生成会议记录或响应语音指令。千问实时语音识别服务能够接收音频流并实时转写。"},"breadcrumb":[{"emptyNode":false,"level":3,"validDocument":true,"headNavEnable":false,"docTitle":"大模型服务平台百炼","id":2400256,"title":"大模型服务平台百炼","url":"/zh/model-studio/"},{"emptyNode":false,"level":5,"validDocument":true,"headNavEnable":false,"docTitle":"模型推理","id":3021985,"title":"模型推理","url":"/zh/model-studio/model-inference/"},{"emptyNode":false,"level":6,"validDocument":true,"headNavEnable":false,"docTitle":"语音识别","id":2878480,"title":"语音识别","url":"/zh/model-studio/speech-recognition/"},{"emptyNode":false,"level":7,"validDocument":true,"headNavEnable":false,"docTitle":"实时语音识别-千问","id":2989727,"title":"实时语音识别-千问","url":"/zh/model-studio/qwen-real-time-speech-recognition"}],"isMachineTranslation":false,"isNotFound":false,"helpResponseCode":200,"redirectUrl":"","helpDocVersion":1,"reloadFlag":true}}};
+  </script><link href="https://g.alicdn.com/code/npm/@ali??hmod-ace-2023-box/0.1.0/index.css,hmod-aliyun-com-global-nav-search/0.7.15/index.css,hmod-aliyun-com-global-nav/0.3.3/index.css" rel="stylesheet"/>
+<link href="https://g.alicdn.com/code/npm/@ali??hmod-ace-2023-box/0.1.0/index.css,hmod-ace-2024-global-footer/0.1.2/index.css" rel="stylesheet"/>
+</head>
+
+<body><script>
+with(document)with(body)with(insertBefore(createElement("script"),firstChild))setAttribute("exparams","category=&userid=&aplus&yunid=&&trid=213e005017753907852445757ef0a4&asid=AQAAAABBUNJpYINTXwAAAAD/FA5IYiPgGQ==",id="tb-beacon-aplus",src=(location>"https"?"//g":"//g")+".alicdn.com/alilog/mlog/aplus_v2.js")
+</script>
+
+  <header><div id="770f73a3c0ad6ce7da74e547d5948415"><div class="_18a32969382a277c44015217fbc5cb5a_box"><div class="c97dc5fe8c8f69b0e60edf6a1f709489_pc de5ef2fee09ebcb2b1dcaf0c982523bc_theme bdac01e7d42089a1161e0315c2a68512_reset" data-ai-assistant-text-selection-tooltip="disabled"><header class="b62a767265ae40ce4e5e07aa2336b1be_container   "><button class="_17fcaf1a4ee37405e5ad5fbad24204b4_container _17fcaf1a4ee37405e5ad5fbad24204b4_loading" aria-label="打开菜单" data-spm="d_dashboard_trigger" data-tracker-exp="true"><span class="_17fcaf1a4ee37405e5ad5fbad24204b4_burger "><span class="_17fcaf1a4ee37405e5ad5fbad24204b4_middle"></span></span></button><a href="https://www.aliyun.com/" class="_3f46140aade30bc61f3012933357c477_logo b62a767265ae40ce4e5e07aa2336b1be_logo" data-tracker-content="LOGO" data-spm="d_logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4608 1024" fill="#ff6a00" width="80"><path d="M3266.56 773.12h327.68v-102.4h-327.68v-102.4H3584V35.84H2846.72v532.48h317.44v102.4h-327.68v102.4h327.68v112.64h-353.28v102.4h814.08v-102.4h-353.28v-112.64zM3276.8 138.24h215.04v112.64H3276.8V138.24z m0 215.04h215.04V460.8H3276.8V353.28zM3174.4 460.8h-215.04V353.28H3174.4V460.8z m0-209.92h-215.04V138.24H3174.4v112.64zM537.6 445.44H1075.2v122.88H537.6z"></path><path d="M1341.44 5.12h-353.28L1075.2 128l256 81.92c46.08 15.36 76.8 61.44 76.8 107.52v389.12c0 46.08-30.72 92.16-76.8 107.52l-256 81.92-87.04 122.88h353.28c148.48 0 266.24-117.76 266.24-266.24V276.48c0-148.48-117.76-271.36-266.24-271.36zM276.48 814.08c-46.08-15.36-76.8-61.44-76.8-107.52V317.44c0-46.08 30.72-92.16 76.8-107.52l256-81.92L619.52 5.12H266.24C117.76 5.12 0 128 0 276.48v471.04c0 148.48 117.76 266.24 266.24 266.24h353.28l-87.04-122.88-256-76.8zM2493.44 250.88h-261.12v537.6h261.12V250.88z m-107.52 430.08h-56.32V353.28h56.32v327.68zM1848.32 988.16h102.4V138.24h107.52L1996.8 419.84v102.4h61.44v225.28c0 15.36-10.24 25.6-25.6 25.6h-25.6v102.4h51.2c56.32 0 102.4-46.08 102.4-102.4v-358.4H2099.2l61.44-281.6v-102.4h-312.32v957.44z"></path><path d="M2206.72 138.24H2560v660.48c0 46.08-35.84 87.04-87.04 87.04h-76.8v102.4h107.52c87.04 0 163.84-71.68 163.84-163.84V138.24h35.84v-102.4h-496.64v102.4zM3763.2 40.96h737.28v102.4H3763.2zM4541.44 527.36v-102.4H3727.36v102.4h204.8l-163.84 358.4v102.4h691.2c30.72 0 51.2-25.6 51.2-51.2 0-10.24 0-15.36-5.12-20.48l-87.04-194.56h-112.64l76.8 163.84h-496.64l163.84-358.4h491.52z"></path></svg></a><div class="e76910c82efe8556eb8a6ce6019c5d00_container"><button class="e76910c82efe8556eb8a6ce6019c5d00_controller" data-spm="dscroll-left"><i class="ee52067fb65534cb06d3b35f654f5441_icon ddd10ed9ffa4788f54781e516c4c6560-button_left"></i></button><div class="e76910c82efe8556eb8a6ce6019c5d00_menu-warp"><nav class="_0b0e00051b37611378e027e6ac3a695a_menus"><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/product/tongyi" data-spm="d_menu_0">大模型</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/product/list" data-spm="d_menu_1">产品</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/solution/tech-solution/" data-spm="d_menu_2">解决方案</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/benefit" data-spm="d_menu_3">权益</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/price" data-spm="d_menu_4">定价</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://market.aliyun.com/" data-spm="d_menu_5">云市场</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://partner.aliyun.com/management/v2" data-spm="d_menu_6">伙伴</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/service" data-spm="d_menu_7">服务</a><a class="_2cdcedb5935313401458d214540870bc_menu" href="https://www.aliyun.com/about" data-spm="d_menu_8">了解阿里云</a></nav></div><button class="e76910c82efe8556eb8a6ce6019c5d00_controller" data-spm="dscroll-right"><i class="ee52067fb65534cb06d3b35f654f5441_icon ddd10ed9ffa4788f54781e516c4c6560-button_right"></i></button></div><div class="b62a767265ae40ce4e5e07aa2336b1be_search-wrap "><div class="global-nav-search _626567c051250ffe2f303af907d3fc83_global-nav-search"><div class="global-search-container _626567c051250ffe2f303af907d3fc83_global-nav-search-desktop-container"><div class="ff4f4a96a12f52ffbdd0d6adbdb6a2b0_position-desktop-search-container"><div><div class="f6fd7e4d3293f0634b9ac54848c275b7_default-search-panel  f6fd7e4d3293f0634b9ac54848c275b7_hidden-default-search-panel"></div><div class="_3b4f5487091623b0b6852e2b46d2729e_search-recommend-panel  _3b4f5487091623b0b6852e2b46d2729e_hidden-search-recommend-panel"><button class="_4b65cdd64479a2fabe582b8c0789821e_search-no-content " type="button"><div>查看 “</div><div class="_4b65cdd64479a2fabe582b8c0789821e_search-word"></div><div>” 全部搜索结果</div></button></div></div></div></div><div class="_626567c051250ffe2f303af907d3fc83_global-nav-search-mobile-container"><a class="_626567c051250ffe2f303af907d3fc83_search-button" href="https://www.aliyun.com/search?from=h5-global-nav-search"><span role="img" class="_9a1d73bbcd1a80626a31035a12410804_icon _626567c051250ffe2f303af907d3fc83_search-button-icon"><svg width="1em" height="1em" viewBox="0 0 32 32" focusable="false" color="currentColor" fill="currentColor" class="" data-icon="search"><g fill-rule="evenodd" stroke-width="1"><path d="M14,4 C15.3558127,4 16.653362,4.26210485 17.8926477,4.78631455 C19.0891275,5.29241739 20.1485621,6.00666269 21.0709515,6.92905045 C21.9933389,7.8514363 22.7075837,8.91087023 23.213686,10.1073523 C23.7378953,11.3466396 24,12.6441889 24,14 C24,15.3558159 23.737896,16.6533658 23.2136879,17.8926497 C22.838225,18.7802852 22.3482024,19.5924969 21.7436199,20.3292847 L27.7071819,26.2928467 L26.2929688,27.7070599 L20.3294201,21.7435112 C19.592603,22.3481382 18.7803456,22.8381971 17.8926477,23.2136879 C16.6533607,23.737896 15.3558114,24 14,24 C12.6441879,24 11.3466384,23.737896 10.1073513,23.2136879 C8.91087246,22.7075844 7.85143844,21.9933383 6.92904925,21.0709496 C6.00666173,20.1485621 5.29241653,19.0891282 4.78631365,17.8926477 C4.26210455,16.6533613 4,15.3558121 4,14 C4,12.6441879 4.26210451,11.3466388 4.78631353,10.1073527 C5.29241594,8.91087262 6.00666118,7.85143844 6.92904925,6.92905021 C7.85143812,6.00666118 8.91087198,5.2924157 10.1073508,4.78631377 C11.3466366,4.26210459 12.6441863,4 14,4 Z M14,6 C11.7910172,6 9.90543811,6.78108788 8.34326267,8.34326363 C6.78108756,9.90543874 6,11.7910175 6,14 C6,16.2089825 6.78108756,18.0945616 8.34326267,19.6567373 C9.90543779,21.2189124 11.7910169,22 14,22 C16.2089844,22 18.0945635,21.2189128 19.6567373,19.6567383 C21.2189124,18.0945644 22,16.208985 22,14 C22,11.7910175 21.2189124,9.9054389 19.6567373,8.3432641 C18.0945622,6.78108803 16.2089831,6 14,6 Z"></path></g></svg></span></a></div></div></div><div class="_4af07273271b80d6f43a7fc0a40e8124_container"><a class="_4af07273271b80d6f43a7fc0a40e8124_item _2d3ef330b3f8055912d355b9a255bfcf_btn global-nav-ai-assistant" href="https://www.aliyun.com/ai-assistant?displayMode=side" data-spm="dai_assistant" target="_blank"><div class="LogoStyled-aliyun-ai-assistant-rc-8096__sc-1qusfpt-0 cpJKij"><div class="ai-assistant-brand-logo-icon" style="background:no-repeat center/100%  url(https://img.alicdn.com/imgextra/i4/O1CN012X1Rxl1clAgB5waMK_!!6000000003640-2-tps-52-52.png)"><img src="https://img.alicdn.com/imgextra/i2/O1CN01bYc1m81RrcSAyOjMu_!!6000000002165-54-tps-60-60.apng" loading="lazy"/></div><div class="ai-assistant-brand-logo-tooltip "><div class="ai-assistant-logo-tooltip-content">AI 助理</div></div></div></a><button class="_4af07273271b80d6f43a7fc0a40e8124_item bb3dbc2de557f9f2029f50770c77fab9_button"><i class="ee52067fb65534cb06d3b35f654f5441_icon ddd10ed9ffa4788f54781e516c4c6560-intl"></i></button><button class="_4af07273271b80d6f43a7fc0a40e8124_item"><i class="ee52067fb65534cb06d3b35f654f5441_icon ddd10ed9ffa4788f54781e516c4c6560-contact d42d5e3a0d0e018547c66700af2a2030_icon"></i></button><a class="_4af07273271b80d6f43a7fc0a40e8124_item" href="https://help.aliyun.com/" target="_blank" data-spm="d_quick_access_3">文档</a><a class="_4af07273271b80d6f43a7fc0a40e8124_item" href="https://beian.aliyun.com/" target="_blank" data-spm="d_quick_access_4">备案</a><a class="_4af07273271b80d6f43a7fc0a40e8124_item" href="https://home.console.aliyun.com/home/dashboard/ProductAndService" target="_blank" data-spm="d_quick_access_5" rel="nofollow">控制台</a><span class="_05da28cf18b2b6ee04dbfd3ceb5ad3c9_loading _4af07273271b80d6f43a7fc0a40e8124_item"></span></div></header></div><div class="c97dc5fe8c8f69b0e60edf6a1f709489_mobile de5ef2fee09ebcb2b1dcaf0c982523bc_theme bdac01e7d42089a1161e0315c2a68512_reset"></div><div class="_18a32969382a277c44015217fbc5cb5a_box"></div></div></div></header>
+
+  <div id="app"><div class="MainLayout--mainContainer--FzmzeDI" id="docs-container"><div class="MainLayout--helpBodyHead--fFcCOhC"><div class="HelpBodyHead--helpBodyHeadBox--VWOHGv0 help-body-head" data-spm="help-sub-nav"><div class="HelpBodyHead--helpBodyHead--YgG0_RH help-body-head-content"><div class="HelpBodyHead--helpHeadDocName--eZC8orQ"><a href="/" data-spm="d_logo">官方文档</a></div><div class="help-tablist"></div><div class="HelpBodyHead--bodyHeadRight--mgSoj67"><div class="HelpBodyHead--helpBodyBoxHeaderSearch--O8sAtVd"><div class="TopSearch--helpTopSearch--cLwlKgP help-search" data-spm="d_help_search"><div class="TopSearch--helpTopSearchBtn--xhPPdCV help-search-btn"><span>输入文档关键字查找</span><i class="TopSearch--searchIcon--X4SD3b9 help-iconfont help-icon-sousuoicon"></i></div></div></div></div></div><div class="HelpBodyHead--productList--YJ9ism5" style="display:none"><div class="ProductList--allProducts--Z87vhzs"><div class="ProductList--allProductsHead--l2aMmm6"><div class="ProductList--allProductsSearchWrapper--PgTrGTl"><div class="ProductList--allProductsSearch--edTNjmr"><span role="img" class="Icon--icon--jErARdR ProductList--searchIcon--NrFYKki"><svg width="1em" height="1em" viewBox="0 0 32 32" focusable="false" color="currentColor" fill="currentColor" class="" data-icon="document-search"><g fill-rule="evenodd" stroke-width="1"><path d="M19,3 L27,11 L27,29 L5,29 L5,3 L19,3 Z M18,5 L7,5 L7,27 L25,27 L25,12 L18,12 L18,5 Z M20,6.82842636 L20,10 L23.1715736,10 L20,6.82842636 Z"></path><path d="M15.5,13.5 C16.8806419,13.5 18.0591358,13.9881726 19.0354815,14.9645178 C20.0118272,15.9408637 20.5,17.1193577 20.5,18.5 C20.5,19.5346034 20.2258676,20.4556918 19.6776028,21.2632651 L22.1636839,23.7493687 L20.749464,25.1635761 L18.2634125,22.6775026 C17.4558048,23.2258342 16.5346673,23.5 15.5,23.5 C14.1193581,23.5 12.9408642,23.0118272 11.9645183,22.0354815 C10.9881728,21.0591364 10.5,19.8806426 10.5,18.5 C10.5,17.1193576 10.9881728,15.9408636 11.9645183,14.9645181 C12.9408638,13.9881727 14.1193577,13.5 15.5,13.5 Z M15.5,15.5 C14.6716423,15.5 13.9645529,15.7929106 13.3787317,16.3787317 C12.7929106,16.9645527 12.5,17.6716421 12.5,18.5 C12.5,19.3283571 12.7929105,20.0354462 13.3787315,20.6212673 C13.964553,21.2070891 14.6716425,21.5 15.5,21.5 C16.3283577,21.5 17.0354471,21.2070891 17.6212683,20.6212673 C18.2070894,20.0354462 18.5,19.3283571 18.5,18.5 C18.5,17.6716421 18.2070894,16.9645526 17.6212683,16.3787315 C17.0354471,15.7929105 16.3283577,15.5 15.5,15.5 Z"></path></g></svg></span><input placeholder="输入文档关键字查找"></div></div></div><div class="ProductList--allProductsBody--jNYsZlh"></div></div></div></div></div><div class="PcLayout--docsContainer--pwbB9bE"><div class="PcLayout--mobileHelpBodyHead--g_YCRMg"><div class="HelpBodyHead--mobileHeadBlank--_hX8BWJ"></div></div><div class="PcLayout--aliyunAppLayout--_QE36ni"><nav class="aliyun-docs-menu" id="aliyun-docs-menu"><div class="Menu--helpMenuBox--WZ7MX3B" id="help-menu-box" style="width:300px"><div class="Menu--helpMenuInnerBox--kxSXymh aliyun-docs-toc-content" style="width:300px"><div class="Menu--helpMenuDrag--fs9WrRe help-menu-drag-box"></div><div class="Menu--helpMenu--reWzeMt"><div class="help-menu-subproduct"></div><div class="MenuSearch--collapseActionBar--m98Zp_n"><div class="MenuSearch--searchContainer--yxqXL6w"><div class="MenuSearch--searchInputWrapper--xJnk941"><span role="img" class="Icon--icon--jErARdR MenuSearch--searchIcon--YWpGKq9"><svg width="1em" height="1em" viewBox="0 0 32 32" focusable="false" color="currentColor" fill="currentColor" class="" data-icon="document-search"><g fill-rule="evenodd" stroke-width="1"><path d="M19,3 L27,11 L27,29 L5,29 L5,3 L19,3 Z M18,5 L7,5 L7,27 L25,27 L25,12 L18,12 L18,5 Z M20,6.82842636 L20,10 L23.1715736,10 L20,6.82842636 Z"></path><path d="M15.5,13.5 C16.8806419,13.5 18.0591358,13.9881726 19.0354815,14.9645178 C20.0118272,15.9408637 20.5,17.1193577 20.5,18.5 C20.5,19.5346034 20.2258676,20.4556918 19.6776028,21.2632651 L22.1636839,23.7493687 L20.749464,25.1635761 L18.2634125,22.6775026 C17.4558048,23.2258342 16.5346673,23.5 15.5,23.5 C14.1193581,23.5 12.9408642,23.0118272 11.9645183,22.0354815 C10.9881728,21.0591364 10.5,19.8806426 10.5,18.5 C10.5,17.1193576 10.9881728,15.9408636 11.9645183,14.9645181 C12.9408638,13.9881727 14.1193577,13.5 15.5,13.5 Z M15.5,15.5 C14.6716423,15.5 13.9645529,15.7929106 13.3787317,16.3787317 C12.7929106,16.9645527 12.5,17.6716421 12.5,18.5 C12.5,19.3283571 12.7929105,20.0354462 13.3787315,20.6212673 C13.964553,21.2070891 14.6716425,21.5 15.5,21.5 C16.3283577,21.5 17.0354471,21.2070891 17.6212683,20.6212673 C18.2070894,20.0354462 18.5,19.3283571 18.5,18.5 C18.5,17.6716421 18.2070894,16.9645526 17.6212683,16.3787315 C17.0354471,15.7929105 16.3283577,15.5 15.5,15.5 Z"></path></g></svg></span><input placeholder="在目录中筛选" class="MenuSearch--searchInput--vYXA7NN"></div></div></div><div class="help-menu-scroll-container Menu--menuContent--f6GC88t" data-spm="help-menu-undefined"><ul id="common-menu-container">
+ <li id="2400262" class="Menu--level1--UN3zYr3">
+<a href="/zh/model-studio/model-user-guide/">
+<i class="iconfont icon-close-arrow"></i>
+<span class="Menu--menuItemText--a6B4ZGH">用户指南（模型）</span>
+</a>
+</li>
+ <li id="2840916" class="Menu--level1--UN3zYr3">
+<a href="/zh/model-studio/application-user-guide/">
+<i class="iconfont icon-close-arrow"></i>
+<span class="Menu--menuItemText--a6B4ZGH">用户指南（应用）</span>
+</a>
+</li>
+ <li id="2400264" class="Menu--level1--UN3zYr3">
+<a href="/zh/model-studio/model-api-reference/">
+<i class="iconfont icon-close-arrow"></i>
+<span class="Menu--menuItemText--a6B4ZGH">API参考（模型）</span>
+</a>
+</li>
+ <li id="2863247" class="Menu--level1--UN3zYr3">
+<a href="/zh/model-studio/applicantion-api-reference/">
+<i class="iconfont icon-close-arrow"></i>
+<span class="Menu--menuItemText--a6B4ZGH">API参考（应用）</span>
+</a>
+</li>
+</ul></div></div></div></div></nav><main class="aliyun-docs-view" id="aliyun-docs-view"><div class="ProductDetail--contentWrapper--iCunrBZ"><section class="aliyun-docs-content" style="height:auto"><header class="aliyun-docs-view-header"><div class="Header--topBar--LXfTLL5"><div class="BreadCrumb--breadcrumb--s_Uzlex"><div class="help-header-breadcrumb"><a href="/">首页</a></div></div></div><div class="Header--title--iTk2tUo"><h1>实时语音识别-千问</h1><div class="Header--actionBar--dvzFYrk"><div class="Header--left--x8TGxDL"><span class="Header--updateTime--YXGPhcZ">更新时间：</span></div><div class="Header--right--l4TSW1E"><span class="Header--copyButtonWrapper--LDbniON"><span class="CopyAsMarkdown--copyButton--SVGoWIG"><span role="img" class="Icon--icon--jErARdR"><svg width="1em" height="1em" viewBox="0 0 32 32" focusable="false" color="currentColor" fill="currentColor" class="" data-icon="copy"><g fill-rule="evenodd" stroke-width="1"><polygon fill-rule="nonzero" points="8 6.80000019 8 4 28 4 28 24 25 24 25 22 26 22 26 6 10 6 10 6.80000019"></polygon><path d="M24,8 L24,28 L4,28 L4,8 L24,8 Z M22,10 L6,10 L6,26 L22,26 L22,10 Z"></path></g></svg></span>复制为 MD 格式</span></span><div class="Header--linkButton--LpCRs1O"><div class="OuterUrl--outUrl--ZFzJIhk"><a href="https://www.aliyun.com/product/bailian" target="_blank" rel="noreferrer">产品详情</a></div></div><div class="Contact--contactButton--TBwTX5R"><span class="Contact--favoritesBtn--J8mRVBp" title="收藏本文档" data-spm-click="gostr=/aliyun;locaid=collect"><i class="help-iconfont help-icon-like"></i></span><a href="/my_favorites.html">我的收藏</a></div></div></div></div></header><div class="pc-markdown-container unionContainer" id="pc-markdown-container"><div class="markdown-body"><div lang="zh" class="icms-help-docs-content">
+<main id="main-3172713"><p id="c8543d327e9eh" data-tag="shortdesc" class="shortdesc">在直播、在线会议、语音聊天或智能助手等场景中，需要将连续的音频流实时转化为文字，以提供即时字幕、生成会议记录或响应语音指令。千问实时语音识别服务能够接收音频流并实时转写。</p><div id="9259cc037ft9g" data-tag="body" class="body"><section id="7f6dcdacd6ytq" class="section"><h2 id="f5d833b6cdu29"><b>核心功能</b></h2><ul id="ae43e33a287d0"><li id="9c901cac93cog"><p id="3be32fb5e8885"><b>多语种高精度识别：</b>支持多语言高精度语音识别（涵盖普通话及多种方言，如粤语、四川话等，详情请参见<a href="#ea5edc7ae4cq7" id="f5cf688896ye7" title="" class="xref">模型功能特性</a>）</p></li><li id="b5c3ccdf39eo4"><p id="99d2bf0ffebz5"><b>复杂环境适应：</b>具备应对复杂声学环境的能力，支持自动语种检测与智能非人声过滤</p></li><li id="8fc2acbf3da7o"><p id="1f6f54eadfdkk"><b>情感识别：</b>支持多种情绪状态的识别（涵盖惊讶、平静、愉快、悲伤、厌恶、愤怒和恐惧）</p></li></ul></section><section id="a6ddaaf4b308q" class="section"><h2 id="da60323c9ea75"><b>适用范围</b></h2><p id="be96ce21cfwri"><b>支持的模型：</b></p><section id="4c68c83157d2i" data-tag="tabbed-content-box" outputclass="tabbed-content-box" props="china" data-cond-props="china" class="tabbed-content-box section"><section id="58d26510a7wxb" class="section"><h2 id="00b56ed0dcu2p">中国内地</h2><p id="5b11de45dc4ot"><span data-tag="ph" id="09163f32384yq" docid="6122700" is-conref="true" class="ph">在<a href="https://help.aliyun.com/zh/model-studio/regions/#080da663a75xh" id="84f24041f1r56" title="" class="xref">中国内地部署模式</a>下，接入点与数据存储均位于<b>北京地域</b>，模型推理计算资源仅限于中国内地。</span></p><p id="4b55024f756v1">调用以下模型时，请选择北京地域的<span class="help-letter-space"></span><a class="" href="https://bailian.console.aliyun.com/?tab=model#/api-key" id="19f4a43acac0o">API Key</a>：</p><p id="e205dcc103yvl"><b>千问<span class="help-letter-space"></span>3-ASR-Flash-Realtime</b>：qwen3-asr-flash-realtime（稳定版，当前等同<span class="help-letter-space"></span>qwen3-asr-flash-realtime-2025-10-27）、qwen3-asr-flash-realtime-2026-02-10（最新快照版）、qwen3-asr-flash-realtime-2025-10-27（快照版）</p></section><section id="f6d26c73cclcw" class="section"><h2 id="8f51bdf148gfv">国际</h2><p id="9dc21f68c78c3"><span data-tag="ph" id="fb3665f7ddnjw" docid="6122700" is-conref="true" class="ph">在<a href="https://help.aliyun.com/zh/model-studio/regions/#080da663a75xh" id="2a9753f4c3d1j" title="" class="xref">国际部署模式</a>下，接入点与数据存储均位于<b>新加坡地域</b>，模型推理计算资源在全球范围内动态调度（不含中国内地）。</span></p><p id="4cfa440df9k7s">调用以下模型时，请选择新加坡地域的<span class="help-letter-space"></span><a class="" href="https://modelstudio.console.aliyun.com/?tab=dashboard#/api-key" id="e5d36e474008x">API Key</a>：</p><p id="bd118a7141c0f"><b>千问<span class="help-letter-space"></span>3-ASR-Flash-Realtime</b>：qwen3-asr-flash-realtime（稳定版，当前等同<span class="help-letter-space"></span>qwen3-asr-flash-realtime-2025-10-27）、qwen3-asr-flash-realtime-2026-02-10（最新快照版）、qwen3-asr-flash-realtime-2025-10-27（快照版）</p></section></section><p id="e68188626blup">更多信息请参见<a href="https://help.aliyun.com/zh/model-studio/models" id="775e52e62em6z" title="" class="xref">模型列表</a></p></section><section id="f11eddb437uyi" class="section"><h2 jc="left" id="%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B%E6%8C%87%E5%8D%97" data-spm-anchor-id="0.0.0.i1248.122754c8XSAj1R" style="text-align:left"><b>模型选型</b></h2><table id="a2379832c3fxz" tablewidth="100" tablecolswidth="19.91 29.63 50.46" autofit="true" class="table"><colgroup colwidth="0.6*" style="width:19.91%"></colgroup><colgroup colwidth="0.9*" style="width:29.63%"></colgroup><colgroup colwidth="1.53*" style="width:50.46%"></colgroup><tbody class="tbody"><tr id="6eb2e4832027i"><td id="3b89c7c428vbo" rowspan="1" style="background-color:#e5e5e5;vertical-align:middle" colspan="1"><p id="b6749476e78yr"><b>场景</b></p></td><td id="afb0f8f8f8xdb" rowspan="1" style="background-color:#e5e5e5;vertical-align:middle" colspan="1"><p id="8e28128a954m0"><b>推荐模型</b></p></td><td id="68b02b910frv8" rowspan="1" style="background-color:#e5e5e5;vertical-align:middle" colspan="1"><p id="b70b421489pja"><b>理由</b></p></td></tr><tr id="ddf901ebbcjne"><td id="9b7cfd70818k3" rowspan="1" style="vertical-align:middle" colspan="1"><p jc="left" id="cebd9b987ar51" style="text-align:left"><b>智能客服质检</b></p></td><td id="62215dda8blqo" rowspan="3" style="vertical-align:middle" colspan="1"><p id="07e4a4579feod">qwen3-asr-flash-realtime-2026-02-10</p></td><td id="75ed71c464z0o" rowspan="1" style="vertical-align:middle" colspan="1"><p id="6ed2bcdb635ee">实时分析通话内容与客户情绪，辅助坐席并进行服务质量监控</p></td></tr><tr id="e03fe4554c8bj"><td id="ebf1c79d37n7f" rowspan="1" style="vertical-align:middle" colspan="1"><p jc="left" id="96d8e65fd3o3a" style="text-align:left"><b>直播/短视频</b></p></td><td id="462a0379a2c8s" rowspan="1" style="vertical-align:middle" colspan="1"><p id="1e6cbbff7e6kk">为直播内容生成实时字幕，覆盖多语种观众</p></td></tr><tr id="43f1f836b8a4e"><td id="e44288f1b56q0" rowspan="1" style="vertical-align:middle" colspan="1"><p jc="left" id="1eaf73fe6eesl" style="text-align:left"><b>在线会议/访谈</b></p></td><td id="a5cb780757cho" rowspan="1" style="vertical-align:middle" colspan="1"><p id="4ce72e4d669kq">实时记录会议发言，快速生成文字纪要，提高信息整理效率</p></td></tr></tbody></table><p id="a0991477fahft">更多说明请参见<a href="#ea5edc7ae4cq7" id="163a2dd7bdqvl" title="" class="xref">模型功能特性</a>。</p></section><section id="68bf5add1dqp4" class="section"><h2 id="a1f78ed641n8r"><b>快速开始</b></h2><section id="b9805381f039j" data-tag="tabbed-content-box" outputclass="tabbed-content-box" class="tabbed-content-box section"><section id="1594559bd3km9" class="section"><h2 id="6075c05460teg">使用<span class="help-letter-space"></span>DashScope SDK</h2><section id="45f32075b85av" data-tag="tabbed-content-box" outputclass="tabbed-content-box" class="tabbed-content-box section"><section id="61d27b2307hac" class="section"><h2 id="fb190f67a1v4j">Java</h2><ol id="cbe0f2fb71cpj"><li id="d6d445b3c6eg6"><p id="79e37acf45dfs"><a href="https://help.aliyun.com/zh/model-studio/install-sdk" id="8b8536d7d366v" title="" class="xref">安装<span class="help-letter-space"></span>SDK</a>，确保<span class="help-letter-space"></span>DashScope SDK<span class="help-letter-space"></span>版本不低于<span class="help-letter-space"></span>2.22.5。</p></li><li id="4f13d152featm"><p id="5609fe131a9e5"><a href="https://help.aliyun.com/zh/model-studio/get-api-key" id="1dff4b6a14wvh" title="" class="xref">获取<span class="help-letter-space"></span>API Key</a>，推荐使用环境变量配置 API Key，以避免在代码中硬编码。</p></li><li id="fff7c95772mre"><p id="6d74119b4dixl">运行示例代码。</p><p id="1bc3c71bdesib"><span data-tag="ph" id="1fd1ec240daaq" props="china" data-cond-props="china" class="ph">更多示例代码请参见<span class="help-letter-space"></span><a class="" href="https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/speech-recognition/recognize_speech_from_microphone_with_qwen3_asr_flash_realtime" id="718011d0c32iw">Github</a>。</span></p><section id="2f6a44c9b6iyn" class="section"><pre code-type="xCode" id="9947df12064a8" index="0" props="china" data-tag="codeblock" outputclass="language-java" data-cond-props="china" class="pre codeblock language-java"><code>import com.alibaba.dashscope.audio.omni.*;
+import com.alibaba.dashscope.exception.NoApiKeyException;
+import com.google.gson.JsonObject;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import javax.sound.sampled.LineUnavailableException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.util.Base64;
+import java.util.Collections;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicReference;
+
+public class Qwen3AsrRealtimeUsage {
+    private static final Logger log = LoggerFactory.getLogger(Qwen3AsrRealtimeUsage.class);
+    private static final int AUDIO_CHUNK_SIZE = 1024; // Audio chunk size in bytes
+    private static final int SLEEP_INTERVAL_MS = 30;  // Sleep interval in milliseconds
+
+    public static void main(String[] args) throws InterruptedException, LineUnavailableException {
+        CountDownLatch finishLatch = new CountDownLatch(1);
+
+        OmniRealtimeParam param = OmniRealtimeParam.builder()
+                .model("qwen3-asr-flash-realtime")
+                // 以下为北京地域<span class="help-letter-space"></span>url，若使用新加坡地域的模型，需将<span class="help-letter-space"></span>url<span class="help-letter-space"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime
+                .url("wss://dashscope.aliyuncs.com/api-ws/v1/realtime")
+                // 新加坡和北京地域的<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>不同。获取<span class="help-letter-space"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+                // 若没有配置环境变量，请用百炼<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>将下行替换为：.apikey("sk-xxx")
+                .apikey(System.getenv("DASHSCOPE_API_KEY"))
+                .build();
+
+        OmniRealtimeConversation conversation = null;
+        final AtomicReference&lt;OmniRealtimeConversation&gt; conversationRef = new AtomicReference&lt;&gt;(null);
+        conversation = new OmniRealtimeConversation(param, new OmniRealtimeCallback() {
+            @Override
+            public void onOpen() {
+                System.out.println("connection opened");
+            }
+            @Override
+            public void onEvent(JsonObject message) {
+                String type = message.get("type").getAsString();
+                switch(type) {
+                    case "session.created":
+                        System.out.println("start session: " + message.get("session").getAsJsonObject().get("id").getAsString());
+                        break;
+                    case "conversation.item.input_audio_transcription.completed":
+                        System.out.println("transcription: " + message.get("transcript").getAsString());
+                        finishLatch.countDown();
+                        break;
+                    case "input_audio_buffer.speech_started":
+                        System.out.println("======VAD Speech Start======");
+                        break;
+                    case "input_audio_buffer.speech_stopped":
+                        System.out.println("======VAD Speech Stop======");
+                        break;
+                    case "conversation.item.input_audio_transcription.text":
+                        System.out.println("transcription: " + message.get("text").getAsString());
+                        break;
+                    default:
+                        break;
+                }
+            }
+            @Override
+            public void onClose(int code, String reason) {
+                System.out.println("connection closed code: " + code + ", reason: " + reason);
+            }
+        });
+        conversationRef.set(conversation);
+        try {
+            conversation.connect();
+        } catch (NoApiKeyException e) {
+            throw new RuntimeException(e);
+        }
+
+        OmniRealtimeTranscriptionParam transcriptionParam = new OmniRealtimeTranscriptionParam();
+        transcriptionParam.setLanguage("zh");
+        transcriptionParam.setInputAudioFormat("pcm");
+        transcriptionParam.setInputSampleRate(16000);
+
+        OmniRealtimeConfig config = OmniRealtimeConfig.builder()
+                .modalities(Collections.singletonList(OmniRealtimeModality.TEXT))
+                .transcriptionConfig(transcriptionParam)
+                .build();
+        conversation.updateSession(config);
+
+        String filePath = "your_audio_file.pcm";
+        File audioFile = new File(filePath);
+        if (!audioFile.exists()) {
+            log.error("Audio file not found: {}", filePath);
+            return;
+        }
+
+        try (FileInputStream audioInputStream = new FileInputStream(audioFile)) {
+            byte[] audioBuffer = new byte[AUDIO_CHUNK_SIZE];
+            int bytesRead;
+            int totalBytesRead = 0;
+
+            log.info("Starting to send audio data from: {}", filePath);
+
+            // Read and send audio data in chunks
+            while ((bytesRead = audioInputStream.read(audioBuffer)) != -1) {
+                totalBytesRead += bytesRead;
+                String audioB64 = Base64.getEncoder().encodeToString(audioBuffer);
+                // Send audio chunk to conversation
+                conversation.appendAudio(audioB64);
+
+                // Add small delay to simulate real-time audio streaming
+                Thread.sleep(SLEEP_INTERVAL_MS);
+            }
+
+            log.info("Finished sending audio data. Total bytes sent: {}", totalBytesRead);
+
+        } catch (Exception e) {
+            log.error("Error sending audio from file: {}", filePath, e);
+        }
+
+        //send session.finish and wait for finish and close
+        conversation.endSession();
+        log.info("task finished");
+
+        System.exit(0);
+    }
+}</code></pre></section></li></ol></section><section id="7f89bee6040o0" class="section"><h2 id="d18637f09cl7k">Python</h2><ol id="2c3c38a66e97b"><li id="49bcccd94dh44"><p id="d2ce18798bb5k"><a href="https://help.aliyun.com/zh/model-studio/install-sdk" id="08d0b9c8d5yd7" title="" class="xref">安装<span class="help-letter-space"></span>SDK</a>，确保<span class="help-letter-space"></span>DashScope SDK<span class="help-letter-space"></span>版本不低于<span class="help-letter-space"></span>1.25.6。</p></li><li id="0936a554aavij"><p id="b3317c3004xsy"><a href="https://help.aliyun.com/zh/model-studio/get-api-key" id="0f87ac8880zjo" title="" class="xref">获取<span class="help-letter-space"></span>API Key</a>，推荐使用环境变量配置 API Key，以避免在代码中硬编码。</p></li><li id="97c27824648bj"><p id="4876ba60d9olo">运行示例代码。</p><p id="a6613c307dmj1"><span data-tag="ph" id="7101d95cefmqq" props="china" data-cond-props="china" class="ph">更多示例代码请参见<span class="help-letter-space"></span><a class="" href="https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/speech-recognition/recognize_speech_from_microphone_with_qwen3_asr_flash_realtime" id="6c67944079j6f">Github</a>。</span></p><section id="5e1ec392ee8hu" class="section"><pre code-type="xCode" id="0b9fe108dev53" index="0" props="china" data-tag="codeblock" outputclass="language-python" data-cond-props="china" class="pre codeblock language-python"><code>import logging
+import os
+import base64
+import signal
+import sys
+import time
+import dashscope
+from dashscope.audio.qwen_omni import *
+from dashscope.audio.qwen_omni.omni_realtime import TranscriptionParams
+
+
+def setup_logging():
+    """配置日志输出"""
+    logger = logging.getLogger('dashscope')
+    logger.setLevel(logging.DEBUG)
+    handler = logging.StreamHandler(sys.stdout)
+    handler.setLevel(logging.DEBUG)
+    formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    handler.setFormatter(formatter)
+    logger.addHandler(handler)
+    logger.propagate = False
+    return logger
+
+
+def init_api_key():
+    """初始化 API Key"""
+    # 新加坡和北京地域的<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>不同。获取<span class="help-letter-space"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+    # 若没有配置环境变量，请用百炼<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>将下行替换为：dashscope.api_key = "sk-xxx"
+    dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY', 'YOUR_API_KEY')
+    if dashscope.api_key == 'YOUR_API_KEY':
+        print('[Warning] Using placeholder API key, set DASHSCOPE_API_KEY environment variable.')
+
+
+class MyCallback(OmniRealtimeCallback):
+    """实时识别回调处理"""
+    def __init__(self, conversation):
+        self.conversation = conversation
+        self.handlers = {
+            'session.created': self._handle_session_created,
+            'conversation.item.input_audio_transcription.completed': self._handle_final_text,
+            'conversation.item.input_audio_transcription.text': self._handle_stash_text,
+            'input_audio_buffer.speech_started': lambda r: print('======Speech Start======'),
+            'input_audio_buffer.speech_stopped': lambda r: print('======Speech Stop======')
+        }
+
+    def on_open(self):
+        print('Connection opened')
+
+    def on_close(self, code, msg):
+        print(f'Connection closed, code: {code}, msg: {msg}')
+
+    def on_event(self, response):
+        try:
+            handler = self.handlers.get(response['type'])
+            if handler:
+                handler(response)
+        except Exception as e:
+            print(f'[Error] {e}')
+
+    def _handle_session_created(self, response):
+        print(f"Start session: {response['session']['id']}")
+
+    def _handle_final_text(self, response):
+        print(f"Final recognized text: {response['transcript']}")
+
+    def _handle_stash_text(self, response):
+        print(f"Got stash result: {response['stash']}")
+
+
+def read_audio_chunks(file_path, chunk_size=3200):
+    """按块读取音频文件"""
+    with open(file_path, 'rb') as f:
+        while chunk := f.read(chunk_size):
+            yield chunk
+
+
+def send_audio(conversation, file_path, delay=0.1):
+    """发送音频数据"""
+    if not os.path.exists(file_path):
+        raise FileNotFoundError(f"Audio file {file_path} does not exist.")
+
+    print("Processing audio file... Press 'Ctrl+C' to stop.")
+    for chunk in read_audio_chunks(file_path):
+        audio_b64 = base64.b64encode(chunk).decode('ascii')
+        conversation.append_audio(audio_b64)
+        time.sleep(delay)
+
+def main():
+    setup_logging()
+    init_api_key()
+
+    audio_file_path = "./your_audio_file.pcm"
+    conversation = OmniRealtimeConversation(
+        model='qwen3-asr-flash-realtime',
+        # 以下为北京地域<span class="help-letter-space"></span>url，若使用新加坡地域的模型，需将<span class="help-letter-space"></span>url<span class="help-letter-space"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime
+        url='wss://dashscope.aliyuncs.com/api-ws/v1/realtime',
+        callback=MyCallback(conversation=None)  # 暂时传<span class="help-letter-space"></span>None，稍后注入
+    )
+
+    # 注入自身到回调
+    conversation.callback.conversation = conversation
+
+    def handle_exit(sig, frame):
+        print('Ctrl+C pressed, exiting...')
+        conversation.close()
+        sys.exit(0)
+
+    signal.signal(signal.SIGINT, handle_exit)
+
+    conversation.connect()
+
+    transcription_params = TranscriptionParams(
+        language='zh',
+        sample_rate=16000,
+        input_audio_format="pcm"
+    )
+
+    conversation.update_session(
+        output_modalities=[MultiModality.TEXT],
+        enable_input_audio_transcription=True,
+        transcription_params=transcription_params
+    )
+
+    try:
+        send_audio(conversation, audio_file_path)
+        # send session.finish and wait for finished and close
+        conversation.end_session()
+    except Exception as e:
+        print(f"Error occurred: {e}")
+    finally:
+        conversation.close()
+        print("Audio processing completed.")
+
+
+if __name__ == '__main__':
+    main()</code></pre></section></li></ol></section></section></section><section id="28e109b1733ek" class="section"><h2 id="0d1b30e0a1glp">使用<span class="help-letter-space"></span>WebSocket API</h2><p id="1b9ba7224fcyr">以下示例演示如何通过 WebSocket 连接发送本地音频文件并获取识别结果。</p><ol id="52021f31aevnx"><li id="d2de14f9cbxvz"><p id="6acba7cad889q"><b>获取<span class="help-letter-space"></span>API Key：</b><a href="https://help.aliyun.com/zh/model-studio/get-api-key" id="f431e315e9uky" title="" class="xref">获取<span class="help-letter-space"></span>API Key</a>，安全起见，推荐将<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>配置到环境变量。</p></li><li id="e4a86bc9b8561"><p id="6cd9d783d0qhw"><b>编写并运行代码：</b>通过代码实现认证、连接、发送音频和接收结果的完整流程（详情请参见<a href="https://help.aliyun.com/zh/model-studio/qwen-asr-realtime-interaction-process#1b15e5c235azv" id="a480f927e7vjq" title="" class="xref">交互流程</a>）。</p><section id="147fa6b041ay9" data-tag="tabbed-content-box" outputclass="tabbed-content-box" class="tabbed-content-box section"><section id="fda4b3840aynh" class="section"><h2 id="734f833507zxc">Python</h2><p id="3efcccbafbft2">在运行示例前，请确保已使用以下命令安装依赖：</p><pre code-type="xCode" id="df71660fa0hsh" index="0" data-tag="codeblock" outputclass="language-bash" class="pre codeblock language-bash"><code>pip uninstall websocket-client
+pip uninstall websocket
+pip install websocket-client</code></pre><p id="44aa539ee0nax">请不要将示例代码文件命名为&nbsp;<code data-tag="code" class="code blog-code" id="9a91c2e68cckr">websocket.py</code>，否则可能触发如下错误：AttributeError: module 'websocket' has no attribute 'WebSocketApp'. Did you mean: 'WebSocket'?</p><pre code-type="xCode" id="6fc4389516n39" index="129" props="china" data-tag="codeblock" outputclass="language-python" data-cond-props="china" class="pre codeblock language-python"><code># pip install websocket-client
+import os
+import time
+import json
+import threading
+import base64
+import websocket
+import logging
+import logging.handlers
+from datetime import datetime
+
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
+
+# 新加坡和北京地域的<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>不同。获取<span class="help-letter-space"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+# 若没有配置环境变量，请用百炼<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>将下行替换为：API_KEY="sk-xxx"
+API_KEY = os.environ.get("DASHSCOPE_API_KEY", "sk-xxx")
+QWEN_MODEL = "qwen3-asr-flash-realtime"
+# 以下是北京地域<span class="help-letter-space"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class="help-letter-space"></span>baseUrl<span class="help-letter-space"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime
+baseUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/realtime"
+url = f"{baseUrl}?model={QWEN_MODEL}"
+print(f"Connecting to server: {url}")
+
+# 注意： 如果是非<span class="help-letter-space"></span>vad<span class="help-letter-space"></span>模式，建议持续发送的音频时长累加不超过<span class="help-letter-space"></span>60s
+enableServerVad = True
+is_running = True  # 增加运行标志位
+
+headers = [
+    "Authorization: Bearer " + API_KEY,
+    "OpenAI-Beta: realtime=v1"
+]
+
+def init_logger():
+    formatter = logging.Formatter('%(asctime)s|%(levelname)s|%(message)s')
+    f_handler = logging.handlers.RotatingFileHandler(
+        "omni_tester.log", maxBytes=100 * 1024 * 1024, backupCount=3
+    )
+    f_handler.setLevel(logging.DEBUG)
+    f_handler.setFormatter(formatter)
+
+    console = logging.StreamHandler()
+    console.setLevel(logging.DEBUG)
+    console.setFormatter(formatter)
+
+    logger.addHandler(f_handler)
+    logger.addHandler(console)
+
+def on_open(ws):
+    logger.info("Connected to server.")
+
+    # 会话更新事件
+    event_manual = {
+        "event_id": "event_123",
+        "type": "session.update",
+        "session": {
+            "modalities": ["text"],
+            "input_audio_format": "pcm",
+            "sample_rate": 16000,
+            "input_audio_transcription": {
+                # 语种标识，可选，如果有明确的语种信息，建议设置
+                "language": "zh"
+            },
+            "turn_detection": None
+        }
+    }
+    event_vad = {
+        "event_id": "event_123",
+        "type": "session.update",
+        "session": {
+            "modalities": ["text"],
+            "input_audio_format": "pcm",
+            "sample_rate": 16000,
+            "input_audio_transcription": {
+                "language": "zh"
+            },
+            "turn_detection": {
+                "type": "server_vad",
+                "threshold": 0.0,
+                "silence_duration_ms": 400
+            }
+        }
+    }
+    if enableServerVad:
+        logger.info(f"Sending event: {json.dumps(event_vad, indent=2)}")
+        ws.send(json.dumps(event_vad))
+    else:
+        logger.info(f"Sending event: {json.dumps(event_manual, indent=2)}")
+        ws.send(json.dumps(event_manual))
+
+def on_message(ws, message):
+    global is_running
+    try:
+        data = json.loads(message)
+        logger.info(f"Received event: {json.dumps(data, ensure_ascii=False, indent=2)}")
+        if data.get("type") == "session.finished":
+            logger.info(f"Final transcript: {data.get('transcript')}")
+            logger.info("Closing WebSocket connection after session finished...")
+            is_running = False  # 停止音频发送线程
+            ws.close()
+    except json.JSONDecodeError:
+        logger.error(f"Failed to parse message: {message}")
+
+def on_error(ws, error):
+    logger.error(f"Error: {error}")
+
+def on_close(ws, close_status_code, close_msg):
+    logger.info(f"Connection closed: {close_status_code} - {close_msg}")
+
+def send_audio(ws, local_audio_path):
+    time.sleep(3)  # 等待会话更新完成
+    global is_running
+
+    with open(local_audio_path, 'rb') as audio_file:
+        logger.info(f"文件读取开始: {datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3]}")
+        while is_running:
+            audio_data = audio_file.read(3200)  # ~0.1s PCM16/16kHz
+            if not audio_data:
+                logger.info(f"文件读取完毕: {datetime.now().strftime('%Y-%m-%d %H:%M:%S.%f')[:-3]}")
+                if ws.sock and ws.sock.connected:
+                    if not enableServerVad:
+                        commit_event = {
+                            "event_id": "event_789",
+                            "type": "input_audio_buffer.commit"
+                        }
+                        ws.send(json.dumps(commit_event))
+                    finish_event = {
+                        "event_id": "event_987",
+                        "type": "session.finish"
+                    }
+                    ws.send(json.dumps(finish_event))
+                break
+
+            if not ws.sock or not ws.sock.connected:
+                logger.info("WebSocket<span class="help-letter-space"></span>已关闭，停止发送音频。")
+                break
+
+            encoded_data = base64.b64encode(audio_data).decode('utf-8')
+            eventd = {
+                "event_id": f"event_{int(time.time() * 1000)}",
+                "type": "input_audio_buffer.append",
+                "audio": encoded_data
+            }
+            ws.send(json.dumps(eventd))
+            logger.info(f"Sending audio event: {eventd['event_id']}")
+            time.sleep(0.1)  # 模拟实时采集
+
+# 初始化日志
+init_logger()
+logger.info(f"Connecting to WebSocket server at {url}...")
+
+local_audio_path = "your_audio_file.pcm"
+ws = websocket.WebSocketApp(
+    url,
+    header=headers,
+    on_open=on_open,
+    on_message=on_message,
+    on_error=on_error,
+    on_close=on_close
+)
+
+thread = threading.Thread(target=send_audio, args=(ws, local_audio_path))
+thread.start()
+ws.run_forever()</code></pre></section><section id="5e10f4479c72m" class="section"><h2 id="8380af3fb4ldy">Java</h2><p id="1d393d28c64xm">在运行示例前，请确保已安装<span class="help-letter-space"></span>Java-WebSocket<span class="help-letter-space"></span>依赖：</p><section id="eb4dfd643ezhl" data-tag="tabbed-content-box" outputclass="tabbed-content-box" class="tabbed-content-box section"><section id="14b7a8d2ff994" class="section"><h2 id="f957c3b65cxzl">Maven</h2><pre code-type="xCode" id="0dd0122d58l67" index="0" data-tag="codeblock" outputclass="language-xml" class="pre codeblock language-xml"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.java-websocket&lt;/groupId&gt;
+    &lt;artifactId&gt;Java-WebSocket&lt;/artifactId&gt;
+    &lt;version&gt;1.5.6&lt;/version&gt;
+&lt;/dependency&gt;</code></pre></section><section id="08e3eeed0fym6" class="section"><h2 id="e5d804c4efftj">Gradle</h2><pre code-type="xCode" id="9d606796a3sdw" index="0" data-tag="codeblock" outputclass="language-gradle" class="pre codeblock language-gradle"><code>implementation 'org.java-websocket:Java-WebSocket:1.5.6'</code></pre></section></section><pre code-type="xCode" id="f0239a8c64ch7" index="0" props="china" data-tag="codeblock" outputclass="language-java" data-cond-props="china" class="pre codeblock language-java"><code>import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONObject;
+
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.Base64;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.logging.*;
+
+public class QwenASRRealtimeClient {
+
+    private static final Logger logger = Logger.getLogger(QwenASRRealtimeClient.class.getName());
+    // 新加坡和北京地域的<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>不同。获取<span class="help-letter-space"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+    // 若没有配置环境变量，请用百炼<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>将下行替换为：private static final String API_KEY = "sk-xxx"
+    private static final String API_KEY = System.getenv().getOrDefault("DASHSCOPE_API_KEY", "sk-xxx");
+    private static final String MODEL = "qwen3-asr-flash-realtime";
+
+    // 控制是否使用 VAD 模式
+    private static final boolean enableServerVad = true;
+
+    private static final AtomicBoolean isRunning = new AtomicBoolean(true);
+    private static WebSocketClient client;
+
+    public static void main(String[] args) throws Exception {
+        initLogger();
+
+        // 以下是北京地域<span class="help-letter-space"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class="help-letter-space"></span>baseUrl<span class="help-letter-space"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime
+        String baseUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/realtime";
+        String url = baseUrl + "?model=" + MODEL;
+        logger.info("Connecting to server: " + url);
+
+        client = new WebSocketClient(new URI(url)) {
+            @Override
+            public void onOpen(ServerHandshake handshake) {
+                logger.info("Connected to server.");
+                sendSessionUpdate();
+            }
+
+            @Override
+            public void onMessage(String message) {
+                try {
+                    JSONObject data = new JSONObject(message);
+                    String eventType = data.optString("type");
+
+                    logger.info("Received event: " + data.toString(2));
+
+                    // 收到结束事件 → 停止发送线程并关闭连接
+                    if ("session.finished".equals(eventType)) {
+                        logger.info("Final transcript: " + data.optString("transcript"));
+                        logger.info("Closing WebSocket connection after session finished...");
+
+                        isRunning.set(false); // 停止发送音频线程
+                        if (this.isOpen()) {
+                            this.close(1000, "ASR finished");
+                        }
+                    }
+                } catch (Exception e) {
+                    logger.severe("Failed to parse message: " + message);
+                }
+            }
+
+            @Override
+            public void onClose(int code, String reason, boolean remote) {
+                logger.info("Connection closed: " + code + " - " + reason);
+            }
+
+            @Override
+            public void onError(Exception ex) {
+                logger.severe("Error: " + ex.getMessage());
+            }
+        };
+
+        // 添加请求头
+        client.addHeader("Authorization", "Bearer " + API_KEY);
+        client.addHeader("OpenAI-Beta", "realtime=v1");
+
+        client.connectBlocking(); // 阻塞直到连接建立
+
+        // 替换为待识别的音频文件路径
+        String localAudioPath = "your_audio_file.pcm";
+        Thread audioThread = new Thread(() -&gt; {
+            try {
+                sendAudio(localAudioPath);
+            } catch (Exception e) {
+                logger.severe("Audio sending thread error: " + e.getMessage());
+            }
+        });
+        audioThread.start();
+    }
+
+    /** 会话更新事件（开启/关闭 VAD） */
+    private static void sendSessionUpdate() {
+        JSONObject eventNoVad = new JSONObject()
+                .put("event_id", "event_123")
+                .put("type", "session.update")
+                .put("session", new JSONObject()
+                        .put("modalities", new String[]{"text"})
+                        .put("input_audio_format", "pcm")
+                        .put("sample_rate", 16000)
+                        .put("input_audio_transcription", new JSONObject()
+                                .put("language", "zh"))
+                        .put("turn_detection", JSONObject.NULL) // 手动模式
+                );
+
+        JSONObject eventVad = new JSONObject()
+                .put("event_id", "event_123")
+                .put("type", "session.update")
+                .put("session", new JSONObject()
+                        .put("modalities", new String[]{"text"})
+                        .put("input_audio_format", "pcm")
+                        .put("sample_rate", 16000)
+                        .put("input_audio_transcription", new JSONObject()
+                                .put("language", "zh"))
+                        .put("turn_detection", new JSONObject()
+                                .put("type", "server_vad")
+                                .put("threshold", 0.0)
+                                .put("silence_duration_ms", 400))
+                );
+
+        if (enableServerVad) {
+            logger.info("Sending event (VAD):\n" + eventVad.toString(2));
+            client.send(eventVad.toString());
+        } else {
+            logger.info("Sending event (Manual):\n" + eventNoVad.toString(2));
+            client.send(eventNoVad.toString());
+        }
+    }
+
+    /** 发送音频文件流 */
+    private static void sendAudio(String localAudioPath) throws Exception {
+        Thread.sleep(3000); // 等会话准备
+        byte[] allBytes = Files.readAllBytes(Paths.get(localAudioPath));
+        logger.info("文件读取开始");
+
+        int offset = 0;
+        while (isRunning.get() &amp;&amp; offset &lt; allBytes.length) {
+            int chunkSize = Math.min(3200, allBytes.length - offset);
+            byte[] chunk = new byte[chunkSize];
+            System.arraycopy(allBytes, offset, chunk, 0, chunkSize);
+            offset += chunkSize;
+
+            if (client != null &amp;&amp; client.isOpen()) {
+                String encoded = Base64.getEncoder().encodeToString(chunk);
+                JSONObject eventd = new JSONObject()
+                        .put("event_id", "event_" + System.currentTimeMillis())
+                        .put("type", "input_audio_buffer.append")
+                        .put("audio", encoded);
+
+                client.send(eventd.toString());
+                logger.info("Sending audio event: " + eventd.getString("event_id"));
+            } else {
+                break; // 避免在断开后继续发送
+            }
+
+            Thread.sleep(100); // 模拟实时发送
+        }
+
+        logger.info("文件读取完毕");
+
+        if (client != null &amp;&amp; client.isOpen()) {
+            // 非 VAD 模式下需要 commit
+            if (!enableServerVad) {
+                JSONObject commitEvent = new JSONObject()
+                        .put("event_id", "event_789")
+                        .put("type", "input_audio_buffer.commit");
+                client.send(commitEvent.toString());
+                logger.info("Sent commit event for manual mode.");
+            }
+
+            JSONObject finishEvent = new JSONObject()
+                    .put("event_id", "event_987")
+                    .put("type", "session.finish");
+            client.send(finishEvent.toString());
+            logger.info("Sent finish event.");
+        }
+    }
+
+    /** 初始化日志 */
+    private static void initLogger() {
+        logger.setLevel(Level.ALL);
+        Logger rootLogger = Logger.getLogger("");
+        for (Handler h : rootLogger.getHandlers()) {
+            rootLogger.removeHandler(h);
+        }
+
+        Handler consoleHandler = new ConsoleHandler();
+        consoleHandler.setLevel(Level.ALL);
+        consoleHandler.setFormatter(new SimpleFormatter());
+        logger.addHandler(consoleHandler);
+    }
+}</code></pre></section><section id="6596475d96q4r" class="section"><h2 id="02f41f8c55k46">Node.js</h2><p id="ed699d2d5dewm">在运行示例前，请确保已使用以下命令安装依赖：</p><pre code-type="xCode" id="c4957c550av7l" index="0" data-tag="codeblock" outputclass="language-bash" class="pre codeblock language-bash"><code>npm install ws</code></pre><pre code-type="xCode" id="57a703836b36q" index="0" props="china" data-tag="codeblock" outputclass="language-nodejs" data-cond-props="china" class="pre codeblock language-nodejs"><code>/**
+ * Qwen-ASR Realtime WebSocket 客户端（Node.js<span class="help-letter-space"></span>版）
+ * 功能：
+ * - 支持 VAD 模式和 Manual 模式
+ * - 发送 session.update 启动会话
+ * - 持续发送音频块 input_audio_buffer.append
+ * - 如果是<span class="help-letter-space"></span>Manual<span class="help-letter-space"></span>模式，需要发送 input_audio_buffer.commit
+ * - 发送<span class="help-letter-space"></span>session.finish<span class="help-letter-space"></span>事件
+ * - 收到 session.finished 事件后关闭连接
+ */
+
+import WebSocket from 'ws';
+import fs from 'fs';
+
+// ===== 配置 =====
+// 新加坡和北京地域的<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>不同。获取<span class="help-letter-space"></span>API Key：https://help.aliyun.com/zh/model-studio/get-api-key
+// 若没有配置环境变量，请用百炼<span class="help-letter-space"></span>API Key<span class="help-letter-space"></span>将下行替换为：const API_KEY = "sk-xxx"
+const API_KEY = process.env.DASHSCOPE_API_KEY || 'sk-xxx';
+const MODEL = 'qwen3-asr-flash-realtime';
+const enableServerVad = true; // true<span class="help-letter-space"></span>为<span class="help-letter-space"></span>VAD<span class="help-letter-space"></span>模式，false<span class="help-letter-space"></span>为<span class="help-letter-space"></span>Manual<span class="help-letter-space"></span>模式
+const localAudioPath = 'your_audio_file.pcm'; // PCM16、16kHz<span class="help-letter-space"></span>音频文件路径
+
+// 以下是北京地域<span class="help-letter-space"></span>baseUrl，如果使用新加坡地域的模型，需要将<span class="help-letter-space"></span>baseUrl<span class="help-letter-space"></span>替换为：wss://dashscope-intl.aliyuncs.com/api-ws/v1/realtime
+const baseUrl = 'wss://dashscope.aliyuncs.com/api-ws/v1/realtime';
+const url = `${baseUrl}?model=${MODEL}`;
+
+console.log(`Connecting to server: ${url}`);
+
+// ===== 状态控制 =====
+let isRunning = true;
+
+// ===== 建立连接 =====
+const ws = new WebSocket(url, {
+    headers: {
+        'Authorization': `Bearer ${API_KEY}`,
+        'OpenAI-Beta': 'realtime=v1'
+    }
+});
+
+// ===== 事件绑定 =====
+ws.on('open', () =&gt; {
+    console.log('[WebSocket] Connected to server.');
+    sendSessionUpdate();
+    // 启动音频发送线程
+    sendAudio(localAudioPath);
+});
+
+ws.on('message', (message) =&gt; {
+    try {
+        const data = JSON.parse(message);
+        console.log('[Received Event]:', JSON.stringify(data, null, 2));
+
+        // 收到结束事件
+        if (data.type === 'session.finished') {
+            console.log(`[Final Transcript] ${data.transcript}`);
+            console.log('[Action] Closing WebSocket connection after session finished...');
+            
+            if (ws.readyState === WebSocket.OPEN) {
+                ws.close(1000, 'ASR finished');
+            }
+        }
+    } catch (e) {
+        console.error('[Error] Failed to parse message:', message);
+    }
+});
+
+ws.on('close', (code, reason) =&gt; {
+    console.log(`[WebSocket] Connection closed: ${code} - ${reason}`);
+});
+
+ws.on('error', (err) =&gt; {
+    console.error('[WebSocket Error]', err);
+});
+
+// ===== 会话更新 =====
+function sendSessionUpdate() {
+    const eventNoVad = {
+        event_id: 'event_123',
+        type: 'session.update',
+        session: {
+            modalities: ['text'],
+            input_audio_format: 'pcm',
+            sample_rate: 16000,
+            input_audio_transcription: {
+                language: 'zh'
+            },
+            turn_detection: null
+        }
+    };
+
+    const eventVad = {
+        event_id: 'event_123',
+        type: 'session.update',
+        session: {
+            modalities: ['text'],
+            input_audio_format: 'pcm',
+            sample_rate: 16000,
+            input_audio_transcription: {
+                language: 'zh'
+            },
+            turn_detection: {
+                type: 'server_vad',
+                threshold: 0.0,
+                silence_duration_ms: 400
+            }
+        }
+    };
+
+    if (enableServerVad) {
+        console.log('[Send Event] VAD Mode:\n', JSON.stringify(eventVad, null, 2));
+        ws.send(JSON.stringify(eventVad));
+    } else {
+        console.log('[Send Event] Manual Mode:\n', JSON.stringify(eventNoVad, null, 2));
+        ws.send(JSON.stringify(eventNoVad));
+    }
+}
+
+// ===== 发送音频文件流 =====
+function sendAudio(audioPath) {
+    setTimeout(() =&gt; {
+        console.log(`[File Read Start] ${audioPath}`);
+        const buffer = fs.readFileSync(audioPath);
+
+        let offset = 0;
+        const chunkSize = 3200; // 约<span class="help-letter-space"></span>0.1s<span class="help-letter-space"></span>的<span class="help-letter-space"></span>PCM16<span class="help-letter-space"></span>音频
+
+        function sendChunk() {
+            if (!isRunning) return;
+            if (offset &gt;= buffer.length) {
+                isRunning = false; // 停止发送音频
+                console.log('[File Read End]');
+                if (ws.readyState === WebSocket.OPEN) {
+                    if (!enableServerVad) {
+                        const commitEvent = {
+                            event_id: 'event_789',
+                            type: 'input_audio_buffer.commit'
+                        };
+                        ws.send(JSON.stringify(commitEvent));
+                        console.log('[Send Commit Event]');
+                    }
+
+                    const finishEvent = {
+                        event_id: 'event_987',
+                        type: 'session.finish'
+                    };
+                    ws.send(JSON.stringify(finishEvent));
+                    console.log('[Send Finish Event]');
+                }
+                
+                return;
+            }
+
+            if (ws.readyState !== WebSocket.OPEN) {
+                console.log('[Stop] WebSocket is not open.');
+                return;
+            }
+
+            const chunk = buffer.slice(offset, offset + chunkSize);
+            offset += chunkSize;
+
+            const encoded = chunk.toString('base64');
+            const appendEvent = {
+                event_id: `event_${Date.now()}`,
+                type: 'input_audio_buffer.append',
+                audio: encoded
+            };
+
+            ws.send(JSON.stringify(appendEvent));
+            console.log(`[Send Audio Event] ${appendEvent.event_id}`);
+
+            setTimeout(sendChunk, 100); // 模拟实时发送
+        }
+
+        sendChunk();
+    }, 3000); // 等待会话配置完成
+}
+</code></pre></section></section></li></ol></section></section></section><section id="af1eec130c5di" class="section"><h2 id="c09d428f2crac"><b>API<span class="help-letter-space"></span>参考</b></h2><p id="cca7d4fb47bz0"><a href="https://help.aliyun.com/zh/model-studio/qwen-asr-realtime-api/" id="58b014c575dln" title="" class="xref">实时语音识别-千问<span class="help-letter-space"></span>API<span class="help-letter-space"></span>参考</a></p></section><section id="fc8011a473n2c" class="section"><h2 id="ea5edc7ae4cq7"><b>模型功能特性</b></h2><section id="66368c3538tjz" class="section"><table id="5c74ba8bc177u" tablewidth="100" tablecolswidth="23.76 76.24" autofit="true" class="table"><colgroup colwidth="0.48*" style="width:23.76%"></colgroup><colgroup colwidth="1.52*" style="width:76.24%"></colgroup><tbody class="tbody"><tr id="aa0c5026f521w"><td id="8b72d74af11wl" rowspan="1" style="background-color:#e5e5e5;vertical-align:middle" colspan="1"><p jc="left" id="6aad7e4b69z8p" style="text-align:left"><b>功能/特性</b></p></td><td id="5ce13018674sw" rowspan="1" style="background-color:#e5e5e5" colspan="1"><p id="f4b1ffa5dcmtu"><b>qwen3-asr-flash-realtime、</b><b>qwen3-asr-flash-realtime-2026-02-10、</b><b>qwen3-asr-flash-realtime-2025-10-27</b></p></td></tr><tr id="ed1846a6813l3"><td id="bb1356fe5cw63" rowspan="1" style="vertical-align:middle" colspan="1"><p jc="left" id="46d865f6abhe5" style="text-align:left"><b>支持语言</b></p></td><td id="7abb7ede42mj8" rowspan="1" colspan="1"><p id="cd2e794d21way">中文（普通话、四川话、闽南语、吴语、粤语）、英语、日语、德语、韩语、俄语、法语、葡萄牙语、阿拉伯语、意大利语、西班牙语、印地语、印尼语、泰语、土耳其语、乌克兰语、越南语、捷克语、丹麦语、菲律宾语、芬兰语、冰岛语、马来语、挪威语、波兰语、瑞典语</p></td></tr><tr id="5836bcd5c1p9w"><td id="a157bcd4aa8i7" rowspan="1" style="vertical-align:middle" colspan="1"><p id="93485196c67o5"><b>支持的音频格式</b></p></td><td id="859ecb8d6969h" rowspan="1" colspan="1"><p jc="left" id="759aed7bcdsp8" style="text-align:left">pcm、opus</p></td></tr><tr id="b65131019f9fh"><td id="16fbfa7208o5e" rowspan="1" style="vertical-align:middle" colspan="1"><p jc="left" id="4d20aca5d3r0y" style="text-align:left"><b>采样率</b></p></td><td id="1067421e02kr5" rowspan="1" colspan="1"><p id="318e177ac9zud">8kHz、16kHz</p></td></tr><tr id="b631d7f7b3pg6"><td id="772427a09ch61" rowspan="1" style="vertical-align:middle" colspan="1"><p id="46b0808fe7lik"><b>声道</b></p></td><td id="5b7c126080w2f" rowspan="1" colspan="1"><p id="05a9553db8c2t">单声道</p></td></tr><tr id="9be4c69a7bbj6"><td id="c284882a3e1y3" rowspan="1" style="vertical-align:middle" colspan="1"><p id="24ca26a060ryp"><b>输入形式</b></p></td><td id="78e4414338h3d" rowspan="1" colspan="1"><p id="a3a5d954d5kb3">二进制音频流</p></td></tr><tr id="b0aec3c5b8fdl"><td id="04b8820dde2t9" rowspan="1" style="vertical-align:middle" colspan="1"><p id="b150ecefda8qn"><b>音频大小/时长</b></p></td><td id="5e985be7d8pa1" rowspan="1" colspan="1"><p id="69818c64a2kw7">不限</p></td></tr><tr id="79b17864b3n4n"><td id="7f1ab2a55b3hx" rowspan="1" style="vertical-align:middle" colspan="1"><p id="dd5b3b5db4yka"><b>情感识别</b></p></td><td id="81aba1410anxl" rowspan="1" colspan="1"><p id="6259cc622cdb7"><span data-tag="ph" id="bbad964b693yk" outputclass="aliyun-docs-icon-check_fill aliyun-docs-icon" data-ref-searchable="yes" docid="5715677" data-init-id="4ffedea1f50yx" is-conref="true" class="aliyun-docs-icon-check_fill aliyun-docs-icon ph">支持</span> <span style="color:rgb(24, 24, 24)">固定开启</span></p></td></tr><tr id="a025cf7defrpu"><td id="1be6680e2aqvt" rowspan="1" style="vertical-align:middle" colspan="1"><p id="e1524bba9coa1"><b>敏感词过滤</b></p></td><td id="5fd5dab339dim" rowspan="1" colspan="1"><p id="5bf3c92b95yd4"><span data-tag="ph" id="2ab67bea632rf" outputclass="aliyun-docs-icon-close aliyun-docs-icon" data-ref-searchable="yes" docid="5715676" data-init-id="1282d783e3wbz" is-conref="true" class="ph aliyun-docs-icon-close aliyun-docs-icon">不支持</span></p></td></tr><tr id="a772f20414q90"><td id="eef6228335ixn" rowspan="1" style="vertical-align:middle" colspan="1"><p id="0d42d11fd1l6e"><b>说话人分离</b></p></td><td id="3f4d979d21aoh" rowspan="1" colspan="1"><p id="86d2e6b163mou"><span data-tag="ph" id="2cc2f8bcebxjc" outputclass="aliyun-docs-icon-close aliyun-docs-icon" data-ref-searchable="yes" docid="5715676" data-init-id="1282d783e3wbz" is-conref="true" class="ph aliyun-docs-icon-close aliyun-docs-icon">不支持</span></p></td></tr><tr id="fccf1fd074p7v"><td id="257a67215b0hz" rowspan="1" style="vertical-align:middle" colspan="1"><p id="e8b39c629erws"><b>语气词过滤</b></p></td><td id="3b89319eb4pk4" rowspan="1" colspan="1"><p id="0a5c0ffbc3t4k"><span data-tag="ph" id="3fe2cdf158c0h" outputclass="aliyun-docs-icon-close aliyun-docs-icon" data-ref-searchable="yes" docid="5715676" data-init-id="1282d783e3wbz" is-conref="true" class="ph aliyun-docs-icon-close aliyun-docs-icon">不支持</span></p></td></tr><tr id="7ccac6ae8bvub"><td id="e5eca441371pl" rowspan="1" style="vertical-align:middle" colspan="1"><p id="6ee2f165fcqwi"><b>时间戳</b></p></td><td id="a68fd0a96bnwk" rowspan="1" colspan="1"><p id="34645f5943u8l"><span data-tag="ph" id="750b87e499l9l" outputclass="aliyun-docs-icon-close aliyun-docs-icon" data-ref-searchable="yes" docid="5715676" data-init-id="1282d783e3wbz" is-conref="true" class="ph aliyun-docs-icon-close aliyun-docs-icon">不支持</span></p></td></tr><tr id="bf2e3f24ceghe"><td id="f7c3aa58bal21" rowspan="1" style="vertical-align:middle" colspan="1"><p id="5e0fffcf1e2f0"><b>标点符号预测</b></p></td><td id="71f9d02a83swi" rowspan="1" colspan="1"><p id="5c181d91b369s"><span data-tag="ph" id="05299084fc4bt" outputclass="aliyun-docs-icon-check_fill aliyun-docs-icon" data-ref-searchable="yes" docid="5715677" data-init-id="4ffedea1f50yx" is-conref="true" class="aliyun-docs-icon-check_fill aliyun-docs-icon ph">支持</span> <span style="color:rgb(24, 24, 24)">固定开启</span></p></td></tr><tr id="567ce812ebb1u"><td id="4cbc01200b804" rowspan="1" style="vertical-align:middle" colspan="1"><p id="c55d4bc518pdv"><b>ITN（Inverse Text Normalization，逆文本正则化）</b></p></td><td id="3ed373697bapl" rowspan="1" colspan="1"><p id="f9702df474tcp"><span data-tag="ph" id="8393fd0f70q5w" outputclass="aliyun-docs-icon-close aliyun-docs-icon" data-ref-searchable="yes" docid="5715676" data-init-id="1282d783e3wbz" is-conref="true" class="ph aliyun-docs-icon-close aliyun-docs-icon">不支持</span></p></td></tr><tr id="eb602f750ch5p"><td id="05a6d61e9dumg" rowspan="1" style="vertical-align:middle" colspan="1"><p id="f1abf759e1e9z"><b>VAD（Voice Activity Detection，语音活动检测）</b></p></td><td id="e87bfa94b9na0" rowspan="1" colspan="1"><p id="4abded269dsk4"><span data-tag="ph" id="fde3ee395dtvz" outputclass="aliyun-docs-icon-check_fill aliyun-docs-icon" data-ref-searchable="yes" docid="5715677" data-init-id="4ffedea1f50yx" is-conref="true" class="aliyun-docs-icon-check_fill aliyun-docs-icon ph">支持</span> <span style="color:rgb(24, 24, 24)">固定开启</span></p></td></tr><tr id="afb63a91b9pyp"><td id="f4326d5ae1bqr" rowspan="1" style="vertical-align:middle" colspan="1"><p id="e151ba0de0m2d"><b>限流（RPS）</b></p></td><td id="d323fb94756d7" rowspan="1" colspan="1"><p id="a3f5141107k0c">20</p></td></tr><tr id="04b670daa5y23"><td id="ae3050686725a" rowspan="1" style="vertical-align:middle" colspan="1"><p id="107da48180nvt"><b>接入方式</b></p></td><td id="1760d926240wj" rowspan="1" colspan="1"><p id="7c8309f16aj6d">Java/Python SDK、WebSocket API</p></td></tr><tr id="ceec5ffe9cg58"><td id="7ddd4d3a6ffqy" rowspan="1" style="vertical-align:middle" colspan="1"><p id="df36feb23a4j6"><b>价格</b></p></td><td id="0360c620c8tt2" rowspan="1" colspan="1"><section id="89945180ab4n5" props="china" data-cond-props="china" class="section"><p id="621ddc68e9o4m">中国内地：0.00033<span class="help-letter-space"></span>元/秒</p><p id="5c2d2cb7f318m">国际：0.00066<span class="help-letter-space"></span>元/秒</p></section></td></tr></tbody></table></section></section><section id="843139b9125yt" props="china" data-cond-props="china" class="section"><h2 id="6e0358ac2bi17"><b>模型应用上架及备案</b></h2><p id="11457425139ha">参见<a href="https://help.aliyun.com/zh/model-studio/compliance-and-launch-filing-guide-for-ai-apps-powered-by-the-tongyi-model" id="83a5db93878n2" title="" class="xref">应用合规备案</a>。</p></section><section id="40d2e2dce9kat" data-ref-searchable="yes" docid="5721161" data-source="reuse_library" is-conref="true" class="section"><link rel="stylesheet" href="//at.alicdn.com/t/a/font_5019535_d9nra4piew7.css"> 
+<style>
+span.aliyun-docs-icon {
+  color: transparent !important;
+  font-size: 0 !important;
+}
+span.aliyun-docs-icon:before {
+  color: black;
+  font-size: 16px;
+}
+
+span.aliyun-docs-icon.icon-size-20:before {
+  font-size: 20px;
+}
+
+span.aliyun-docs-icon.icon-size-22:before {
+  font-size: 22px;
+}
+
+span.aliyun-docs-icon.icon-size-24:before {
+  font-size: 24px;
+}
+
+span.aliyun-docs-icon.icon-size-26:before {
+  font-size: 26px;
+}
+
+span.aliyun-docs-icon.icon-size-28:before {
+  font-size: 28px;
+}
+</style>
+ </section></div></main>
+
+</div></div><div class="aliyun-docs-pagination"><div class="NextPage--container--cfVcdEE"><span class="NextPage--paginationLeft--WTOmehr"><a href="/zh/model-studio/real-time-speech-recognition" data-spm-click="gostr=/aliyun;locaid=preDoc"><i class="iconfont icon-prev-arrow"></i>上一篇：实时语音识别-Fun-ASR/Gummy/Paraformer</a></span><span class="NextPage--paginationRight--TgS6P1r"><a href="/zh/model-studio/recording-file-recognition" data-spm-click="gostr=/aliyun;locaid=nextDoc">下一篇：录音文件识别-Fun-ASR/Paraformer/SenseVoice<i class="iconfont icon-next-arrow"></i></a></span></div></div></div><div class="RecommendDoc--container--M1qVQax"></div><div class="FeedbackButton--feedbackContainer--njtB22l aliyun-docs-feedback" id="help-doc-feedback"><div class="FeedbackButton--feedbackHelpTip--JxaBwdy">该文章对您有帮助吗？</div><div class="FeedbackButton--feedbackButtonContainer--ujiXFNJ"><div class="FeedbackButton--feedbackButtonBox--GmY1Nor"><button class="FeedbackButton--iconButton--fx4Xcop"><i class="help-iconfont help-icon-tag-empty"></i></button><button class="FeedbackButton--iconButton--fx4Xcop"><i class="help-iconfont help-icon-tag-empty" style="display:inline-block;transform:rotateX(-180deg)"></i></button><button class="FeedbackButton--clickButton--YxH6n96"><i class="help-iconfont help-icon-bianji"></i>反馈</button></div></div></div></section><div class="aliyun-docs-side" id="aliyun-docs-side"><div id="aliyun-docs-side-content" class="aliyun-docs-side-content ProductDetail--rightBox--GGLE5sH"><ul class="Outline--synopsisBox--zm_HamD"></ul></div><div id="aliyun-docs-side-blank" class="aliyun-docs-side-blank"></div></div></div></main></div></div><div id="aliyun-docs-selection-div"></div></div></div>
+  <footer><div id="c128e122f505853933ddf03e4f5a1b67"><div class="_18a32969382a277c44015217fbc5cb5a_box"><footer class="_49ada0cd752f65901c49f2eed0d6c3d5_container" aria-label="PC 端页尾"><div class="_49ada0cd752f65901c49f2eed0d6c3d5_inner"><div class="b34f022d45e42bd104ce1362bc0808b1_services"><nav class="b34f022d45e42bd104ce1362bc0808b1_homepage-footer-main-services" aria-label="页脚导航"><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">为什么选择阿里云</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/about/what-is-cloud-computing" target="_blank">什么是云计算</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://infrastructure.aliyun.com/" target="_blank">全球基础设施</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/why-us/leading-technology" target="_blank">技术领先</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/why-us/reliability" target="_blank">稳定可靠</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/why-us/security-compliance" target="_blank">安全合规</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/analyst-reports" target="_blank">分析师报告</a></section><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">大模型</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/product/tongyi" target="_blank">通义大模型</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://bailian.console.aliyun.com/?tab=model#/model-market" target="_blank" rel="nofollow">大模型服务</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://bailian.console.aliyun.com/app-center?tab=app#/app-center" target="_blank" rel="nofollow">AI应用构建</a></section><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">产品和定价</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/product/list" target="_blank">全部产品</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://free.aliyun.com/" target="_blank">免费试用</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/product/news/" target="_blank">产品动态</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/price/detail" target="_blank">产品定价</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/price/cpq/list" target="_blank">配置报价器</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/price/cost-management" target="_blank">云上成本管理</a></section><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">技术内容</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/solution/tech-solution" target="_blank">技术解决方案</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://help.aliyun.com/" target="_blank">帮助文档</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://developer.aliyun.com/" target="_blank">开发者社区</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://tianchi.aliyun.com/" target="_blank">天池大赛</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://edu.aliyun.com/" target="_blank">阿里云认证</a></section><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">权益</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://free.aliyun.com/" target="_blank">免费试用</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/solution/free" target="_blank">解决方案免费试用</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://university.aliyun.com/" target="_blank">高校计划</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/benefit/form/index" target="_blank">5亿算力补贴</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://dashi.aliyun.com/?ambRef=shouYeDaoHang2&amp;pageCode=yunparterIndex" target="_blank">推荐返现计划</a></section><section class="a52e48969cced2d562e47543eeb73ebb_ali-main-services"><h3 class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-title">服务</h3><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/service" target="_blank">基础服务</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/service/supportplans" target="_blank">企业增值服务</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/service/devopsimpl/devopsimpl_cloudmigration_public_cn" target="_blank">迁云服务</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://www.aliyun.com/notice/" target="_blank">官网公告</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://status.aliyun.com/" target="_blank">健康看板</a><a class="a52e48969cced2d562e47543eeb73ebb_ali-main-services-link" href="https://security.aliyun.com/trust-center" target="_blank">信任中心</a></section></nav><article class="_7b44142961778903dda8af3f769cd06c_focus"><h3 class="_7b44142961778903dda8af3f769cd06c_ali-main-services-title">关注阿里云</h3><p class="_7b44142961778903dda8af3f769cd06c_ali-main-services-desc">关注阿里云公众号或下载阿里云APP，关注云资讯，随时随地运维管控云服务</p><img alt="阿里云APP" src="https://img.alicdn.com/imgextra/i4/O1CN01XLesV31fkf7pYNATb_!!6000000004045-2-tps-400-400.png" class="_7b44142961778903dda8af3f769cd06c_ali-official-code" loading="lazy"/><img alt="阿里云微信" src="https://img.alicdn.com/tfs/TB1AOdINW6qK1RjSZFmXXX0PFXa-258-258.jpg" class="_7b44142961778903dda8af3f769cd06c_ali-official-code" loading="lazy"/><p class="_7b44142961778903dda8af3f769cd06c_consult-text">联系我们：4008013260</p></article></div><div class="_4598709a854bea355ceb6ef9f23f10d4_about-link-wrap"><a href="https://help.aliyun.com/product/67275.html" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">法律声明</a><a href="https://terms.alicdn.com/legal-agreement/terms/platform_service/20220906101446934/20220906101446934.html" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">Cookies政策</a><a href="https://aliyun.jubao.alibaba.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">廉正举报</a><a href="https://report.aliyun.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">安全举报</a><a href="https://www.aliyun.com/contact" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">联系我们</a><a href="https://careers.aliyun.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-about-link" target="_blank">加入我们</a></div><section class="_4598709a854bea355ceb6ef9f23f10d4_friend-link-wrap"><h3 hidden="">友情链接</h3><a href="https://www.alibabagroup.com/cn/global/home" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">阿里巴巴集团</a><a href="https://www.taobao.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">淘宝网</a><a href="https://www.tmall.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">天猫</a><a href="https://www.aliexpress.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">全球速卖通</a><a href="https://www.alibaba.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">阿里巴巴国际交易市场</a><a href="https://www.1688.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">1688</a><a href="https://www.alimama.com/index.htm" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">阿里妈妈</a><a href="https://www.fliggy.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">飞猪</a><a href="https://www.aliyun.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">阿里云计算</a><a href="https://wanwang.aliyun.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">万网</a><a href="https://mobile.amap.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">高德</a><a href="https://www.uc.cn/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">UC</a><a href="https://www.umeng.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">友盟</a><a href="https://www.youku.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">优酷</a><a href="https://www.dingtalk.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">钉钉</a><a href="https://www.alipay.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">支付宝</a><a href="https://damo.alibaba.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">达摩院</a><a href="https://world.taobao.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">淘宝海外</a><a href="https://www.aliyundrive.com/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">阿里云盘</a><a href="https://www.ele.me/" class="_4598709a854bea355ceb6ef9f23f10d4_ali-friend-link" target="_blank">淘宝闪购</a></section><p class="_4598709a854bea355ceb6ef9f23f10d4_ali-copyright-text">© 2009-现在 Aliyun.com 版权所有 增值电信业务经营许可证： <a href="http://beian.miit.gov.cn/" target="_blank">浙B2-20080101</a> 域名注册服务机构许可： <a href="https://domain.miit.gov.cn/域名注册服务机构/互联网域名/阿里云计算有限公司 " target="_blank">浙D3-20210002</a></p><p class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-wrap"><a href="https://zzlz.gsxt.gov.cn/businessCheck/verifKey.do?showType=p&amp;serial=91330106673959654P-SAIC_SHOW_10000091330106673959654P1710919400712&amp;signData=MEUCIQDEkCd8cK7%2Fyqe6BNMWvoMPtAnsgKa7FZetfPkjZMsvhAIgOX1G9YC6FKyndE7o7hL0KaBVn4f%20V%2Fiof3iAgpsV09o%3D" target="_blank" class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-link"><img src="//gw.alicdn.com/tfs/TB1GxwdSXXXXXa.aXXXXXXXXXXX-65-70.gif" class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-img" alt="" loading="lazy"/></a><a href="http://www.beian.gov.cn/portal/registerSystemInfo" target="_blank" class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-link"><img src="//img.alicdn.com/tfs/TB1..50QpXXXXX7XpXXXXXXXXXX-40-40.png" class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-img" alt="浙公网安备 33010602009975号" loading="lazy"/><span class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-link-text">浙公网安备 33010602009975号</span></a><a href="https://beian.miit.gov.cn/" target="_blank" class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-link"><span class="_4598709a854bea355ceb6ef9f23f10d4_ali-report-link-text _4598709a854bea355ceb6ef9f23f10d4_ali-report-link-text-unique">浙B2-20080101-4</span></a></p></div></footer><footer class="_4b41e3343c851a7a8833c9165b249eb2_container" aria-label="移动端页尾"></footer></div></div></footer>
+
+
+
+<script>
+
+  // 白屏时间埋点
+  window.firstPaint = Date.now();
+  const ssrFistPaintTime = firstPaint-performance.timing.navigationStart;
+  var ssrTime = {
+  product: 'help.aliyun.com', // 站点
+  ua: navigator.userAgent, // ua
+  device: 'pc', // 设备
+  page: 'documentDetail', // 页面
+  lang: 'zh', //站点语言
+  cna: '', // 用户标识
+  url: window.location.href,
+  action: 'ssrFirstPaint',
+  userParams1: ssrFistPaintTime,
+  userParams2: window.firstPaint,
+  userParams3: performance.timing.navigationStart
+  };
+  let queryStr = Object.keys(ssrTime).map(key => ssrTime[key] &&
+    `${encodeURIComponent(key)}=${encodeURIComponent(ssrTime[key])}`).join('&');
+  fetch('https://help-new.cn-wulanchabu.log.aliyuncs.com/logstores/web-tracking/track?APIVersion=0.6.0&' +
+  queryStr);
+
+  document.addEventListener("DOMContentLoaded", function(event) {
+    // pcp上报
+    window.ALIYUN_PERF && window.ALIYUN_PERF.report();
+  window.ALIYUN_PERF && window.ALIYUN_PERF.getPCP().then(rst => {
+    // pcp埋点
+    var data = {
+      product: 'help.aliyun.com', // 站点
+      ua: navigator.userAgent, // ua
+      device: 'pc', // 设备
+      page: 'index', // 页面
+      lang: 'zh', //站点语言
+      cna: '', // 用户标识
+      url: window.location.href,
+      action: 'pcp',
+      userParams1: rst || 0,
+    };
+    let queryStr = Object.keys(data).map(key => data[key] &&
+      `${encodeURIComponent(key)}=${encodeURIComponent(data[key])}`).join('&');
+    fetch('https://help-new.cn-wulanchabu.log.aliyuncs.com/logstores/web-tracking/track?APIVersion=0.6.0&' +
+      queryStr);
+    });
+  });
+</script>
+
+<script crossorigin="" src="https://g.alicdn.com/code/lib/??react/16.8.6/umd/react.production.min.js,react-dom/16.8.6/umd/react-dom.production.min.js"></script>
+<script src="https://g.alicdn.com/code/lib/lodash.js/4.17.21/lodash.min.js" crossorigin="anonymous"></script>
+
+<script>
+  window.resourceBaseUrl="https://g.alicdn.com/aliyun-help/help-portal-fe/0.12.40/"
+</script>
+<script defer="" src="https://g.alicdn.com/aliyun-help/help-portal-fe/0.12.40/js/index.js"></script>
+<script defer src="https://g.alicdn.com/aliyun-help/help-portal-fe/0.12.40/js/vendor.js"></script>
+<script async="" src="https://g.alicdn.com/dawn/assets-loader/scripts/fast-login.js?tenantName=help-new-aliyun-com"></script>
+<script defer="" src="https://cloud-assets.alicdn.com/website.js"></script>
+<script async="" src="https://g.alicdn.com/aliyun/perf/js/index.js"></script>
+<script src="https://g.alicdn.com/code/npm/@ali/??biu-loader/0.1.2/index.js,hmod-preact/0.0.1/index.js,hmod-preact-hooks/0.0.1/index.js,hmod-preact-compat/0.0.1/index.js,hmod-preact-bridge/0.1.4/index.js,hmod-ace-service-loader/0.1.1/index.js"></script>
+<script src="https://g.alicdn.com/aliyun-com/lowcode-engine/0.1.73/renderer/build/js/index.js"></script>
+<script src="https://g.alicdn.com/code/npm/@ali??hmod-ace-2023-box/0.1.0/index.js,hmod-aliyun-com-floating-toolbar/0.2.4/index.js,hmod-aliyun-com-global-nav-search/0.7.15/index.js,hmod-aliyun-com-global-nav/0.3.3/index.js"></script>
+<script src="https://cloud-assets.alicdn.com/lowcode/entry/prod/770f73a3c0ad6ce7da74e547d5948415.js"></script>
+<script src="https://g.alicdn.com/code/npm/@ali??hmod-ace-2023-box/0.1.0/index.js,hmod-ace-2024-global-footer/0.1.2/index.js,hmod-lowcode-normal-page/0.1.0/index.js"></script>
+<script src="https://cloud-assets.alicdn.com/lowcode/entry/prod/c128e122f505853933ddf03e4f5a1b67.js"></script>
+<script src="https://cloud-assets.alicdn.com/website.js"></script>
+</body></html>
