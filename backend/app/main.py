@@ -1,0 +1,67 @@
+"""FastAPI application factory."""
+
+from app.api import screenshot_router
+from app.core.config import settings
+from app.core.database import Base, engine
+from app.core.logging import logger
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+# Create database tables
+Base.metadata.create_all(bind=engine)
+
+
+def create_app() -> FastAPI:
+    """Create and configure FastAPI application."""
+
+    app = FastAPI(
+        title=settings.PROJECT_NAME,
+        description=settings.PROJECT_DESCRIPTION,
+        version="1.0.0",
+        debug=settings.DEBUG,
+    )
+
+    # Configure CORS
+    cors_origins = settings.ALLOWED_ORIGINS
+    if settings.ENVIRONMENT == "development":
+        # Allow localhost variants in development
+        cors_origins = list(set(cors_origins + ["http://localhost", "http://127.0.0.1"]))
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+        allow_headers=["Content-Type", "Authorization"],
+    )
+
+    # Include routers
+    app.include_router(screenshot_router, prefix=settings.API_V1_STR)
+
+    # Health check endpoint
+    @app.get("/health")
+    async def health_check():
+        """Health check endpoint."""
+        return {
+            "status": "healthy",
+            "service": settings.PROJECT_NAME,
+            "environment": settings.ENVIRONMENT,
+        }
+
+    # Root endpoint
+    @app.get("/")
+    async def root():
+        """Root endpoint."""
+        return {
+            "message": "Welcome to InterviewCheater API",
+            "version": "1.0.0",
+            "docs_url": "/docs",
+            "openapi_url": "/openapi.json",
+        }
+
+    logger.info(f"Application created: {settings.PROJECT_NAME}")
+
+    return app
+
+
+app = create_app()

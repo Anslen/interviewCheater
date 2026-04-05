@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend
+  api:
+    build: .
+    container_name: interviewcheater-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./test.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ENVIRONMENT=development
+      - DEBUG=true
+    volumes:
+      - .:/app
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    command: uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+    networks:
+      - interviewcheater-network
+
+  # PostgreSQL Database (Optional)
+  db:
+    image: postgres:15-alpine
+    container_name: interviewcheater-db
+    environment:
+      POSTGRES_USER: interviewcheater
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+      POSTGRES_DB: interviewcheater
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - interviewcheater-network
+    profiles:
+      - with-postgres
+
+  # Redis Cache (Optional)
+  redis:
+    image: redis:7-alpine
+    container_name: interviewcheater-redis
+    networks:
+      - interviewcheater-network
+    profiles:
+      - with-redis
+
+networks:
+  interviewcheater-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+
+# Usage:
+# - Default (SQLite): docker-compose up
+# - With PostgreSQL: docker-compose --profile with-postgres up
+# - With Redis: docker-compose --profile with-redis up
+# - Full stack: docker-compose --profile with-postgres --profile with-redis up
