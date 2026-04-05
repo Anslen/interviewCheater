@@ -34,6 +34,10 @@ class Settings(BaseSettings):
     DEBUG: bool = False
     SECRET_KEY: str = ""
 
+    # Dashscope Configuration
+    DASHSCOPE_API_KEY: str = ""
+    DASHSCOPE_BASE_URL: str = ""
+
     # CORS Configuration
     ALLOWED_ORIGINS: list = [
         "http://localhost:3000",

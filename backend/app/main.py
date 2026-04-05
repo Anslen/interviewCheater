@@ -1,6 +1,6 @@
 """FastAPI application factory."""
 
-from app.api import screenshot_router
+from app.api import audio_router, screenshot_router
 from app.core.config import settings
 from app.core.database import init_db
 from app.core.logging import logger
@@ -37,6 +37,7 @@ def create_app() -> FastAPI:
 
     # Include routers
     app.include_router(screenshot_router, prefix=settings.API_V1_STR)
+    app.include_router(audio_router, prefix=settings.API_V1_STR)
 
     # Health check endpoint
     @app.get("/health")
