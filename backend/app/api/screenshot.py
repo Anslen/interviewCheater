@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Anslen
+# Licensed under the MIT License. See LICENSE file in the project root for full license information.
+
 """API routes for screenshot and problem solving."""
 
 import base64
