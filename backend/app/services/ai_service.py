@@ -171,6 +171,7 @@ class LLMService:
 2.  **解题思路**:
     *   理解题目要求，分析问题类型（如数组、链表、动态规划等）。
     *   提供清晰、简洁的解题思路，包括算法选择、时间复杂度分析等。
+    *   分点列出清晰的思路
 3.  **代码实现**:
     *   根据解题思路，编写正确可运行的{code_language}代码，按照LeetCode要求的格式，将解答放在Solution类的对应方法下。
     *   代码需包含必要的注释，确保可读性。
@@ -331,7 +332,11 @@ class LLMService:
                 temperature=0.5,
             )
 
-            return response.choices[0].message.content.strip()
+            answer = response.choices[0].message.content.strip()
+            # If the response is empty or matches "空" or "(空)", treat it as no answer
+            if not answer or answer in ["空", "(空)", "（空）"]:
+                return ""
+            return answer
         except Exception as e:
             logger.error(f"Error answering question '{question}': {e}")
             return "Failed to generate answer."
@@ -350,6 +355,11 @@ class LLMService:
         tasks = [self.answer_single_question(q) for q in questions]
         answers = await asyncio.gather(*tasks)
 
-        results = [{"question": q, "answer": ans} for q, ans in zip(questions, answers)]
+        # Filter out empty answers
+        results = [
+            {"question": q, "answer": ans} 
+            for q, ans in zip(questions, answers) 
+            if ans.strip()
+        ]
 
         return results
